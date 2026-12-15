@@ -13,6 +13,20 @@ manifested by `.claude-plugin/`). Two separate namespaces, on purpose:
 
 > **Warning:** Never run `npx skills add ... --all` from inside a HyperFrames checkout: it selects the OpenClaw target, whose `skills/` directory is the repo's own `skills/`, and removes each existing `skills/<name>` destination before linking. A fresh clone restores tracked source, but uncommitted work under `skills/` does not recover. Run it from an empty directory or from your own project root. This happens regardless of `metadata.internal`.
 
+## Depth-pop reel edits
+
+The `reel-depth-edit` skill turns a raw vertical clip of someone talking into
+a fast social edit: a face-locked camera with punch-ins and shakes, big words
+that bounce in behind the speaker's head (cutout occlusion), words that tap in
+at belly height, photos that rise behind them, a progress pill, a UI card in
+front, a sound effect on every move, and an optional before/after showcase
+frame. Invoke it with `/editar-reel <video>` (the command in
+`.claude/commands/editar-reel.md`) or by asking for the style.
+
+The skill's scripts need Node 22+, `ffmpeg`, and for the face track Python
+with `mediapipe opencv-python-headless numpy`. Its SKILL.md holds the work
+loop; `references/plan-format.md` documents the beat plan the generator reads.
+
 ## Weekly changelog video
 
 The `changelog-video` skill turns a weekly changelog markdown into a

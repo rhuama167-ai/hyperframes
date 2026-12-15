@@ -1,0 +1,55 @@
+# Pipeline: tools, inputs, troubleshooting
+
+## What has to be installed
+
+| Tool                                                       | For                                                | Notes                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Node 22+                                                   | the three `.mjs` scripts, the HyperFrames CLI      | no npm packages needed                                                                                                                                                                                                                                                                            |
+| `ffmpeg`, `ffprobe`                                        | probing, alpha reading, sound peaks                | on PATH                                                                                                                                                                                                                                                                                           |
+| Python 3.10+ with `mediapipe opencv-python-headless numpy` | `track-face.py`                                    | `pip install mediapipe opencv-python-headless numpy`. On first run it downloads MediaPipe's 230 KB face model from storage.googleapis.com into `~/.cache/reel-depth-edit/`. On a headless Linux box without `libEGL` MediaPipe cannot start and the script uses OpenCV's bundled detector instead |
+| HyperFrames CLI                                            | transcribe, remove-background, lint, check, render | `npx hyperframes …`                                                                                                                                                                                                                                                                               |
+
+`npx hyperframes remove-background` downloads its matting model (about 168 MB, from the rembg project's GitHub release) on its first run and then runs at about 2 fps at 1080p on CPU: a 30 s clip takes several minutes.
+
+## The clip
+
+- **Vertical, 1080×1920, 30 fps** is the native shape. 4K vertical is better still: the face lock zooms 1.1-1.3×, and a 4K source stays sharp.
+- **Horizontal clip**: crop 9:16 around the face first. Track the face at 10 fps, take the median x, crop:
+
+```bash
+python3 <SKILL_DIR>/scripts/track-face.py raw.mp4 --out face-raw.json --fps 10
+X=$(node -e 'const f=require("./face-raw.json");const xs=f.smooth.map(s=>s.cx).sort((a,b)=>a-b);console.log(Math.round(xs[xs.length>>1]))')
+ffmpeg -i raw.mp4 -vf "crop=ih*9/16:ih:max(0\,min(iw-ih*9/16\,$X-ih*9/32)):0,scale=1080:1920" -c:v libx264 -g 30 -c:a aac assets/footage.mp4
+```
+
+- The cutout must come from the **same file** as `assets/footage.mp4` (after any crop), or the person will not line up.
+- Keyframes at least once a second (`-g 30`), or seeks freeze.
+
+## Choosing words
+
+Read the transcript, then for each phrase:
+
+1. Drop fillers (um, né, tipo) and stutters.
+2. Pick the one word that carries the phrase. Short and concrete wins: "isso", "tempo", "grátis", "cara".
+3. Its lead-in becomes the kicker ("manda" → "**isso**").
+4. Words said in a run ("um, dois, três"; "pega, edita, posta") become one `front` beat with `words` at their own times.
+5. A number, a speed, a deadline → a `progress` beat. A list of things → `photos`. A tool or message → `card`.
+6. The final line is the payoff: `front` with kickers, held to the end (`exit: "cut"`), its last word arriving late.
+
+Time each word from the transcript: a hero beat starts 0.05-0.1 s before its word is said (the bounce peaks as it is spoken) and ends just before the next hero.
+
+## Troubleshooting
+
+| Symptom                                            | Fix                                                                                                        |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| The hero word is eaten by the head                 | `dy: -80` (move up), `anchor: "aboveHead"`, or a shorter word                                              |
+| The hero word floats clear of the head             | `anchor: "head"`, `dy: 40`, or `x` to centre it on the face                                                |
+| A kicker is hidden                                 | Move it away from the person: `tl`/`tr`, or `top`                                                          |
+| The camera jitters                                 | Lower `camera.follow` (0.6) or check `face-debug.png` for wrong boxes; re-run with `--haar` or drop `face` |
+| The face leaves the frame during a punch           | Lower `camera.punch` (1.2) or set `camera.target` nearer the centre                                        |
+| The matte flickers on hands or a held object       | Keep `behind` words away from where the hands move in that moment, or make that beat `front`               |
+| The person's colour differs from the background    | Grade `#cutout` exactly like `#footage`                                                                    |
+| `build-reel` refuses to overwrite `index.html`     | It was not written by the script: pass `--force` only if it may be replaced                                |
+| A cue is missing (`no sound file for cue`)         | Add that cue to `sfx.library`                                                                              |
+| `check` warns `outside_safe_zone` or `line_unread` | Expected for a style this fast and big; act only when a word is actually cut or unreadable on the snapshot |
+| Studio changes vanished                            | A rebuild rewrites generated files; put lasting changes in `reel-plan.json`                                |

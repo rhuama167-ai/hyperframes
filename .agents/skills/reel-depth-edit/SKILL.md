@@ -1,0 +1,81 @@
+---
+name: reel-depth-edit
+description: Edit a raw talking-head clip into the "depth pop" reel style - a face-locked camera with punch-ins and shakes, big blue words that bounce in behind the speaker's head, words that tap in at belly height, photos that rise behind them, a progress pill, a UI card in front, a sound effect on every move, and an optional before/after showcase frame. Use when the person asks to edit a clip "with my skill", in this reel style, with text behind the person, face tracking on the speaker, or the before/after showcase. Builds on /hyperframes.
+metadata:
+  internal: true
+---
+
+# Reel depth edit
+
+A raw vertical clip of a person talking becomes a short that never sits still: the camera locks onto the face and punches in on every key word, the key word lands **behind the head** (the person occludes it), smaller words tap in on the belly, photos and UI rise around them, and every move has a sound. The style was decoded frame by frame from a reference reel: [references/style-dna.md](references/style-dna.md).
+
+This skill sits on top of `/hyperframes` (render contract, CLI) and `/media-use` (cutout, transcript, sound effects). Run the CLI as `npx hyperframes <command>`. The helper scripts live in this skill's folder; `<SKILL_DIR>` below is that folder.
+
+## The layer stack
+
+```
+screen   (optional)          progress or card beats with "layer": "screen"
+#cam  ── face-locked camera: scale + position follow the face, punches on beats
+ └ #shake ── decaying seeded shakes on impacts
+    ├ front beats  z 60+    belly words, progress pill, UI card
+    ├ #cutout      z 50     the person, alpha (remove-background)
+    ├ behind beats z 10+    hero words, photos
+    └ #footage     z 1      the clip, with its own voice
+sfx <audio> clips           one lane, a cue on every move
+```
+
+Footage and cutout always move together inside `#cam`, so the matte never slips. Words live in the same world as the person and ride on the head (`follow`).
+
+## Work loop
+
+1. **Project and clip.** New project: `npx hyperframes init <dir> --skip-skills --skill=hyperframes`. Put the clip at `assets/footage.mp4`, re-encoded with a keyframe every frame-second so seeks never freeze (`ffmpeg -i in.mov -c:v libx264 -g 30 -c:a aac assets/footage.mp4`). The style is 1080×1920; a horizontal clip is cropped to 9:16 around the face first ([references/pipeline.md](references/pipeline.md)).
+2. **Words and times.** `npx hyperframes transcribe assets/footage.mp4 --model small --language pt` (any non-English language needs `--model small --language <code>`, or Whisper translates it). Read the transcript before using it.
+3. **Cutout.** `npx hyperframes remove-background assets/footage.mp4 -o assets/cutout.webm`. Without a cutout, "behind" words draw in front of the person and the style loses its depth.
+4. **Where the body is.** `node <SKILL_DIR>/scripts/measure-subject.mjs assets/cutout.webm --out subject.json --debug subject-debug.png`, then look at the debug image: the blue line must cross the face, red the belly.
+5. **Face track.** `python3 <SKILL_DIR>/scripts/track-face.py assets/footage.mp4 --out face.json --subject subject.json --debug face-debug.png` (needs `pip install mediapipe opencv-python-headless numpy`). Look at the sheet: every box on the face. Under 60% found means the camera should not follow it; drop `face` from the plan and the camera falls back to the body's head line.
+6. **Sound and photos.** Resolve one file per cue (`whoosh`, `swish`, `impact`, `pop`, `tap`, `riser`) with `npx hyperframes media-use resolve --type sfx --intent "<cue>" --project .`, two takes for `whoosh` and `impact`. Photos are the person's own (listings, products, screenshots) or `/media-use` images.
+7. **The plan.** Write `reel-plan.json` from the transcript with the beat grammar below; every field is in [references/plan-format.md](references/plan-format.md), a full example in [examples/reel-plan.example.json](examples/reel-plan.example.json). Show the person the beat list (time, words, effect) in one short table before building, unless they asked for no stops.
+8. **Build.** `node <SKILL_DIR>/scripts/build-reel.mjs reel-plan.json` writes `index.html` and one `compositions/<beat-id>.html` per beat.
+9. **Grade.** The reference look is cool and desaturated so the blue type pops. Grade the footage and the cutout identically, or the person will not match the plate: `npx hyperframes media-treatment --selector '#footage' --grading '{"adjust":{"saturation":-0.4,"temperature":-0.12,"contrast":-0.05,"blacks":0.06}}' --apply`, then the same with `--selector '#cutout'`. Rebuilding keeps both grades.
+10. **Check and look.** `npx hyperframes lint`, `npx hyperframes check --json`, then `npx hyperframes snapshot --at <each beat start + 0.35>` and look at every frame (the review list below). Fix in the plan and rebuild, never by hand-editing generated files: a rebuild overwrites them.
+11. **Deliver.** Preview, then `npx hyperframes render -o renders/edit.mp4` when the person approves.
+12. **Showcase (optional).** The reel's before/after frame with comment, chat prompt and timeline: `node <SKILL_DIR>/scripts/build-showcase.mjs --after renders/edit.mp4 --before assets/footage.mp4 --plan reel-plan.json --out showcase --comment "..." --prompt "..." --badge "..."`, then lint and render that folder.
+
+## The beat grammar
+
+One beat per spoken phrase that matters. The edit is dense, about one event every 0.4-0.6 s, and every event is caused by a word.
+
+| Spoken                                | Beat kind                        | What happens                                                                                                                       |
+| ------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| The phrase's key word                 | `behind`                         | One huge word (≈ 0.76 of the visible width) lands behind the head with a bounce, the camera punches in and shakes, whoosh + impact |
+| Its lead-in ("send", "ask how", "in") | `kicker` on that beat            | Small white word at a corner of the hero word, on the side away from the face                                                      |
+| Words said one by one                 | `front`, `words: [...]`          | Each word taps in at belly height, replacing the last; the first can be an outline that fills                                      |
+| A list, a portfolio, "look at these"  | `photos`                         | 3-6 cards rise behind the person in a fan, drift up, sink out                                                                      |
+| Progress, time, "fast", "in minutes"  | `progress`                       | A pill fills from a low % to 100%, a riser into a pop                                                                              |
+| A tool, an app, a message             | `card`                           | A dark UI card rises in front of the body, its lines tap in                                                                        |
+| The payoff line                       | `front` + kickers, `exit: "cut"` | Held to the end; the last word arrives late, as a punchline                                                                        |
+
+Rules that make it read:
+
+- **At most one hero word on screen.** Hero beats never overlap each other; a `front` or `photos` beat may overlap one.
+- **A hero word reads best 30-55% covered by the head.** Under 15% it floats, over 65% it is eaten: move it with `anchor`/`dy`, or pick a shorter word. Check it on the snapshot, not by estimate.
+- **Kickers are one or two short words on the side away from the face** (`tl`/`tr` above the word; `bl`/`br` only when the word sits clear of the shoulders). A long kicker runs across the head and hides behind the person.
+- **Short words make the best heroes** (3-6 letters). A long word shrinks to fit and loses its punch; split it or make it a `front` word.
+- **Hold a hero 0.8-1.5 s**, a front word at least 0.25 s, a card 1.2 s+. Speed is the style, but nothing leaves before it is readable once.
+- **The camera punches on hero beats only** (`punch: false` elsewhere is the default). Two punches closer than 0.4 s read as a jitter.
+
+## Review before delivering
+
+On each snapshot: the hero word is behind the head and still readable; nothing important is cut by the frame edge; the kicker is visible; the face never leaves the frame during a punch; footage and cutout match in colour; the last line holds to the end. Then `npx hyperframes audio renders/edit.mp4 --json`: sound present, loudness around −16 to −14 LUFS. Say in the delivery note that the sound was measured, not heard.
+
+## Files
+
+| File                                                   | What                                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------ |
+| [references/style-dna.md](references/style-dna.md)     | The reference reel decoded: layers, sizes, colours, eases, rhythm, sound |
+| [references/plan-format.md](references/plan-format.md) | Every field of `reel-plan.json`                                          |
+| [references/pipeline.md](references/pipeline.md)       | Tools, installs, horizontal clips, troubleshooting                       |
+| `scripts/measure-subject.mjs`                          | Head, shoulder, chest and belly lines from the cutout's alpha            |
+| `scripts/track-face.py`                                | Smoothed per-frame face track (MediaPipe, OpenCV fallback)               |
+| `scripts/build-reel.mjs`                               | Plan → HyperFrames project (scenes, camera, shakes, sfx)                 |
+| `scripts/build-showcase.mjs`                           | The before/after presentation frame                                      |
