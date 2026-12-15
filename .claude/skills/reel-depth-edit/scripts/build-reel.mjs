@@ -1119,7 +1119,7 @@ const CUE_FALLBACK = {
   whoosh: ["swish"],
   pop: ["tap"],
 };
-const CUE_VOLUME = { whoosh: 0.5, swish: 0.4, impact: 0.6, pop: 0.5, tap: 0.4, riser: 0.4 };
+const CUE_VOLUME = { whoosh: 0.3, swish: 0.24, impact: 0.34, pop: 0.3, tap: 0.26, riser: 0.26 }; // under the voice
 
 // Where a sound hits: the first 20 ms window that reaches 80% of the file's loudest window.
 function probePeak(path) {

@@ -66,7 +66,7 @@ Rules that make it read:
 
 ## Review before delivering
 
-On each snapshot: the hero word is behind the head and still readable; nothing important is cut by the frame edge; the kicker is visible; the face never leaves the frame during a punch; footage and cutout match in colour; the last line holds to the end. Then `npx hyperframes audio renders/edit.mp4 --json`: sound present, loudness around −16 to −14 LUFS. Say in the delivery note that the sound was measured, not heard.
+On each snapshot: the hero word is behind the head and still readable; nothing important is cut by the frame edge; the kicker is visible; the face never leaves the frame during a punch; footage and cutout match in colour; the last line holds to the end. Then `npx hyperframes audio renders/edit.mp4 --json`: sound present, loudness around −16 to −14 LUFS (too loud: lower `sfx.volume` to about 0.7 and rebuild; the voice must stay on top). Say in the delivery note that the sound was measured, not heard.
 
 ## Files
 
