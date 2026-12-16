@@ -124,8 +124,6 @@ function emWidth(text) {
   }
   return w * 0.985; // letter-spacing -0.015em
 }
-const fitSize = (text, wanted, maxWidth) =>
-  Math.round(Math.min(wanted, maxWidth / Math.max(0.5, emWidth(text))));
 
 // ---------------------------------------------------------------------------------------------
 // Tracks: face (track-face.py) and subject (measure-subject.mjs)
@@ -478,22 +476,27 @@ function sceneBehindOrFront(beat, ctx) {
     ? (beat.words ?? [{ text: beat.word, at: beat.start }])
     : [{ text: beat.word, at: beat.start }];
   const wanted = beat.size ?? (isFront ? 190 : 380);
-  // The camera punches in on these beats, so fit the word to what the zoomed frame shows.
+  const mode = beat.mode ?? "replace";
+  const GAP = 0.18; // em between words that line up
+  // What has to fit across the frame: the widest word, or in build mode the whole line.
+  const spanEm =
+    mode === "build" && words.length > 1
+      ? words.reduce((sum, w) => sum + emWidth(w.text), 0) + GAP * (words.length - 1)
+      : Math.max(...words.map((w) => emWidth(w.text)));
+  // The camera punches in on these beats, so fit the line to what the zoomed frame shows.
   const zoom = ctx.zoomFor(beat);
-  const size = Math.min(
-    ...words.map((w) => fitSize(w.text, wanted, (W * (isFront ? 0.72 : 0.76)) / zoom)),
-  );
+  const maxWidth = (W * (isFront ? 0.72 : 0.76)) / zoom;
+  const size = Math.round(Math.min(wanted, maxWidth / Math.max(0.5, spanEm)));
   const p = tracks.point(beat.anchor ?? (isFront ? "belly" : "head"), beat.start, beat);
   const lineH = Math.round(size * 0.98);
   const top = Math.round(p.y - lineH / 2);
-  // keep the widest word inside the frame around its anchor
-  const widest = Math.max(...words.map((w) => emWidth(w.text) * size));
+  // keep the line inside the frame around its anchor
+  const widest = spanEm * size;
   const room = Math.max(0, (W - widest) / 2 - 24);
   const dx = Math.round(clamp(p.x - W / 2, -room, room));
   const kickerSize = beat.kickerSize ?? Math.round(clamp(size * 0.24, 54, 96));
   const enter = beat.enter ?? (isFront ? "tap" : "bounce");
   const exit = beat.exit ?? "smear";
-  const mode = beat.mode ?? "replace";
 
   const css = `
     #${id}-row {
@@ -504,7 +507,7 @@ function sceneBehindOrFront(beat, ctx) {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: ${Math.round(size * 0.18)}px;
+      gap: ${Math.round(size * GAP)}px;
     }
     #${id}-follow {
       position: relative;
@@ -512,7 +515,7 @@ function sceneBehindOrFront(beat, ctx) {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: ${Math.round(size * 0.18)}px;
+      gap: ${Math.round(size * GAP)}px;
     }
     .${id}-lockup {
       position: ${mode === "replace" && words.length > 1 ? "absolute" : "relative"};
@@ -1018,29 +1021,74 @@ function sceneCard(beat, ctx) {
 const easeOut3 = (x) => 1 - Math.pow(1 - x, 3);
 const easeInOut2 = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
-function buildCamera(plan, events, tracks, W, H, duration, fps) {
+function cameraSettings(plan, tracks) {
   const cam = plan.camera ?? {};
   const mode = cam.mode ?? (tracks.hasFace ? "face-lock" : "push");
+  const base = mode === "static" ? 1 : (cam.base ?? (mode === "face-lock" ? 1.12 : 1));
+  const punch = mode === "static" ? 1 : (cam.punch ?? (mode === "face-lock" ? 1.3 : 1.12));
+  return { cam, mode, base, punch };
+}
+
+// The resting zoom over time. Without camera.fit it is `base`. With it, the zoom follows the
+// face's size: a small, far face gets a closer frame (up to fit.max) and the frame opens back to
+// `base` as the person walks in, so the face keeps its size on screen. Smoothed so the clamp's
+// corners do not show. Returns { at(t), max(from, to) }.
+function restingZoom(plan, tracks, H, duration, fps) {
+  const { cam, mode, base } = cameraSettings(plan, tracks);
+  const n = Math.max(1, Math.round(duration * fps) + 1);
+  let curve = null;
+  if (cam.fit && mode !== "static" && (tracks.hasFace || tracks.hasSubject)) {
+    const want = frac(cam.fit.face ?? 0.1, H);
+    const most = Math.max(base, cam.fit.max ?? 1.5);
+    const raw = [];
+    for (let i = 0; i < n; i++) {
+      const h = tracks.head(i / fps);
+      raw.push(h && h.size > 0 ? clamp(want / h.size, base, most) : base);
+    }
+    const sigma = Math.max(1, (cam.fit.smooth ?? 0.25) * fps);
+    const reach = Math.ceil(sigma * 3);
+    curve = raw.map((_, i) => {
+      let sum = 0;
+      let weight = 0;
+      for (let k = -reach; k <= reach; k++) {
+        const g = Math.exp(-(k * k) / (2 * sigma * sigma));
+        sum += raw[clamp(i + k, 0, n - 1)] * g;
+        weight += g;
+      }
+      return sum / weight;
+    });
+  }
+  const at = (t) => (curve ? curve[clamp(Math.round(t * fps), 0, n - 1)] : base);
+  const max = (from, to) => {
+    if (!curve) return base;
+    let m = base;
+    for (let i = Math.floor(from * fps); i <= Math.ceil(to * fps); i++)
+      m = Math.max(m, curve[clamp(i, 0, n - 1)]);
+    return m;
+  };
+  return { at, max };
+}
+
+function buildCamera(plan, events, tracks, W, H, duration, fps, resting) {
+  const { cam, mode, base, punch } = cameraSettings(plan, tracks);
   if (mode === "static") return { keys: [], shakes: [] };
-  const base = cam.base ?? (mode === "face-lock" ? 1.12 : 1);
-  const punch = cam.punch ?? (mode === "face-lock" ? 1.3 : 1.12);
   const follow = mode === "face-lock" ? (cam.follow ?? 0.85) : 0;
   const attack = cam.attack ?? 0.18;
   const release = cam.release ?? 0.45;
-  // zoom envelope from punch events
+  // zoom envelope from punch events: a punch scales the resting zoom by level / base
   const punches = events
     .filter((e) => e.punch !== false)
     .map((e) => ({ ...e, level: typeof e.punch === "number" ? e.punch : punch }));
   const zoomAt = (t) => {
-    let z = base;
+    let gain = 1;
     for (const e of punches) {
       if (t < e.t) continue;
       const up = easeOut3(clamp((t - e.t) / attack, 0, 1));
       const releaseStart = Math.max(e.t + attack, e.end - 0.1);
       const down = t > releaseStart ? 1 - easeInOut2(clamp((t - releaseStart) / release, 0, 1)) : 1;
-      z = Math.max(z, base + (e.level - base) * up * down);
+      gain = Math.max(gain, 1 + (e.level / base - 1) * up * down);
     }
-    return z;
+    return resting.at(t) * gain;
   };
   // the point the camera keeps still on screen
   const step = 1 / fps;
@@ -1119,7 +1167,9 @@ const CUE_FALLBACK = {
   whoosh: ["swish"],
   pop: ["tap"],
 };
-const CUE_VOLUME = { whoosh: 0.3, swish: 0.24, impact: 0.34, pop: 0.3, tap: 0.26, riser: 0.26 }; // under the voice
+// A dense edit fires about three cues a second: at these levels they sum to about -21 LUFS, some
+// 5 dB under a voice normalised to -16 LUFS.
+const CUE_VOLUME = { whoosh: 0.12, swish: 0.1, impact: 0.14, pop: 0.12, tap: 0.1, riser: 0.1 };
 
 // Where a sound hits: the first 20 ms window that reaches 80% of the file's loudest window.
 function probePeak(path) {
@@ -1393,6 +1443,8 @@ function main() {
   mkdirSync(join(project, "compositions"), { recursive: true });
 
   const tracks = loadTracks(plan, project, W, H);
+  const camera = cameraSettings(plan, tracks);
+  const resting = restingZoom(plan, tracks, H, duration, fps);
   const style = styleOf(plan);
   const cues = [];
   const cameraEvents = [];
@@ -1412,23 +1464,19 @@ function main() {
     beat.end = r3(Math.min(duration, beat.end));
     if (beat.end - beat.start < 0.3) throw new Error(`beat ${beat.id} is shorter than 0.3 s`);
     if (beat.follow === undefined) beat.follow = beat.kind === "behind" || beat.kind === "front";
-    const cam = plan.camera ?? {};
-    const camMode = cam.mode ?? (tracks.hasFace ? "face-lock" : "push");
-    const camBase = cam.base ?? (camMode === "face-lock" ? 1.12 : 1);
-    const camPunch = cam.punch ?? (camMode === "face-lock" ? 1.3 : 1.12);
     const ctx = {
       W,
       H,
       style,
       tracks,
+      // the most the camera magnifies this beat: its resting zoom times its punch
       zoomFor: (b) =>
-        camMode === "static"
+        camera.mode === "static" || (b.layer ?? DEFAULT_LAYER[b.kind]) === "screen"
           ? 1
-          : b.punch === false
-            ? camBase
-            : typeof b.punch === "number"
-              ? b.punch
-              : camPunch,
+          : resting.max(b.start, b.end) *
+            (b.punch === false
+              ? 1
+              : (typeof b.punch === "number" ? b.punch : camera.punch) / camera.base),
       seed: () => seed++,
       cue: (cue, t, extra = {}) => cues.push({ cue, t: r3(t), ...extra }),
       camera: { push: (e) => cameraEvents.push(e) },
@@ -1440,7 +1488,7 @@ function main() {
     hosts.push({ id: beat.id, start: beat.start, dur: r3(beat.end - beat.start), layer });
   }
 
-  const camera = buildCamera(plan, cameraEvents, tracks, W, H, duration, fps);
+  const cameraTrack = buildCamera(plan, cameraEvents, tracks, W, H, duration, fps, resting);
   const sfx = buildSfx(plan, cues, project, duration);
   const footageLane = 0;
   const cutoutLane = 1;
@@ -1457,12 +1505,23 @@ function main() {
     );
   writeFileSync(
     indexPath,
-    buildIndex({ plan, W, H, duration, hosts, camera, sfx, footageLane, cutoutLane, grades }),
+    buildIndex({
+      plan,
+      W,
+      H,
+      duration,
+      hosts,
+      camera: cameraTrack,
+      sfx,
+      footageLane,
+      cutoutLane,
+      grades,
+    }),
   );
 
   console.log(`wrote index.html + ${hosts.length} scene(s) in ${project}/compositions`);
   console.log(
-    `duration ${duration}s · camera ${camera.mode ?? "static"} (${camera.keys.length} keys, ${camera.shakes.length} shakes) · ${sfx.clips.length} sfx`,
+    `duration ${duration}s · camera ${camera.mode}${resting.max(0, duration) > camera.base ? ` (fit up to ${resting.max(0, duration).toFixed(2)})` : ""} (${cameraTrack.keys.length} keys, ${cameraTrack.shakes.length} shakes) · ${sfx.clips.length} sfx`,
   );
   console.log(
     `tracks: face ${tracks.hasFace ? "yes" : "no"}, subject ${tracks.hasSubject ? "yes" : "no"}`,

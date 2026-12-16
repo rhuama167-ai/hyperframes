@@ -41,6 +41,9 @@
 | `target`            | `[0.5, <the face's mean height>]`                         | Where the face sits on screen, as fractions or pixels                                              |
 | `attack`, `release` | 0.18, 0.45                                                | Punch in and out, seconds                                                                          |
 | `shake`             | 1                                                         | Global shake strength; 0 turns shakes off                                                          |
+| `fit`               | none                                                      | `{ "face": 0.1, "max": 1.5 }`: the resting zoom follows the face's size, see below                 |
+
+`fit` is for a person who walks in or moves toward and away from the lens. The resting zoom becomes `face` (a fraction of the frame height, or px) divided by the face's height, held between `base` and `max` and smoothed (`smooth`, default 0.25 s): a far face gets a close frame, and the frame opens back to `base` as the person arrives, so the face keeps about the same size on screen. Punches multiply on top of it (`punch / base`), so on a far shot give hero beats a gentle `punch` (1.2). Above about 1.6 total zoom a 720p phone clip turns soft: look at the snapshot.
 
 ### `sfx`
 
@@ -92,13 +95,13 @@ Every beat has:
 
 ### `front`: words at belly height
 
-| Field    | Default     | Meaning                                                                                          |
-| -------- | ----------- | ------------------------------------------------------------------------------------------------ |
-| `words`  | required    | `[{ "text": "it", "at": 2.05, "style": "outline", "fillAfter": 0.3 }, …]`; `at` is absolute time |
-| `mode`   | `"replace"` | `replace`: each word takes the last one's place; `build`: they line up and leave together        |
-| `size`   | 190         |                                                                                                  |
-| `anchor` | `"belly"`   |                                                                                                  |
-| kickers  |             | As on `behind`                                                                                   |
+| Field    | Default     | Meaning                                                                                                                              |
+| -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `words`  | required    | `[{ "text": "it", "at": 2.05, "style": "outline", "fillAfter": 0.3 }, …]`; `at` is absolute time                                     |
+| `mode`   | `"replace"` | `replace`: each word takes the last one's place; `build`: they line up and leave together, and the whole line is fitted to the frame |
+| `size`   | 190         |                                                                                                                                      |
+| `anchor` | `"belly"`   |                                                                                                                                      |
+| kickers  |             | As on `behind`                                                                                                                       |
 
 ### `progress`
 

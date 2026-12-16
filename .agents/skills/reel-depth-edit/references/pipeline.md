@@ -22,7 +22,15 @@ X=$(node -e 'const f=require("./face-raw.json");const xs=f.smooth.map(s=>s.cx).s
 ffmpeg -i raw.mp4 -vf "crop=ih*9/16:ih:max(0\,min(iw-ih*9/16\,$X-ih*9/32)):0,scale=1080:1920" -c:v libx264 -g 30 -c:a aac assets/footage.mp4
 ```
 
-- The cutout must come from the **same file** as `assets/footage.mp4` (after any crop), or the person will not line up.
+- **Phone clips** (iPhone `.mov`/`.mp4`) are often stored sideways with a rotation flag, at a variable frame rate, with extra data tracks. ffmpeg applies the rotation itself; fix the rate, keep only picture and voice, and cut dead air from the start in the same pass (here 36 frames = 1.2 s):
+
+```bash
+ffmpeg -i IMG_0001.mp4 -map 0:v:0 -map 0:a:0 \
+  -vf "scale=1080:1920:flags=lanczos,fps=30,trim=start_frame=36,setpts=PTS-STARTPTS,format=yuv420p" \
+  -af "atrim=start=1.2,asetpts=PTS-STARTPTS" -c:v libx264 -crf 17 -g 30 -c:a aac -b:a 192k assets/footage.mp4
+```
+
+- The cutout must come from the **same file** as `assets/footage.mp4` (after any crop or trim), or the person will not line up.
 - Keyframes at least once a second (`-g 30`), or seeks freeze.
 
 ## Choosing words
@@ -36,20 +44,34 @@ Read the transcript, then for each phrase:
 5. A number, a speed, a deadline → a `progress` beat. A list of things → `photos`. A tool or message → `card`.
 6. The final line is the payoff: `front` with kickers, held to the end (`exit: "cut"`), its last word arriving late.
 
-Time each word from the transcript: a hero beat starts 0.05-0.1 s before its word is said (the bounce peaks as it is spoken) and ends just before the next hero.
+Time each word from the transcript: a hero beat starts about 0.17 s before its stressed syllable (the impact lands then) and ends just before the next hero.
+
+Whisper's word times drift on short shouted words ("vem!", "oi!"), so check them against the voice's loudness envelope, one row per 50 ms; each burst of `#` is a syllable:
+
+```bash
+ffmpeg -v error -i assets/footage.mp4 -ac 1 -ar 16000 -f s16le - | node -e '
+const b=require("fs").readFileSync(0), s=new Int16Array(b.buffer,b.byteOffset,b.length/2), r=[];
+for(let i=0;i<s.length;i+=800){let e=0;for(let j=i;j<Math.min(i+800,s.length);j++)e+=s[j]*s[j];r.push(Math.sqrt(e/800));}
+const m=Math.max(...r);console.log(r.map((v,i)=>(i*0.05).toFixed(2)+" "+"#".repeat(Math.round(v/m*60))).join("\n"))'
+```
+
+When a word's place is still unclear, cut that second out (`ffmpeg -ss 1.2 -t 0.8 -i assets/footage.mp4 -vn slice/a.wav`) and transcribe it alone, in its own folder: `transcribe` always writes `transcript.json` next to the file.
 
 ## Troubleshooting
 
-| Symptom                                            | Fix                                                                                                        |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| The hero word is eaten by the head                 | `dy: -80` (move up), `anchor: "aboveHead"`, or a shorter word                                              |
-| The hero word floats clear of the head             | `anchor: "head"`, `dy: 40`, or `x` to centre it on the face                                                |
-| A kicker is hidden                                 | Move it away from the person: `tl`/`tr`, or `top`                                                          |
-| The camera jitters                                 | Lower `camera.follow` (0.6) or check `face-debug.png` for wrong boxes; re-run with `--haar` or drop `face` |
-| The face leaves the frame during a punch           | Lower `camera.punch` (1.2) or set `camera.target` nearer the centre                                        |
-| The matte flickers on hands or a held object       | Keep `behind` words away from where the hands move in that moment, or make that beat `front`               |
-| The person's colour differs from the background    | Grade `#cutout` exactly like `#footage`                                                                    |
-| `build-reel` refuses to overwrite `index.html`     | It was not written by the script: pass `--force` only if it may be replaced                                |
-| A cue is missing (`no sound file for cue`)         | Add that cue to `sfx.library`                                                                              |
-| `check` warns `outside_safe_zone` or `line_unread` | Expected for a style this fast and big; act only when a word is actually cut or unreadable on the snapshot |
-| Studio changes vanished                            | A rebuild rewrites generated files; put lasting changes in `reel-plan.json`                                |
+| Symptom                                            | Fix                                                                                                                                                                                                      |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The hero word is eaten by the head                 | `dy: -80` (move up), `anchor: "aboveHead"`, or a shorter word                                                                                                                                            |
+| The hero word floats clear of the head             | `anchor: "head"`, `dy: 40`, or `x` to centre it on the face                                                                                                                                              |
+| A kicker is hidden                                 | Move it away from the person: `tl`/`tr`, or `top`                                                                                                                                                        |
+| The camera jitters                                 | Lower `camera.follow` (0.6) or check `face-debug.png` for wrong boxes; re-run with `--haar` or drop `face`                                                                                               |
+| The face leaves the frame during a punch           | Lower `camera.punch` (1.2) or set `camera.target` nearer the centre                                                                                                                                      |
+| The matte flickers on hands or a held object       | Keep `behind` words away from where the hands move in that moment, or make that beat `front`                                                                                                             |
+| The person's colour differs from the background    | Grade `#cutout` exactly like `#footage`                                                                                                                                                                  |
+| `build-reel` refuses to overwrite `index.html`     | It was not written by the script: pass `--force` only if it may be replaced                                                                                                                              |
+| A cue is missing (`no sound file for cue`)         | Add that cue to `sfx.library`                                                                                                                                                                            |
+| `transcribe` fails with `ENOTFOUND huggingface.co` | Behind an HTTPS proxy Node's own fetch ignores `HTTPS_PROXY`: run it with `NODE_USE_ENV_PROXY=1` (Node 22.21+). The model comes from huggingface.co and its CDN (us.aws.cdn.hf.co), both must be allowed |
+| A walk-in starts tiny and ends cropped             | `camera.fit` (`{ "face": 0.1, "max": 1.5 }`) and `anchor: "head"` on the far beats                                                                                                                       |
+| A front line is cut at the frame edge              | Shorter words or `size`; at the end of a clip where the person walks out, `layer: "screen"`, `x: 0.5`, `follow: false`                                                                                   |
+| `check` warns `outside_safe_zone` or `line_unread` | Expected for a style this fast and big; act only when a word is actually cut or unreadable on the snapshot                                                                                               |
+| Studio changes vanished                            | A rebuild rewrites generated files; put lasting changes in `reel-plan.json`                                                                                                                              |
