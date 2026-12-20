@@ -121,22 +121,39 @@ def search_regions(frame, t, subject_at):
     yield cv2.resize(top, None, fx=s2, fy=s2, interpolation=cv2.INTER_CUBIC), 0, 0, s2
 
 
-def pick(boxes, prev):
-    """The face most like the last one: near it, about its size. A box that jumps or changes size
-    sharply (a detector firing on a chest or a print) is refused rather than followed."""
+def pick(boxes, prev, gap=1, sure=0.85):
+    """The face most like the last one: near it, about its size. Only a confident box (score at
+    least `sure`) may start the track or move it far; a weaker one only continues it, close to the
+    last face and about its size. That refuses a detector firing on a raised fist, a chest or a
+    print, which score lower than a face. `gap` counts frames since the last sighting."""
     if not boxes:
         return None
+    confident = [b for b in boxes if b[4] >= sure]
     if prev is None:
-        return max(boxes, key=lambda b: b[2] * b[3] * (0.5 + b[4]))
+        return max(confident, key=lambda b: b[2] * b[3] * (0.5 + b[4])) if confident else None
     pcx, pcy, psize = prev
 
-    def cost(b):
-        size = max(1.0, (b[2] + b[3]) / 2)
-        dist = math.hypot(b[0] + b[2] / 2 - pcx, b[1] + b[3] / 2 - pcy) / psize
-        return dist + 2 * abs(math.log(size / psize)) - b[4]
+    def dist(b):
+        return math.hypot(b[0] + b[2] / 2 - pcx, b[1] + b[3] / 2 - pcy) / psize
 
-    fits = [b for b in boxes if math.hypot(b[0] + b[2] / 2 - pcx, b[1] + b[3] / 2 - pcy) < 2.5 * psize and 0.55 < ((b[2] + b[3]) / 2) / psize < 1.8]
-    return min(fits, key=cost) if fits else None
+    def ratio(b):
+        return max(1.0, (b[2] + b[3]) / 2) / psize
+
+    reach = min(2.5, 0.6 + 0.3 * gap)  # face sizes it may have moved since the last sighting
+
+    def fits(b):
+        if b[4] >= sure:
+            return dist(b) < reach and 0.55 < ratio(b) < 1.8
+        return dist(b) < min(reach, 0.5 + 0.1 * gap) and 0.75 < ratio(b) < 1.33
+
+    def cost(b):
+        return dist(b) + 2 * abs(math.log(ratio(b))) - 3 * b[4]
+
+    ok = [b for b in boxes if fits(b)]
+    if ok:
+        return min(ok, key=cost)
+    # lost for a few frames and a confident face is elsewhere: the track had drifted, take it
+    return max(confident, key=lambda b: b[4]) if confident and gap > 3 else None
 
 
 def reject_outliers(rows, window=7):
@@ -192,6 +209,7 @@ def main():
     detector_name = "mediapipe" if detect else "opencv-haar"
     if not detect:
         detect = load_haar()
+    sure = 0.85 if detector_name == "mediapipe" else 0.0  # the cascade gives no score
     subject_at = subject_lookup(args.subject)
 
     cap = cv2.VideoCapture(args.video)
@@ -201,6 +219,9 @@ def main():
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     every = max(1, int(round(src_fps / args.fps)))
+    # the debug sheet: 12 frames spread over the whole clip
+    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 0
+    wanted = {every * int(round(i * max(0, total - 1) / 11 / every)) for i in range(12)} if args.debug else set()
 
     rows, debug_frames = [], []
     prev = None
@@ -213,11 +234,18 @@ def main():
             index += 1
             continue
         t = index / src_fps
+        gap = 1
+        for r in reversed(rows):
+            if r["found"]:
+                break
+            gap += 1
         box = None
+        boxes = []
         for crop, ox, oy, scale in search_regions(frame, t, subject_at):
-            boxes = [(ox + x / scale, oy + y / scale, bw / scale, bh / scale, sc) for (x, y, bw, bh, sc) in detect(crop)]
-            box = pick(boxes, prev)
-            if box:
+            boxes += [(ox + x / scale, oy + y / scale, bw / scale, bh / scale, sc) for (x, y, bw, bh, sc) in detect(crop)]
+            box = pick(boxes, prev, gap, sure)
+            # a confident face right where the last one was: no need to search further
+            if box and box[4] >= sure and prev and math.hypot(box[0] + box[2] / 2 - prev[0], box[1] + box[3] / 2 - prev[1]) < 0.6 * prev[2]:
                 break
         if box:
             x, y, bw, bh, score = box
@@ -232,7 +260,7 @@ def main():
                 misses += 1
             if misses * every / src_fps > 0.5:
                 prev = None  # lost for half a second: search afresh
-        if args.debug and len(debug_frames) < 400:
+        if index in wanted:
             debug_frames.append((frame.copy(), len(rows) - 1))
         index += 1
     cap.release()
@@ -266,16 +294,17 @@ def main():
         f.write("\n")
 
     if args.debug and debug_frames:
-        picks = [debug_frames[int(i * (len(debug_frames) - 1) / 5)] for i in range(6)]
         tiles = []
-        for frame, i in picks:
+        for frame, i in debug_frames:
             r, s = rows[i], result["smooth"][i]
             color = (80, 220, 80) if r["found"] else (60, 60, 230)
             cv2.rectangle(frame, (int(r["cx"] - r["w"] / 2), int(r["cy"] - r["h"] / 2)), (int(r["cx"] + r["w"] / 2), int(r["cy"] + r["h"] / 2)), color, 4)
             cv2.circle(frame, (int(s["cx"]), int(s["cy"])), 10, (255, 160, 40), -1)
             cv2.putText(frame, f"t={r['t']:.2f}", (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.6, (255, 255, 255), 4)
             tiles.append(cv2.resize(frame, (360, int(360 * frame.shape[0] / frame.shape[1]))))
-        sheet = np.vstack([np.hstack(tiles[:3]), np.hstack(tiles[3:])])
+        while len(tiles) % 4:
+            tiles.append(np.zeros_like(tiles[0]))
+        sheet = np.vstack([np.hstack(tiles[k : k + 4]) for k in range(0, len(tiles), 4)])
         cv2.imwrite(args.debug, sheet)
 
     print(f"face: {hit}/{len(rows)} frames found by {detector_name}, smoothed track → {args.out}")

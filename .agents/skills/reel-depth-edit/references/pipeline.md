@@ -64,6 +64,7 @@ When a word's place is still unclear, cut that second out (`ffmpeg -ss 1.2 -t 0.
 | The hero word is eaten by the head                 | `dy: -80` (move up), `anchor: "aboveHead"`, or a shorter word                                                                                                                                            |
 | The hero word floats clear of the head             | `anchor: "head"`, `dy: 40`, or `x` to centre it on the face                                                                                                                                              |
 | A kicker is hidden                                 | Move it away from the person: `tl`/`tr`, or `top`                                                                                                                                                        |
+| The camera swings to a hand or the chest           | Draw the track on those frames (below); re-run `track-face.py`, which refuses weak boxes that jump; if it persists, `--haar` or a lower `camera.follow`                                                  |
 | The camera jitters                                 | Lower `camera.follow` (0.6) or check `face-debug.png` for wrong boxes; re-run with `--haar` or drop `face`                                                                                               |
 | The face leaves the frame during a punch           | Lower `camera.punch` (1.2) or set `camera.target` nearer the centre                                                                                                                                      |
 | The matte flickers on hands or a held object       | Keep `behind` words away from where the hands move in that moment, or make that beat `front`                                                                                                             |
@@ -75,3 +76,15 @@ When a word's place is still unclear, cut that second out (`ffmpeg -ss 1.2 -t 0.
 | A front line is cut at the frame edge              | Shorter words or `size`; at the end of a clip where the person walks out, `layer: "screen"`, `x: 0.5`, `follow: false`                                                                                   |
 | `check` warns `outside_safe_zone` or `line_unread` | Expected for a style this fast and big; act only when a word is actually cut or unreadable on the snapshot                                                                                               |
 | Studio changes vanished                            | A rebuild rewrites generated files; put lasting changes in `reel-plan.json`                                                                                                                              |
+
+## Checking the face track at any moment
+
+Draw the smoothed track (green) on chosen frames, side by side, to look at the moments the sheet does not cover: a raised hand, a look down, a fast walk.
+
+```bash
+node -e '
+const sm=require("./face.json").smooth, ts=process.argv.slice(1).map(Number);
+const at=t=>sm.reduce((a,b)=>Math.abs(b.t-t)<Math.abs(a.t-t)?b:a);
+console.log(ts.map((t,i)=>{const r=at(t);return `[0:v]trim=start=${t}:duration=0.04,setpts=PTS-STARTPTS,drawbox=x=${r.cx-r.w/2|0}:y=${r.cy-r.h/2|0}:w=${r.w|0}:h=${r.h|0}:color=lime:t=6,scale=216:384[v${i}]`}).join(";")+";"+ts.map((_,i)=>`[v${i}]`).join("")+`hstack=inputs=${ts.length}[o]`)' 44 45 50 51 > fc.txt
+ffmpeg -v error -y -i assets/footage.mp4 -filter_complex_script fc.txt -map "[o]" -frames:v 1 face-check.png
+```
