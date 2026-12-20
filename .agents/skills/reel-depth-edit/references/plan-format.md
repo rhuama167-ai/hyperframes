@@ -16,6 +16,7 @@
 | `style`    | see below                                      | Colours and font                                                                                             |
 | `camera`   | see below                                      | Face lock, punches, shakes                                                                                   |
 | `sfx`      | see below                                      | Sound library; `false` for none                                                                              |
+| `captions` | none                                           | Word-by-word captions of the whole transcript, see below                                                     |
 | `beats`    | `[]`                                           | The edit, one entry per beat                                                                                 |
 
 ### `style`
@@ -39,11 +40,42 @@
 | `punch`             | 1.3 (face-lock), 1.12 (push)                              | Zoom on a punched beat                                                                             |
 | `follow`            | 0.85                                                      | 0 holds the average framing, 1 pins the face to `target`                                           |
 | `target`            | `[0.5, <the face's mean height>]`                         | Where the face sits on screen, as fractions or pixels                                              |
-| `attack`, `release` | 0.18, 0.45                                                | Punch in and out, seconds                                                                          |
+| `attack`, `release` | 0.18, 0.45                                                | Punch in and out, seconds; a `zoom` beat has its own                                               |
 | `shake`             | 1                                                         | Global shake strength; 0 turns shakes off                                                          |
 | `fit`               | none                                                      | `{ "face": 0.1, "max": 1.5 }`: the resting zoom follows the face's size, see below                 |
 
 `fit` is for a person who walks in or moves toward and away from the lens. The resting zoom becomes `face` (a fraction of the frame height, or px) divided by the face's height, held between `base` and `max` and smoothed (`smooth`, default 0.25 s): a far face gets a close frame, and the frame opens back to `base` as the person arrives, so the face keeps about the same size on screen. Punches multiply on top of it (`punch / base`), so on a far shot give hero beats a gentle `punch` (1.2). Above about 1.6 total zoom a 720p phone clip turns soft: look at the snapshot.
+
+A punch level under `base` pulls out instead of in. At any moment the strongest push-in and the strongest pull-out combine, and the zoom never drops under 1.
+
+### `captions`
+
+The whole transcript as short lines, one at a time, on the screen layer (they do not move with the camera): each word pops in as it is said, the spoken word gets a box and the active colour, then rests in its own colour. Use them on any clip longer than about 20 s, or whenever every word has to read (talks, sermons, lessons); the `behind` heroes then become rare peaks on top of them.
+
+```json
+"captions": {
+  "transcript": "assets/transcript.json",
+  "fix": { "122": ["ia", "orar,"], "143": "ilegal,", "174": "cruz," },
+  "words": 3, "chars": 18, "pause": 0.3,
+  "y": 0.6, "size": 84,
+  "color": "#e5e5e5", "outline": "#050816", "active": "#fca311", "activeBg": "#14213d",
+  "emphasis": ["Cristo", "Jesus"], "emphasisColor": "#fca311"
+}
+```
+
+| Field                       | Default                                     | Meaning                                                                                                                         |
+| --------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `transcript`                | `assets/transcript.json`                    | From `npx hyperframes transcribe`                                                                                               |
+| `fix`                       | none                                        | Corrections by the transcript's own word index: a string replaces, an array splits the word's time evenly, `""` drops it        |
+| `words`, `chars`, `pause`   | 3, 18, 0.3                                  | A line ends at this many words or characters, at a pause this long, at a sentence end, or after a comma once it has two words   |
+| `y`                         | 0.6                                         | Centre of the line, fraction of the height or px. Keep the line's bottom above y 1248 on 1080×1920, where every app's UI starts |
+| `size`, `maxWidth`          | 84, 0.82 of the width                       | Largest font size; each line shrinks to fit `maxWidth`                                                                          |
+| `uppercase`                 | `true`                                      |                                                                                                                                 |
+| `color`, `outline`          | `#ffffff`, `#000000`                        | Resting word colour and its hard outline shadow                                                                                 |
+| `active`, `activeBg`        | the hero's middle colour, translucent black | The spoken word's colour and its box                                                                                            |
+| `emphasis`, `emphasisColor` | none, `active`                              | Words (any case, accents ignored) shown larger and in their own colour                                                          |
+
+A palette of four colours maps as: the darkest to `outline`, a dark one to `activeBg`, the accent to `active`, `emphasisColor` and the `style.hero` gradient, the lightest to `color` and `style.kicker`.
 
 ### `sfx`
 
@@ -70,7 +102,7 @@ Every beat has:
 | Field           | Meaning                                                                                                              |
 | --------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `id`            | kebab-case, unique; also the scene file's name                                                                       |
-| `kind`          | `behind`, `front`, `progress`, `photos`, `card`                                                                      |
+| `kind`          | `behind`, `front`, `progress`, `photos`, `card`, `zoom`                                                              |
 | `start`, `end`  | Seconds; at least 0.3 s long                                                                                         |
 | `anchor`        | `"aboveHead"`, `"head"`, `"shoulders"`, `"chest"`, `"belly"`, `"low"`, a fraction of the height, pixels, or `[x, y]` |
 | `x`, `dx`, `dy` | Override the anchor's x (fraction or px) or nudge it (px)                                                            |
@@ -130,7 +162,19 @@ Every beat has:
 | `width`                 | 0.66 of the width |                                                             |
 | `anchor`                | `"belly"`         | The card's top sits about 80 px above it                    |
 
+### `zoom`: a camera move with no graphics
+
+A slow push in (`punch` above `camera.base`) or pull out (below it) with a soft swish, for the stretches between heroes. Alternating them every 4-8 s, at sentence starts, gives a long talk moderate movement without jumps.
+
+| Field               | Default  | Meaning                                    |
+| ------------------- | -------- | ------------------------------------------ |
+| `punch`             | 1.2      | The zoom level to ease to                  |
+| `attack`, `release` | 0.8, 0.9 | Seconds to ease in and back, smooth curves |
+| `shake`             | 0        |                                            |
+| `sound`             | `true`   | `false` for a silent move                  |
+
 ## What the build writes
 
 - `index.html`: the footage, the cutout, one host per beat, every sound clip, the camera and shake keys. A grade on `#footage` or `#cutout` is kept across rebuilds.
+- `compositions/captions.html`: with `captions`, every line in one scene on its own captions track. The words and times sit in a data table at the top of its script.
 - `compositions/<id>.html`: one scene per beat. Its words are Studio variables (`word`, `kicker`, `title`…), so small copy fixes can be made in Studio, but a rebuild overwrites them: make lasting changes in the plan.

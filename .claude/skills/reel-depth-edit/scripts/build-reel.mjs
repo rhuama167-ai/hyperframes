@@ -1075,20 +1075,28 @@ function buildCamera(plan, events, tracks, W, H, duration, fps, resting) {
   const follow = mode === "face-lock" ? (cam.follow ?? 0.85) : 0;
   const attack = cam.attack ?? 0.18;
   const release = cam.release ?? 0.45;
-  // zoom envelope from punch events: a punch scales the resting zoom by level / base
+  // Zoom envelope from punch events: a punch scales the resting zoom by level / base. A level
+  // under base pulls out. The strongest push-in and the strongest pull-out at a moment combine,
+  // and the zoom never drops under 1, where the frame would show its edge.
   const punches = events
     .filter((e) => e.punch !== false)
     .map((e) => ({ ...e, level: typeof e.punch === "number" ? e.punch : punch }));
   const zoomAt = (t) => {
-    let gain = 1;
+    let inGain = 1;
+    let outGain = 1;
     for (const e of punches) {
       if (t < e.t) continue;
-      const up = easeOut3(clamp((t - e.t) / attack, 0, 1));
-      const releaseStart = Math.max(e.t + attack, e.end - 0.1);
-      const down = t > releaseStart ? 1 - easeInOut2(clamp((t - releaseStart) / release, 0, 1)) : 1;
-      gain = Math.max(gain, 1 + (e.level / base - 1) * up * down);
+      const a = e.attack ?? attack;
+      const r = e.release ?? release;
+      const ease = e.smooth ? easeInOut2 : easeOut3;
+      const up = ease(clamp((t - e.t) / a, 0, 1));
+      const releaseStart = Math.max(e.t + a, e.end - 0.1);
+      const down = t > releaseStart ? 1 - easeInOut2(clamp((t - releaseStart) / r, 0, 1)) : 1;
+      const gain = 1 + (e.level / base - 1) * up * down;
+      inGain = Math.max(inGain, gain);
+      outGain = Math.min(outGain, gain);
     }
-    return resting.at(t) * gain;
+    return Math.max(1, resting.at(t) * inGain * outGain);
   };
   // the point the camera keeps still on screen
   const step = 1 / fps;
@@ -1326,7 +1334,7 @@ function buildIndex({ plan, W, H, duration, hosts, camera, sfx, footageLane, cut
   const front = hosts.filter((h) => h.layer === "front");
   const screen = hosts.filter((h) => h.layer === "screen");
   const hostTag = (h, z) =>
-    `<div id="${h.id}" data-composition-id="${h.id}" data-composition-src="compositions/${h.id}.html" data-start="${h.start}" data-duration="${h.dur}" data-track-index="${h.lane}" data-track-kind="graphics" data-width="${W}" data-height="${H}" style="position: absolute; inset: 0; z-index: ${z}"></div>`;
+    `<div id="${h.id}" data-composition-id="${h.id}" data-composition-src="compositions/${h.id}.html" data-start="${h.start}" data-duration="${h.dur}" data-track-index="${h.lane}" data-track-kind="${h.track ?? "graphics"}" data-width="${W}" data-height="${H}" style="position: absolute; inset: 0; z-index: ${z}"></div>`;
   const cutout = plan.cutout
     ? `<video id="cutout" class="clip" src="${esc(plan.cutout)}" data-start="0" data-duration="${duration}" data-track-index="${cutoutLane}" muted playsinline data-layout-allow-occlusion${grades.cutout ?? ""} style="z-index: 50"></video>`
     : "";
@@ -1405,6 +1413,223 @@ ${MARK}
 // Main
 // ---------------------------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------------------------
+// Captions: the whole transcript as short word-by-word lines on the screen layer (outside the
+// camera), one line at a time. Words pop in as they are said; the spoken word gets a box.
+// ---------------------------------------------------------------------------------------------
+
+// Lower case, no accents, no punctuation: for matching emphasis words.
+const bare = (t) =>
+  String(t)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "");
+
+// Transcript words with the plan's fixes: { "<index>": "word" } replaces, an array splits the
+// word's time evenly, "" drops it. Indexes are the transcript's own, before any fix.
+function captionWords(cap, project) {
+  const path = join(project, cap.transcript ?? "assets/transcript.json");
+  if (!existsSync(path)) throw new Error(`captions: transcript ${path} not found`);
+  const raw = readJson(path);
+  const list = Array.isArray(raw) ? raw : (raw.words ?? []);
+  const fix = cap.fix ?? {};
+  const out = [];
+  list.forEach((w, i) => {
+    const f = fix[String(i)];
+    const texts = (f === undefined ? [w.text] : Array.isArray(f) ? f : [f])
+      .map((x) => String(x ?? "").trim())
+      .filter(Boolean);
+    const span = (w.end - w.start) / Math.max(1, texts.length);
+    texts.forEach((text, k) =>
+      out.push({ text, start: w.start + k * span, end: w.start + (k + 1) * span }),
+    );
+  });
+  return out.filter((w) => bare(w.text));
+}
+
+// Lines of up to `words` words and `chars` characters, broken at a sentence end, after a comma
+// once two words are in, and at a pause.
+function captionGroups(words, cap) {
+  const maxWords = cap.words ?? 3;
+  const maxChars = cap.chars ?? 18;
+  const pause = cap.pause ?? 0.3;
+  const groups = [];
+  let cur = [];
+  words.forEach((w, i) => {
+    const prev = words[i - 1];
+    if (cur.length) {
+      const chars = cur.reduce((n, x) => n + x.text.length + 1, 0) + w.text.length;
+      if (
+        cur.length >= maxWords ||
+        chars > maxChars ||
+        w.start - prev.end >= pause ||
+        /[.?!:;]$/.test(prev.text) ||
+        (/,$/.test(prev.text) && cur.length >= 2)
+      ) {
+        groups.push(cur);
+        cur = [];
+      }
+    }
+    cur.push(w);
+  });
+  if (cur.length) groups.push(cur);
+  return groups;
+}
+
+function sceneCaptions(cap, words, ctx, duration) {
+  const { W, H, style } = ctx;
+  const groups = captionGroups(words, cap);
+  const upper = cap.uppercase !== false;
+  const shown = (t) => (upper ? t.toLocaleUpperCase() : t);
+  const color = cap.color ?? "#ffffff";
+  const outline = cap.outline ?? "#000000";
+  const active = cap.active ?? style.hero[1];
+  const activeBg = cap.activeBg ?? "rgba(0, 0, 0, 0.6)";
+  const emphColor = cap.emphasisColor ?? active;
+  const emph = new Set((cap.emphasis ?? []).map(bare));
+  const EMPH = 1.14;
+  const GAP = 0.28; // em between words
+  const maxSize = cap.size ?? 82;
+  const maxWidth = cap.maxWidth ?? Math.round(W * 0.82);
+  const centre = Math.round(frac(cap.y ?? 0.6, H));
+  const isEmph = (w) => emph.has(bare(w.text));
+
+  const body = [];
+  const WORDS = []; // [index, enter, on, off or null, emphasised, rise]
+  const LINES = []; // [index, close, lift]
+  let floor = 0; // nothing of a line enters before the last line has left
+  let n = 0;
+  groups.forEach((g, gi) => {
+    const em =
+      g.reduce((sum, w) => sum + emWidth(shown(w.text)) * (isEmph(w) ? EMPH : 1), 0) +
+      GAP * (g.length - 1);
+    const size = Math.round(Math.min(maxSize, maxWidth / Math.max(1, em)));
+    const enterAt = g.map((w) => r3(Math.max(w.start - 0.04, floor + 0.01)));
+    const lastIn = enterAt[enterAt.length - 1] + 0.18;
+    const next = groups[gi + 1];
+    let close = Math.min(g[g.length - 1].end + 0.35, next ? next[0].start - 0.06 : duration);
+    close = r3(Math.min(duration, Math.max(close, lastIn + 0.14)));
+    floor = close;
+    const gid = `cap-g${gi}`;
+    const spans = g.map((w, k) => {
+      const i = n + k;
+      const cls = isEmph(w) ? "cap-w cap-e" : "cap-w";
+      return `<span class="${cls}" id="cap-w${i}"><span class="cap-bg" id="cap-b${i}"></span><span class="cap-t" id="cap-t${i}">${esc(shown(w.text))}</span></span>`;
+    });
+    body.push(
+      `<div class="cap-g" id="${gid}" style="top: ${Math.round(centre - size * 0.6)}px; font-size: ${size}px">${spans.join("")}</div>`,
+    );
+    g.forEach((w, k) => {
+      // the spoken word: box on, then off when the next word starts
+      const on = r3(Math.max(w.start, enterAt[k]));
+      const off = r3(k + 1 < g.length ? Math.max(enterAt[k + 1], on + 0.08) : w.end + 0.15);
+      WORDS.push([
+        n + k,
+        enterAt[k],
+        on,
+        off < close - 0.2 ? off : null,
+        isEmph(w) ? 1 : 0,
+        Math.round(size * 0.22),
+      ]);
+    });
+    LINES.push([gi, close, Math.round(size * 0.1)]);
+    n += g.length;
+  });
+  const L = [
+    `const ACTIVE = "${active}";`,
+    `const REST = ["${color}", "${emphColor}"];`,
+    `const WORDS = ${JSON.stringify(WORDS)};`,
+    `const LINES = ${JSON.stringify(LINES)};`,
+    `for (const [i, at, on, off, emph, rise] of WORDS) {`,
+    `  tl.fromTo("#cap-w" + i, { opacity: 0, y: rise, scale: 0.82 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(2.2)" }, at);`,
+    `  tl.to("#cap-b" + i, { opacity: 1, duration: 0.06, ease: "power1.out" }, on);`,
+    `  tl.to("#cap-t" + i, { color: ACTIVE, duration: 0.06 }, on);`,
+    `  if (off !== null) {`,
+    `    tl.to("#cap-b" + i, { opacity: 0, duration: 0.08 }, off);`,
+    `    tl.to("#cap-t" + i, { color: REST[emph], duration: 0.08 }, off);`,
+    `  }`,
+    `}`,
+    `for (const [g, close, lift] of LINES) {`,
+    `  tl.to("#cap-g" + g + " .cap-w", { opacity: 0, y: -lift, duration: 0.1, ease: "power2.in" }, close - 0.11);`,
+    `  tl.set("#cap-g" + g, { visibility: "hidden" }, close);`,
+    `}`,
+  ];
+
+  const shadow = [
+    `0 ${Math.round(maxSize * 0.05)}px 0 ${outline}`,
+    `0 -2px 0 ${outline}`,
+    `3px 0 0 ${outline}`,
+    `-3px 0 0 ${outline}`,
+    `0 8px 24px rgba(0, 0, 0, 0.45)`,
+  ].join(", ");
+  const css = `
+    .cap-g {
+      position: absolute;
+      left: 0;
+      width: ${W}px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: ${GAP}em;
+      white-space: nowrap;
+      font-family: "${style.font}", sans-serif;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .cap-w {
+      position: relative;
+      display: inline-block;
+      opacity: 0;
+    }
+    .cap-e {
+      font-size: ${EMPH}em;
+    }
+    .cap-bg {
+      position: absolute;
+      inset: 0.02em -0.16em;
+      border-radius: 0.2em;
+      background: ${activeBg};
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+    }
+    .cap-t {
+      position: relative;
+      color: ${color};
+      text-shadow: ${shadow};
+    }
+    .cap-e .cap-t {
+      color: ${emphColor};
+    }`;
+  return {
+    html: sceneFile({
+      id: "captions",
+      W,
+      H,
+      css,
+      body: body.join("\n    "),
+      script: indent(L),
+    }),
+    groups: groups.length,
+    words: n,
+  };
+}
+
+// A camera move without graphics: a slow push in (punch above base) or pull out (below base).
+function zoomBeat(beat, ctx) {
+  ctx.camera.push({
+    t: beat.start,
+    end: beat.end,
+    punch: beat.punch ?? 1.2,
+    shake: beat.shake ?? 0,
+    attack: beat.attack ?? 0.8,
+    release: beat.release ?? 0.9,
+    smooth: true,
+  });
+  if (beat.sound !== false) ctx.cue("swish", beat.start);
+}
+
 const WRITERS = {
   behind: sceneBehindOrFront,
   front: sceneBehindOrFront,
@@ -1459,7 +1684,8 @@ function main() {
     if (ids.has(beat.id)) throw new Error(`duplicate beat id ${beat.id}`);
     ids.add(beat.id);
     const writer = WRITERS[beat.kind];
-    if (!writer) throw new Error(`beat ${beat.id}: unknown kind "${beat.kind}"`);
+    if (!writer && beat.kind !== "zoom")
+      throw new Error(`beat ${beat.id}: unknown kind "${beat.kind}"`);
     beat.start = r3(Math.max(0, beat.start));
     beat.end = r3(Math.min(duration, beat.end));
     if (beat.end - beat.start < 0.3) throw new Error(`beat ${beat.id} is shorter than 0.3 s`);
@@ -1481,11 +1707,24 @@ function main() {
       cue: (cue, t, extra = {}) => cues.push({ cue, t: r3(t), ...extra }),
       camera: { push: (e) => cameraEvents.push(e) },
     };
+    if (beat.kind === "zoom") {
+      zoomBeat(beat, ctx);
+      continue;
+    }
     writeFileSync(join(project, "compositions", `${beat.id}.html`), writer(beat, ctx));
     const layer = beat.layer ?? DEFAULT_LAYER[beat.kind];
     if (layer === "behind" && !plan.cutout)
       warnings.push(`${beat.id}: no cutout in the plan, so "behind" draws in front of the person`);
     hosts.push({ id: beat.id, start: beat.start, dur: r3(beat.end - beat.start), layer });
+  }
+
+  if (plan.captions) {
+    if (ids.has("captions")) throw new Error('beat id "captions" is taken by the captions scene');
+    const words = captionWords(plan.captions, project);
+    const cap = sceneCaptions(plan.captions, words, { W, H, style }, duration);
+    writeFileSync(join(project, "compositions", "captions.html"), cap.html);
+    hosts.push({ id: "captions", start: 0, dur: duration, layer: "screen", track: "captions" });
+    console.log(`captions: ${cap.words} words in ${cap.groups} lines`);
   }
 
   const cameraTrack = buildCamera(plan, cameraEvents, tracks, W, H, duration, fps, resting);

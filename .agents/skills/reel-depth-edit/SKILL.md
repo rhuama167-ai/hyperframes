@@ -1,6 +1,6 @@
 ---
 name: reel-depth-edit
-description: Edit a raw talking-head clip into the "depth pop" reel style - a face-locked camera with punch-ins and shakes, big blue words that bounce in behind the speaker's head, words that tap in at belly height, photos that rise behind them, a progress pill, a UI card in front, a sound effect on every move, and an optional before/after showcase frame. Use when the person asks to edit a clip "with my skill", in this reel style, with text behind the person, face tracking on the speaker, or the before/after showcase. Builds on /hyperframes.
+description: Edit a raw talking-head clip into the "depth pop" reel style - a face-locked camera with punch-ins and shakes, big blue words that bounce in behind the speaker's head, words that tap in at belly height, photos that rise behind them, a progress pill, a UI card in front, a sound effect on every move, word-by-word dynamic captions in any colour palette for longer clips, and an optional before/after showcase frame. Use when the person asks to edit a clip "with my skill", in this reel style, with text behind the person, face tracking on the speaker, dynamic captions ("legendas dinâmicas") over a talking clip, or the before/after showcase. Builds on /hyperframes.
 metadata:
   internal: true
 ---
@@ -54,6 +54,8 @@ One beat per spoken phrase that matters. The edit is dense, about one event ever
 | Progress, time, "fast", "in minutes"  | `progress`                       | A pill fills from a low % to 100%, a riser into a pop                                                                              |
 | A tool, an app, a message             | `card`                           | A dark UI card rises in front of the body, its lines tap in                                                                        |
 | The payoff line                       | `front` + kickers, `exit: "cut"` | Held to the end; the last word arrives late, as a punchline                                                                        |
+| Every word, on a clip over about 20 s | `captions` (top level)           | Short word-by-word lines on the lower middle, the spoken word boxed in the accent colour; heroes become rare peaks above them      |
+| The stretch between peaks             | `zoom`                           | A slow push in or pull out with a soft swish, alternating every 4-8 s at sentence starts                                           |
 
 Rules that make it read:
 
@@ -64,6 +66,7 @@ Rules that make it read:
 - **Close-ups hide more.** When the face fills a third of the width, a hero behind it loses its middle three letters: give that moment's key word to a big `front` beat (`anchor: "chest"`, `size: 300`, `punch: true`, `shake: 1`) and keep `behind` for short words. Kickers sit in the hero's layer, so they hide behind a big head too: a second phrase there ("financeira?") becomes its own `front` beat.
 - **Far shots and walk-ins.** When the person is small in frame, anchor heroes at `head` (a far head is narrower than the shoulders) and set `camera.fit` so the camera comes in on the small face and opens up as they walk in (plan-format.md).
 - **Hold a hero 0.8-1.5 s**, a front word at least 0.25 s, a card 1.2 s+. Speed is the style, but nothing leaves before it is readable once.
+- **Long clips: captions carry the words, heroes are peaks.** Over about 20 s, turn on `captions` and keep one `behind` hero per 8-12 s on the phrase's strongest word; fill between with `zoom` beats. A palette from the person maps onto `captions` and `style` as plan-format.md says.
 - **The camera punches on hero beats only** (`punch: false` elsewhere is the default). Two punches closer than 0.4 s read as a jitter.
 
 ## Review before delivering

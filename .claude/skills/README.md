@@ -19,8 +19,8 @@ The `reel-depth-edit` skill turns a raw vertical clip of someone talking into
 a fast social edit: a face-locked camera with punch-ins and shakes, big words
 that bounce in behind the speaker's head (cutout occlusion), words that tap in
 at belly height, photos that rise behind them, a progress pill, a UI card in
-front, a sound effect on every move, and an optional before/after showcase
-frame. Invoke it with `/editar-reel <video>` (the command in
+front, a sound effect on every move, word-by-word captions in any palette for
+longer clips, and an optional before/after showcase frame. Invoke it with `/editar-reel <video>` (the command in
 `.claude/commands/editar-reel.md`) or by asking for the style.
 
 The skill's scripts need Node 22+, `ffmpeg`, and for the face track Python
