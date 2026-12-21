@@ -60,13 +60,14 @@ One beat per spoken phrase that matters. The edit is dense, about one event ever
 Rules that make it read:
 
 - **At most one hero word on screen.** Hero beats never overlap each other; a `front` or `photos` beat may overlap one.
-- **A hero word reads best 30-55% covered by the head.** Under 15% it floats, over 65% it is eaten: move it with `anchor`/`dy`, or pick a shorter word. Check it on the snapshot, not by estimate.
+- **A hero word reads best 30-55% covered by the head.** Under 15% it floats, over 65% it is eaten: move it with `anchor`/`dy`, or pick a shorter word. Check it on the snapshot, not by estimate. When the person wants the word read more than hidden, lift it so the head only covers its lower part (`dy` about −0.7 face heights) or sits just under it (`anchor: "aboveHead"`).
+- **Write a hero in its real case.** The reference's lowercase is for common words; names, places and names of God keep their capital (`Cristo`, `Jesus`, `Deus`). The builder prints `word` as written.
 - **Kickers are one or two short words on the side away from the face** (`tl`/`tr` above the word; `bl`/`br` only when the word sits clear of the shoulders). A long kicker runs across the head and hides behind the person.
 - **Short words make the best heroes** (3-6 letters). A long word shrinks to fit and loses its punch; split it or make it a `front` word.
 - **Close-ups hide more.** When the face fills a third of the width, a hero behind it loses its middle three letters: give that moment's key word to a big `front` beat (`anchor: "chest"`, `size: 300`, `punch: true`, `shake: 1`) and keep `behind` for short words. Kickers sit in the hero's layer, so they hide behind a big head too: a second phrase there ("financeira?") becomes its own `front` beat.
 - **Far shots and walk-ins.** When the person is small in frame, anchor heroes at `head` (a far head is narrower than the shoulders) and set `camera.fit` so the camera comes in on the small face and opens up as they walk in (plan-format.md).
 - **Hold a hero 0.8-1.5 s**, a front word at least 0.25 s, a card 1.2 s+. Speed is the style, but nothing leaves before it is readable once.
-- **Long clips: captions carry the words, heroes are peaks.** Over about 20 s, turn on `captions` and keep one `behind` hero per 8-12 s on the phrase's strongest word; fill between with `zoom` beats. A palette from the person maps onto `captions` and `style` as plan-format.md says.
+- **Long clips: captions carry the words, heroes are peaks.** Over about 20 s, turn on `captions` and keep few `behind` heroes, about one per 20-30 s, on the names and ideas the talk turns on (a 90 s sermon took three: Cristo, Jesus, Deus); fill between with `zoom` beats, and let a push-in hold through the strong word where a hero was cut. A palette from the person maps onto `captions` and `style` as plan-format.md says.
 - **The camera punches on hero beats only** (`punch: false` elsewhere is the default). Two punches closer than 0.4 s read as a jitter.
 
 ## Review before delivering
