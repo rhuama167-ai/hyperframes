@@ -1,0 +1,47 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c10-palco { background: linear-gradient(180deg, #c1ff95 0%, #6aff00 100%); color: #1f1f1f; }
+    #c10-ano { position: absolute; left: 44px; top: 300px; display: flex; font-size: 400px; font-weight: 800; letter-spacing: -0.075em; line-height: 1; height: 470px; }
+    #c10-jan { position: relative; width: 330px; height: 470px; overflow: hidden; }
+    #c10-rolo { position: absolute; left: 0; top: 0; }
+    #c10-rolo span { display: block; height: 470px; }
+  </style>
+  <div id="root" data-composition-id="cena-10-2027" data-width="1080" data-height="1920">
+    <div id="c10-palco" class="eq">
+      <svg id="c10-raios" width="1" height="1" style="position: absolute; left: 540px; top: 1920px; overflow: visible" data-layout-ignore></svg>
+      <div id="c10-ano" data-layout-ignore><span>202</span><div id="c10-jan"><div id="c10-rolo"><span>6</span><span>7</span></div></div></div>
+      <p id="c10-t0" class="t sub" style="top: 800px; font-size: 66px; font-weight: 300">Um ano de ainda mais</p>
+      <h2 id="c10-t1" class="t" style="top: 890px; font-size: 144px"><span class="linha">conexões</span></h2>
+      <h2 id="c10-t2" class="t" style="top: 890px; font-size: 144px"><span class="linha">evolução</span></h2>
+      <h2 id="c10-t3" class="t" style="top: 890px; font-size: 126px"><span class="linha">grandes</span><span class="linha">realizações</span></h2>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 6.3; // a próxima cena começa a entrar
+      const D = 6.8;
+      EQ.empurraEntrada(tl, "#c10-palco");
+      tl.fromTo("#c10-rolo", { y: 0 }, { y: -470, duration: 0.8, ease: "back.inOut(1.4)" }, V + 0.35);
+      const rs = EQ.raios("#c10-raios", { n: 24, r0: 90, r1: 660, esp: 40, cor: "#1f1f1f" });
+      tl.fromTo(rs, { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, V + 0.75);
+      tl.fromTo("#c10-raios", { rotation: 0 }, { rotation: 15, duration: D, ease: "none" }, 0);
+      EQ.entra(tl, "#c10-t0", 0, { tipo: "foco", horas: [1.8, 1.98, 2.12, 2.26, 2.38].map((h) => V + h) });
+      EQ.entra(tl, "#c10-t1", V + 2.68, { tipo: "letras" });
+      EQ.sai(tl, "#c10-t1", V + 3.36);
+      EQ.entra(tl, "#c10-t2", V + 3.58, { tipo: "letras" });
+      EQ.sai(tl, "#c10-t2", V + 4.02);
+      EQ.entra(tl, "#c10-t3", 0, { horas: [V + 4.2, V + 4.54] });
+      EQ.empurraSaida(tl, "#c10-palco", FIM);
+      window.__timelines["cena-10-2027"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,52 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c05-palco { background: linear-gradient(200deg, #c1ff95 0%, #a4ff6a 55%, #6aff00 110%); color: #1f1f1f; }
+    .c05-faixa { position: absolute; left: 0; top: 370px; display: flex; gap: 60px; font-size: 400px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; white-space: nowrap; font-family: "Sora Vazada"; }
+    .c05-oco { color: transparent; -webkit-text-stroke: 4px #1d3a08; }
+    .c05-item { position: absolute; left: 120px; display: flex; align-items: center; gap: 26px; font-weight: 800; font-size: 78px; letter-spacing: -0.05em; }
+    .c05-item svg { flex: none; }
+  </style>
+  <div id="root" data-composition-id="cena-05-asia" data-width="1080" data-height="1920">
+    <div id="c05-palco" class="eq">
+      <canvas id="c05-onda" width="1080" height="760" style="left: 0; top: 1160px" data-layout-ignore></canvas>
+      <p id="c05-na" class="t sub" style="top: 296px; font-size: 58px; font-weight: 300">Na</p>
+      <div id="c05-faixa" class="c05-faixa" data-layout-ignore><span>Ásia</span><span class="c05-oco">Ásia</span><span class="c05-oco">Ásia</span><span>Ásia</span><span class="c05-oco">Ásia</span></div>
+      <h2 id="c05-t1" class="t" style="top: 800px; font-size: 124px"><span class="linha">Imersão</span><span class="linha">tecnológica</span></h2>
+      <div id="c05-i1" class="c05-item" style="top: 800px"><svg width="72" height="72" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="#1f1f1f" /><path id="c05-v1" d="M20 37 L32 49 L53 24" fill="none" stroke="#1ed61e" stroke-width="9" /></svg><span>possibilidades</span></div>
+      <div id="c05-i2" class="c05-item" style="top: 915px"><svg width="72" height="72" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="#1f1f1f" /><path id="c05-v2" d="M20 37 L32 49 L53 24" fill="none" stroke="#1ed61e" stroke-width="9" /></svg><span>tendências</span></div>
+      <div id="c05-i3" class="c05-item" style="top: 1030px"><svg width="72" height="72" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="#1f1f1f" /><path id="c05-v3" d="M20 37 L32 49 L53 24" fill="none" stroke="#1ed61e" stroke-width="9" /></svg><span>soluções</span></div>
+      <span id="c05-e" class="etq" style="left: 120px; top: 1146px; font-size: 62px; background: #1f1f1f; color: #f1f1f1">para os próximos passos</span>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 10.5; // a próxima cena começa a entrar
+      const D = 11.0;
+      // Abre em íris a partir do ponto de chegada da rota.
+      tl.fromTo("#c05-palco", { clipPath: "circle(0px at 680px 1296px)" }, { clipPath: "circle(1750px at 680px 1296px)", duration: 0.6, ease: "power3.inOut" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c05-onda", { cor: "#1d3a08", amp: 58, fase: 2 }));
+      EQ.entra(tl, "#c05-na", 0.3, { tipo: "foco" });
+      EQ.sai(tl, "#c05-na", V + 2.6, 0);
+      tl.fromTo("#c05-faixa", { x: 700, opacity: 0 }, { x: 96, opacity: 1, duration: 0.7, ease: "power4.out" }, 0.35);
+      tl.to("#c05-faixa", { x: -2320, duration: 7.2, ease: "power1.inOut" }, V + 2.6);
+      EQ.entra(tl, "#c05-t1", 0, { horas: [V + 1.82, V + 2.18] });
+      EQ.sai(tl, "#c05-t1", V + 3.4);
+      [[1, 4.18], [2, 5.36], [3, 6.2]].forEach(([i, h]) => {
+        tl.fromTo("#c05-i" + i, { x: -140, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, V + h - 0.05);
+        tl.fromTo("#c05-v" + i, { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, V + h + 0.25);
+      });
+      EQ.etiqueta(tl, "#c05-e", V + 8.0);
+      EQ.empurraSaida(tl, "#c05-palco", FIM);
+      window.__timelines["cena-05-asia"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,67 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c11-palco { background: #1f1f1f; }
+    .c11-item { position: absolute; left: 120px; display: flex; align-items: center; gap: 28px; font-weight: 800; font-size: 92px; letter-spacing: -0.05em; }
+    .c11-item svg { flex: none; }
+    #c11-foto { position: absolute; inset: 0; background: #1d3a08; }
+    #c11-foto img { position: absolute; left: -120px; top: 560px; width: 1300px; height: 1596px; object-fit: cover; object-position: 50% 0%; }
+    #c11-veu { position: absolute; inset: 0; background: linear-gradient(180deg, #1d3a08 0%, #1d3a08 30%, rgba(29, 58, 8, 0) 58%); }
+  </style>
+  <div id="root" data-composition-id="cena-11-seguiremos" data-width="1080" data-height="1920">
+    <div id="c11-palco" class="eq">
+      <canvas id="c11-onda" width="1080" height="900" style="left: 0; top: 1020px" data-layout-ignore></canvas>
+      <p id="c11-s" class="t sub" style="top: 335px; font-size: 60px; font-weight: 300"><span class="linha">Seguiremos investindo em</span></p>
+      <h2 id="c11-t1" class="t" style="top: 430px; font-size: 134px; color: #1ed61e"><span class="linha">tecnologia</span></h2>
+      <p id="c11-s2" class="t sub" style="top: 640px; font-size: 66px; font-weight: 300">fortalecendo</p>
+      <h2 id="c11-t2" class="t" style="top: 730px; font-size: 126px"><span class="linha">alianças</span><span class="linha">estratégicas</span></h2>
+      <p id="c11-s3" class="t sub" style="top: 330px; font-size: 80px"><span class="linha">Soluções cada vez</span><span class="linha">mais</span></p>
+      <div id="c11-i1" class="c11-item" style="top: 570px"><svg width="80" height="80" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="#1ed61e" /><path id="c11-v1" d="M20 37 L32 49 L53 24" fill="none" stroke="#1f1f1f" stroke-width="9" /></svg><span>completas</span></div>
+      <div id="c11-i2" class="c11-item" style="top: 710px"><svg width="80" height="80" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="#1ed61e" /><path id="c11-v2" d="M20 37 L32 49 L53 24" fill="none" stroke="#1f1f1f" stroke-width="9" /></svg><span>inteligentes</span></div>
+      <div id="c11-i3" class="c11-item" style="top: 850px"><svg width="80" height="80" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="#1ed61e" /><path id="c11-v3" d="M20 37 L32 49 L53 24" fill="none" stroke="#1f1f1f" stroke-width="9" /></svg><span>conectadas</span></div>
+
+      <p id="c11-s4" class="t sub" style="top: 990px; font-size: 56px; font-weight: 300">às suas necessidades</p>
+      <div id="c11-foto">
+        <img src="assets/img/totem.jpg" alt="Cliente usando um totem de autoatendimento Equattro em uma loja" />
+        <div id="c11-veu" data-layout-ignore></div>
+        <p id="c11-s5" class="t sub" style="top: 310px; font-size: 76px; font-weight: 300">Para quem faz o</p>
+        <h2 id="c11-t5" class="t" style="top: 400px; font-size: 130px"><span class="linha">varejo</span><span class="linha">acontecer</span></h2>
+      </div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 13.167; // a próxima cena começa a entrar
+      const D = 13.6667;
+      EQ.empurraEntrada(tl, "#c11-palco");
+      EQ.pinta(tl, D, EQ.onda("#c11-onda", { amp: 88, vel: 0.6, fase: 1, col: 70, lin: 34 }));
+      EQ.entra(tl, "#c11-s", 0, { tipo: "foco", horas: [V, V + 0.46, V + 1.0] });
+      EQ.entra(tl, "#c11-t1", V + 1.16, { tipo: "letras" });
+      EQ.entra(tl, "#c11-s2", V + 2.2, { tipo: "foco" });
+      EQ.entra(tl, "#c11-t2", 0, { horas: [V + 2.96, V + 3.4] });
+      EQ.sai(tl, ["#c11-s", "#c11-t1", "#c11-s2", "#c11-t2"], V + 5.2);
+      EQ.entra(tl, "#c11-s3", 0, { horas: [5.66, 6.24, 6.42, 6.6].map((h) => V + h) });
+      [[1, 6.9], [2, 8.06], [3, 8.98]].forEach(([i, h]) => {
+        tl.fromTo("#c11-i" + i, { x: -140, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, V + h - 0.05);
+        tl.fromTo("#c11-v" + i, { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, V + h + 0.25);
+      });
+      EQ.entra(tl, "#c11-s4", V + 9.64, { tipo: "foco" });
+      // a loja real revela para quem é tudo isso
+      tl.fromTo("#c11-foto", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power4.inOut" }, V + 10.35);
+      tl.fromTo("#c11-foto img", { scale: 1.18, transformOrigin: "50% 40%" }, { scale: 1, duration: 1.6, ease: "power3.out" }, V + 10.35);
+      EQ.entra(tl, "#c11-s5", 0, { tipo: "foco", horas: [10.6, 10.72, 10.98, 11.2].map((h) => V + h) });
+      EQ.entra(tl, "#c11-t5", 0, { horas: [V + 11.38, V + 11.72] });
+      tl.set(["#c11-s3", "#c11-s4", "#c11-i1", "#c11-i2", "#c11-i3"], { opacity: 0 }, V + 10.95);
+      EQ.empurraSaida(tl, "#c11-palco", FIM);
+      window.__timelines["cena-11-seguiremos"] = tl;
+    })();
+  </script>
+</template>

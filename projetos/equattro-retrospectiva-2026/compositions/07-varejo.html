@@ -1,0 +1,82 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c07-palco { background: linear-gradient(180deg, #1f1f1f 0%, #1d3a08 75%, #17500a 100%); }
+    .c07-foto { position: absolute; left: 190px; top: 560px; width: 700px; height: 868px; }
+    .c07-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 44px; }
+    .c07-moldura { position: absolute; inset: -30px -34px 30px 34px; border: 5px solid #1ed61e; border-radius: 54px; }
+    .c07-leg { left: -70px; top: 560px; font-size: 56px; }
+  </style>
+  <div id="root" data-composition-id="cena-07-varejo" data-width="1080" data-height="1920">
+    <div id="c07-palco" class="eq">
+      <svg id="c07-raios" width="1" height="1" style="position: absolute; left: 1080px; top: 1920px; overflow: visible" data-layout-ignore></svg>
+      <h2 id="c07-t1" class="t" style="top: 480px; font-size: 150px"><span class="linha">Cada</span></h2>
+      <h2 id="c07-p1" class="t" style="top: 640px; font-size: 170px; color: #1ed61e"><span class="linha">viagem</span></h2>
+      <h2 id="c07-p2" class="t" style="top: 640px; font-size: 170px; color: #1ed61e"><span class="linha">reunião</span></h2>
+      <h2 id="c07-p3" class="t" style="top: 640px; font-size: 170px; color: #1ed61e"><span class="linha">parceria</span></h2>
+      <p id="c07-t2" class="t sub" style="top: 850px; font-size: 68px"><span class="linha">com um propósito</span><span class="linha">maior</span></p>
+      <div id="c07-f1" class="c07-foto">
+        <div class="c07-moldura" data-layout-ignore></div>
+        <img src="assets/img/totem.jpg" alt="Totens de autoatendimento" />
+        <span class="etq c07-leg"><span style="font-weight: 300">Totens de</span><br />autoatendimento</span>
+      </div>
+      <div id="c07-f2" class="c07-foto">
+        <div class="c07-moldura" data-layout-ignore></div>
+        <img src="assets/img/trava.jpg" alt="Travas de segurança" />
+        <span class="etq c07-leg"><span style="font-weight: 300">Travas de</span><br />segurança</span>
+      </div>
+      <div id="c07-f3" class="c07-foto">
+        <div class="c07-moldura" data-layout-ignore></div>
+        <img src="assets/img/facial.jpg" alt="Reconhecimento facial" />
+        <span class="etq c07-leg"><span style="font-weight: 300">Reconhecimento</span><br />facial</span>
+      </div>
+
+      <h2 id="c07-t3" class="t" style="top: 300px; font-size: 96px"><span class="linha">Possibilidades</span><span class="linha">em soluções</span></h2>
+      <h2 id="c07-t4" class="t" style="top: 310px; font-size: 80px"><span class="linha">Soluções reais para</span><span class="linha">o varejo alimentar</span></h2>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 9.767; // a próxima cena começa a entrar
+      const D = 10.2667;
+      EQ.empurraEntrada(tl, "#c07-palco");
+      EQ.entra(tl, "#c07-t1", V + 0.1);
+      // a palavra gira no lugar, como um painel
+      const gira = (id, em, ate) => {
+        tl.fromTo(id, { opacity: 0, y: 130, rotationX: -80, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.35, ease: "power4.out" }, em);
+        if (ate) tl.to(id, { opacity: 0, y: -130, rotationX: 80, duration: 0.22, ease: "power2.in" }, ate);
+      };
+      gira("#c07-p1", V + 0.32, V + 1.14);
+      gira("#c07-p2", V + 1.32, V + 2.04);
+      gira("#c07-p3", V + 2.2);
+      EQ.entra(tl, "#c07-t2", 0, { tipo: "foco", horas: [3.3, 3.76, 3.82, 4.36].map((h) => V + h) });
+      EQ.sai(tl, ["#c07-t1", "#c07-p3", "#c07-t2"], V + 4.86);
+      const rs = EQ.raios("#c07-raios", { n: 16, r0: 60, r1: 620, esp: 44 });
+      // cada palavra faz os raios da marca crescerem um passo
+      [[0, 0.45, 0.32], [0.45, 0.7, 1.32], [0.7, 1, 2.2], [1, 1.25, 4.3], [1.25, 1, 4.95]].forEach(([de, ate, h]) =>
+        tl.fromTo(rs, { scaleX: de }, { scaleX: ate, duration: 0.5, ease: "power4.out", stagger: 0.012, immediateRender: de === 0 }, V + h),
+      );
+      const fotos = [["#c07-f1", 5.05, 6.55, -3], ["#c07-f2", 6.62, 7.85, 2.5], ["#c07-f3", 7.92, null, -2]];
+      fotos.forEach(([id, em, ate, rot], i) => {
+        const lado = i % 2 ? -1 : 1;
+        tl.fromTo(id, { x: 1150 * lado, rotation: 14 * lado }, { x: 0, rotation: rot, duration: 0.6, ease: "power4.out" }, V + em);
+        tl.fromTo(id + " .c07-moldura", { x: -34, y: 30 }, { x: 0, y: 0, duration: 0.6, ease: "power3.out" }, V + em + 0.25);
+        EQ.etiqueta(tl, id + " .c07-leg", V + em + 0.3);
+        if (ate) tl.to(id, { x: -1200 * lado, rotation: -14 * lado, duration: 0.4, ease: "power3.in" }, V + ate - 0.12);
+      });
+      EQ.entra(tl, "#c07-t3", 0, { horas: [5.72, 6.58, 6.78].map((h) => V + h - 0.35) });
+      EQ.sai(tl, "#c07-t3", V + 7.05);
+      EQ.entra(tl, "#c07-t4", 0, { horas: [7.2, 7.26, 7.56, 7.9, 8.0, 8.34].map((h) => V + h) });
+      EQ.empurraSaida(tl, "#c07-palco", FIM);
+      window.__timelines["cena-07-varejo"] = tl;
+    })();
+  </script>
+</template>

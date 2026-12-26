@@ -1,0 +1,53 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c03-palco { background: linear-gradient(180deg, #1d3a08 0%, #17500a 48%, #0fae08 120%); }
+    .c03-carta { position: absolute; left: 120px; top: 640px; width: 768px; height: 250px; border-radius: 34px; display: flex; align-items: center; padding: 0 44px; font-weight: 800; font-size: 84px; letter-spacing: -0.05em; line-height: 1.02; }
+  </style>
+  <div id="root" data-composition-id="cena-03-encontros" data-width="1080" data-height="1920">
+    <div id="c03-palco" class="eq">
+      <canvas id="c03-onda" width="1080" height="760" style="left: 0; top: 1160px" data-layout-ignore></canvas>
+      <h2 id="c03-t" class="t" style="top: 300px; font-size: 84px"><span class="linha">Em 2026,</span><span class="linha">estivemos em</span></h2>
+      <div id="c03-k1" class="c03-carta" style="background: #f1f1f1; color: #1f1f1f"><span>Grandes encontros</span></div>
+      <div id="c03-k2" class="c03-carta" style="background: #1f1f1f; color: #f1f1f1"><span>Reuniões estratégicas</span></div>
+      <div id="c03-k3" class="c03-carta" style="font-size: 70px; background: #c1ff95; color: #1f1f1f"><span>Eventos que ampliam horizontes</span></div>
+      <div id="c03-k4" class="c03-carta" style="background: #1ed61e; color: #1f1f1f"><span>Conexões mais fortes</span></div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 10.133; // a próxima cena começa a entrar
+      const D = 10.6333;
+      EQ.empurraEntrada(tl, "#c03-palco");
+      EQ.pinta(tl, D, EQ.onda("#c03-onda", { cor: "#6aff00", amp: 62 }));
+      EQ.entra(tl, "#c03-t", V + 0.05, { tipo: "letras" });
+      // Pilha: a carta em foco ocupa o centro, a próxima espera embaixo, a anterior recua e some.
+      const cartas = ["#c03-k1", "#c03-k2", "#c03-k3", "#c03-k4"];
+      const foco = [1.5, V + 4.1, V + 5.74, V + 7.92];
+      const espera = { y: 262, scale: 0.66, opacity: 1 };
+      const passou = { y: -204, scale: 0.6, opacity: 0.35 };
+      const mov = { duration: 0.6, ease: "power4.inOut" };
+      tl.set(cartas, { transformOrigin: "50% 50%" }, 0);
+      tl.fromTo(cartas[0], { y: 500, scale: 0.4, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.3)" }, foco[0]);
+      cartas.slice(1).forEach((c, i) => {
+        const entrada = i === 0 ? foco[0] + 0.45 : foco[i] - 0.05;
+        tl.fromTo(c, { y: 520, scale: 0.2, opacity: 0 }, { ...espera, duration: 0.5, ease: "power4.out" }, entrada);
+        tl.to(c, { y: 0, scale: 1, ...mov }, foco[i + 1] - 0.3);
+        tl.to(cartas[i], { ...passou, ...mov }, foco[i + 1] - 0.3);
+        if (i > 0) tl.to(cartas[i - 1], { opacity: 0, y: -300, duration: 0.3, ease: "power2.in" }, foco[i + 1] - 0.35);
+      });
+      tl.to(cartas[2], { opacity: 0, duration: 0.3, ease: "power2.in" }, foco[3] + 0.45);
+      tl.to(cartas[3], { scale: 1.06, duration: 0.35, ease: "back.out(2.5)" }, V + 8.6);
+      EQ.empurraSaida(tl, "#c03-palco", FIM);
+      window.__timelines["cena-03-encontros"] = tl;
+    })();
+  </script>
+</template>

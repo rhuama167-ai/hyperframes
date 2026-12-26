@@ -1,0 +1,96 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .c13-q { position: absolute; inset: 0; overflow: hidden; }
+    #c13-a { background: #1f1f1f; }
+    #c13-b { background: #1ed61e; color: #1f1f1f; }
+    #c13-c { background: linear-gradient(180deg, #1d3a08 0%, #17500a 50%, #0fae08 125%); }
+    .c13-pilar { position: absolute; left: 120px; width: 768px; height: 190px; border-radius: 28px; display: flex; align-items: center; padding-left: 44px; font-weight: 800; font-size: 112px; letter-spacing: -0.05em; }
+    .c13-faixa { position: absolute; left: 0; top: 1330px; display: flex; gap: 40px; font-size: 420px; font-weight: 800; letter-spacing: -0.07em; line-height: 1; white-space: nowrap; font-family: "Sora Vazada"; }
+    .c13-oco { color: transparent; -webkit-text-stroke: 4px #1f1f1f; }
+  </style>
+  <div id="root" data-composition-id="cena-13-juntos" data-width="1080" data-height="1920">
+    <div id="c13-palco" class="eq">
+      <div id="c13-a" class="c13-q">
+        <svg id="c13-raios" width="1" height="1" style="position: absolute; left: 540px; top: 1920px; overflow: visible" data-layout-ignore></svg>
+        <p id="c13-a1" class="t sub" style="top: 330px; font-size: 80px; font-weight: 300"><span class="linha">O futuro não se</span><span class="linha">constrói</span></p>
+        <h2 id="c13-a2" class="t" style="top: 530px; font-size: 180px"><span class="linha">sozinho</span></h2>
+        <p id="c13-a3" class="t sub" style="top: 330px; font-size: 80px; font-weight: 300">Se constrói com</p>
+        <div id="c13-p3" class="c13-pilar" style="top: 1010px; background: #1ed61e; color: #1f1f1f"><span>visão</span></div>
+        <div id="c13-p2" class="c13-pilar" style="top: 800px; background: #f1f1f1; color: #1f1f1f"><span>confiança</span></div>
+        <div id="c13-p1" class="c13-pilar" style="top: 590px; background: #c1ff95; color: #1f1f1f"><span>parceria</span></div>
+      </div>
+      <div id="c13-b" class="c13-q">
+        <div id="c13-f" class="c13-faixa" data-layout-ignore><span>2027</span><span class="c13-oco">2027</span><span>2027</span></div>
+        <p id="c13-b0" class="t sub" style="top: 380px; font-size: 80px; font-weight: 300">Em 2027,</p>
+        <h2 id="c13-b1" class="t" style="top: 480px; font-size: 158px"><span class="linha">seguimos</span><span class="linha">juntos</span></h2>
+        <h2 id="c13-b2" class="t" style="top: 480px; font-size: 128px"><span class="linha">Mais</span><span class="linha">preparados</span></h2>
+        <h2 id="c13-b3" class="t" style="top: 800px; font-size: 128px"><span class="linha">Mais</span><span class="linha">conectados</span></h2>
+      </div>
+      <div id="c13-c" class="c13-q">
+        <canvas id="c13-onda" width="1080" height="820" style="left: 0; top: 1100px" data-layout-ignore></canvas>
+        <p id="c13-c0" class="t sub" style="top: 430px; font-size: 72px; font-weight: 300"><span class="linha">Com a mesma</span></p>
+        <h2 id="c13-c1" class="t" style="top: 530px; font-size: 112px"><span class="linha">determinação</span><span class="linha">de sempre</span></h2>
+        <p id="c13-c2" class="t sub" style="top: 330px; font-size: 76px; font-weight: 300">Entregar o nosso</p>
+        <h2 id="c13-c3" class="t" style="top: 420px; font-size: 190px; color: #c1ff95"><span class="linha">melhor</span></h2>
+        <p id="c13-c4" class="t sub" style="top: 680px; font-size: 76px; font-weight: 300"><span class="linha">e transformar o</span></p>
+        <h2 id="c13-c5" class="t" style="top: 780px; font-size: 104px"><span class="linha">futuro do varejo</span><span class="linha">alimentar</span></h2>
+      </div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 15.833; // a próxima cena começa a entrar
+      const D = 16.3333;
+      EQ.empurraEntrada(tl, "#c13-palco");
+      // A: sozinho, depois os três pilares se empilham de baixo para cima
+      EQ.entra(tl, "#c13-a1", 0, { tipo: "foco", horas: [0, 0.08, 0.38, 0.58, 0.72].map((h) => V + h) });
+      EQ.entra(tl, "#c13-a2", V + 1.16, { tipo: "letras" });
+      EQ.sai(tl, ["#c13-a1", "#c13-a2"], V + 1.84);
+      EQ.entra(tl, "#c13-a3", 0, { tipo: "foco", horas: [2.14, 2.26, 2.74].map((h) => V + h) });
+      [["#c13-p3", 2.84], ["#c13-p2", 3.42], ["#c13-p1", 3.98]].forEach(([id, h]) =>
+        tl.fromTo(id, { y: -1300, rotation: -5 }, { y: 0, rotation: 0, duration: 0.5, ease: "bounce.out" }, V + h - 0.2),
+      );
+      // um raio sozinho; cada pilar traz mais raios até a marca se completar
+      const rs = EQ.raios("#c13-raios", { n: 24, r0: 90, r1: 620, esp: 40 });
+      tl.fromTo(rs[18], { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power4.out" }, V + 0.9);
+      rs.forEach((r, i) => {
+        if (i === 18 || i < 11 && i > 0) return;
+        const passo = Math.abs(i === 0 ? 6 : i - 18);
+        tl.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power4.out" }, V + (passo <= 2 ? 2.96 : passo <= 4 ? 3.54 : 4.1));
+      });
+      // B: seguimos juntos
+      const B = V + 4.85;
+      tl.to(["#c13-a3", "#c13-p1", "#c13-p2", "#c13-p3"], { y: -900, duration: 0.45, ease: "power3.in" }, B - 0.1);
+      tl.fromTo("#c13-b", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power4.inOut" }, B);
+      tl.fromTo("#c13-f", { x: 40 }, { x: -1160, duration: 5, ease: "none" }, B);
+      EQ.entra(tl, "#c13-b0", V + 5.08, { tipo: "foco" });
+      EQ.entra(tl, "#c13-b1", 0, { horas: [V + 6.44, V + 6.84] });
+      EQ.sai(tl, ["#c13-b0", "#c13-b1"], V + 7.42);
+      EQ.entra(tl, "#c13-b2", 0, { tipo: "lado", horas: [V + 7.62, V + 7.8] });
+      EQ.entra(tl, "#c13-b3", 0, { tipo: "lado", horas: [V + 8.62, V + 8.72] });
+      // C: a promessa
+      const C = V + 9.45;
+      tl.fromTo("#c13-c", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power4.inOut" }, C - 0.1);
+      EQ.pinta(tl, D, EQ.onda("#c13-onda", { cor: "#6aff00", amp: 74, vel: 0.6, fase: 4 }));
+      EQ.entra(tl, "#c13-c0", 0, { tipo: "foco", horas: [9.6, 9.72, 9.82].map((h) => V + h) });
+      EQ.entra(tl, "#c13-c1", 0, { horas: [V + 10.02, V + 10.7, V + 10.86] });
+      EQ.sai(tl, ["#c13-c0", "#c13-c1"], V + 11.48);
+      EQ.entra(tl, "#c13-c2", 0, { tipo: "foco", horas: [11.72, 12.14, 12.26].map((h) => V + h) });
+      EQ.entra(tl, "#c13-c3", V + 12.36, { tipo: "letras" });
+      EQ.entra(tl, "#c13-c4", 0, { tipo: "foco", horas: [12.78, 13.0, 13.54].map((h) => V + h) });
+      EQ.entra(tl, "#c13-c5", 0, { horas: [13.6, 13.9, 14.04, 14.4].map((h) => V + h) });
+      tl.set(["#c13-b2", "#c13-b3"], { opacity: 0 }, C + 0.4);
+      EQ.empurraSaida(tl, "#c13-palco", FIM);
+      window.__timelines["cena-13-juntos"] = tl;
+    })();
+  </script>
+</template>

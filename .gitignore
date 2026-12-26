@@ -131,6 +131,7 @@ packages/studio/data/
 !.claude/skills/seam-craft
 !.claude/skills/captions-overlay
 !.claude/skills/oversized-cursor
+!.claude/skills/marca-equattro
 
 .agents/*
 !.agents/skills
@@ -142,6 +143,7 @@ packages/studio/data/
 !.agents/skills/seam-craft
 !.agents/skills/captions-overlay
 !.agents/skills/oversized-cursor
+!.agents/skills/marca-equattro
 skills-lock.json
 
 # Skills from other PRs (not managed here)
@@ -167,6 +169,7 @@ launch-video*/
 !skills/launch-video/
 ab-test/
 compositions/
+!projetos/*/compositions/
 video-6-2-patched/
 claude-design-hyperframes-video/
 # Per-site video work at the repo root (huly-*, raycast-*, etc.)

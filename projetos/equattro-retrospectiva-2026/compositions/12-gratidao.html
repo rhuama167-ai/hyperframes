@@ -1,0 +1,45 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c12-palco { background: #f1f1f1; color: #1f1f1f; }
+    #c12-raios { position: absolute; left: 1080px; top: 1660px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="cena-12-gratidao" data-width="1080" data-height="1920">
+    <div id="c12-palco" class="eq">
+      <svg id="c12-raios" width="1" height="1" data-layout-ignore></svg>
+      <p id="c12-t0" class="t sub" style="top: 310px; font-size: 70px; font-weight: 300">Aos nossos</p>
+      <h2 id="c12-t1" class="t" style="top: 400px; font-size: 134px"><span class="linha">clientes,</span><span class="linha">parceiros</span></h2>
+      <p id="c12-t2" class="t sub" style="top: 700px; font-size: 62px"><span class="linha">e a todos que fazem</span><span class="linha">parte dessa história</span></p>
+      <p id="c12-t3" class="t sub" style="top: 560px; font-size: 68px; font-weight: 300"><span class="linha">O nosso</span><span class="linha">reconhecimento</span><span class="linha">e a nossa</span></p>
+      <span id="c12-e" class="etq" style="left: 120px; top: 830px; font-size: 144px; background: #1f1f1f; color: #f1f1f1">gratidão</span>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 7.1; // a próxima cena começa a entrar
+      const D = 7.6;
+      EQ.empurraEntrada(tl, "#c12-palco");
+      const rs = EQ.raios("#c12-raios", { n: 20, r0: 80, r1: 700, esp: 54 });
+      tl.fromTo(rs, { scaleX: 0 }, { scaleX: 0.72, duration: 0.9, ease: "power3.out", stagger: 0.02 }, 0.3);
+      tl.fromTo("#c12-raios", { rotation: -20 }, { rotation: 10, duration: D, ease: "none" }, 0);
+      EQ.entra(tl, "#c12-t0", V, { tipo: "foco" });
+      EQ.entra(tl, "#c12-t1", 0, { horas: [V + 0.34, V + 1.16] });
+      EQ.entra(tl, "#c12-t2", 0, { tipo: "foco", horas: [1.72, 1.86, 1.94, 2.22, 2.46, 2.7, 3.02, 3.26].map((h) => V + h) });
+      EQ.sai(tl, ["#c12-t0", "#c12-t1", "#c12-t2"], V + 3.95);
+      EQ.entra(tl, "#c12-t3", 0, { horas: [4.22, 4.3, 4.48, 5.34, 5.5, 5.56].map((h) => V + h) });
+      EQ.etiqueta(tl, "#c12-e", V + 5.62);
+      // o gesto da gratidão: os raios se abrem por inteiro
+      tl.to(rs, { scaleX: 1, duration: 0.6, ease: "back.out(1.6)", stagger: 0.01 }, V + 5.66);
+      EQ.empurraSaida(tl, "#c12-palco", FIM);
+      window.__timelines["cena-12-gratidao"] = tl;
+    })();
+  </script>
+</template>

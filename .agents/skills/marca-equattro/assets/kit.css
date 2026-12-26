@@ -1,0 +1,75 @@
+/* Equattro · tokens e peças de lettering usadas por todas as cenas */
+@font-face {
+  font-family: "Sora";
+  src: url("fonts/sora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+}
+.eq {
+  --verde: #1ed61e;
+  --preto: #1f1f1f;
+  --branco: #f1f1f1;
+  --verde-a: #00d400;
+  --verde-b: #1d3a08;
+  --claro-a: #c1ff95;
+  --claro-b: #6aff00;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "Sora", sans-serif;
+  color: var(--branco);
+}
+.eq * {
+  box-sizing: border-box;
+}
+.eq .fundo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.eq canvas,
+.eq .marca-dagua {
+  position: absolute;
+}
+.eq .t {
+  position: absolute;
+  left: 120px;
+  width: 780px;
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+.eq .sub {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+.eq .w {
+  display: inline-block;
+  white-space: pre;
+}
+.eq .linha {
+  display: block;
+  white-space: nowrap;
+}
+/* etiqueta: a caixa branca com aba lateral usada nas peças da loja Equattro */
+.eq .etq {
+  position: absolute;
+  display: block;
+  white-space: nowrap;
+  background: #fff;
+  color: var(--preto);
+  border-left: 22px solid var(--verde);
+  padding: 14px 30px 20px 26px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+/* Sora ExtraBold só com "Ásia" e algarismos, contornos unidos: para letras vazadas */
+@font-face {
+  font-family: "Sora Vazada";
+  src: url("fonts/sora-vazada-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+}

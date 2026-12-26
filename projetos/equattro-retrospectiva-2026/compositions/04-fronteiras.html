@@ -1,0 +1,56 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c04-palco { background: #1f1f1f; }
+  </style>
+  <div id="root" data-composition-id="cena-04-fronteiras" data-width="1080" data-height="1920">
+    <div id="c04-palco" class="eq">
+      <canvas id="c04-globo" width="1080" height="1920" style="left: 0; top: 0" data-layout-ignore></canvas>
+      <h2 id="c04-t1" class="t" style="top: 300px; font-size: 134px"><span class="linha">Cruzamos</span><span class="linha">fronteiras</span></h2>
+      <h2 id="c04-t2" class="t" style="top: 300px; font-size: 134px"><span class="linha">Novos</span><span class="linha">mercados</span></h2>
+      <p id="c04-t3a" class="t sub" style="top: 300px; font-size: 64px; font-weight: 300">No cenário</p>
+      <h2 id="c04-t3" class="t" style="top: 380px; font-size: 118px"><span class="linha">internacional</span></h2>
+      <h2 id="c04-t4" class="t" style="top: 300px; font-size: 134px"><span class="linha">Parcerias</span></h2>
+      <p id="c04-t5" class="t sub" style="top: 456px; font-size: 68px"><span class="linha">que vão muito além</span><span class="linha">do presente</span></p>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/terra.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 9.933; // a próxima cena começa a entrar
+      const D = 10.4333;
+      EQ.empurraEntrada(tl, "#c04-palco");
+      // Do Brasil à Ásia: o globo gira e a rota se desenha até a próxima cena.
+      const globo = EQ.globo("#c04-globo", { raio: 640, cx: 540, cy: 1370 });
+      const est = { lon: -72, lat: -6, k: 0 };
+      const brasil = [-51.9, -14.2];
+      const asia = [112, 28];
+      const desenha = () => globo.desenha(est.lon, est.lat, { de: brasil, para: asia, ate: est.k });
+      tl.fromTo(est, { lon: -72, lat: -6 }, { lon: -48, lat: 2, duration: 2.0, ease: "power1.out", onUpdate: desenha }, 0);
+      tl.to(est, { lon: 98, lat: 22, duration: 7.2, ease: "power2.inOut", onUpdate: desenha }, 2.0);
+      tl.fromTo(est, { k: 0 }, { k: 1, duration: 7.0, ease: "power2.inOut", onUpdate: desenha }, 1.9);
+      desenha();
+      EQ.entra(tl, "#c04-t1", 0, { horas: [V, V + 0.34] });
+      EQ.sai(tl, "#c04-t1", V + 1.6);
+      EQ.entra(tl, "#c04-t2", 0, { tipo: "lado", horas: [V + 1.84, V + 2.22] });
+      EQ.sai(tl, "#c04-t2", V + 3.55);
+      EQ.entra(tl, "#c04-t3a", V + 3.8, { tipo: "foco" });
+      EQ.entra(tl, "#c04-t3", V + 4.3, { tipo: "letras" });
+      EQ.sai(tl, ["#c04-t3a", "#c04-t3"], V + 6.25);
+      EQ.entra(tl, "#c04-t4", V + 6.55, { tipo: "letras" });
+      EQ.entra(tl, "#c04-t5", 0, { tipo: "foco", horas: [7.36, 7.7, 7.84, 8.12, 8.34, 8.54].map((h) => V + h) });
+      // mergulho no ponto de chegada: vira o fundo da cena seguinte
+      tl.to("#c04-globo", { scale: 7, transformOrigin: "680px 1296px", duration: 0.5, ease: "power3.in" }, FIM);
+      tl.to(["#c04-t4", "#c04-t5"], { opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, FIM);
+      window.__timelines["cena-04-fronteiras"] = tl;
+    })();
+  </script>
+</template>

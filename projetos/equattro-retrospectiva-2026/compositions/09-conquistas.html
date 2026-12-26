@@ -1,0 +1,54 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c09-palco { background: linear-gradient(180deg, #1d3a08 0%, #17500a 55%, #0fae08 125%); }
+    .c09-linha { position: absolute; left: 120px; width: 960px; height: 118px; }
+    .c09-a { position: absolute; left: 0; top: 0; bottom: 0; width: 620px; display: flex; align-items: center; padding-left: 34px; font-weight: 800; font-size: 72px; letter-spacing: -0.05em; }
+    .c09-b { position: absolute; left: 620px; right: 0; top: 0; bottom: 0; }
+  </style>
+  <div id="root" data-composition-id="cena-09-conquistas" data-width="1080" data-height="1920">
+    <div id="c09-palco" class="eq">
+      <img id="c09-4" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 60px; top: 1200px; width: 1200px; opacity: 0.35" data-layout-ignore />
+      <h2 id="c09-t" class="t" style="top: 300px; font-size: 100px"><span class="linha">Conquistas</span><span class="linha">de 2026</span></h2>
+      <div class="c09-linha" id="c09-l1" style="top: 560px"><div class="c09-a" style="background: #f1f1f1; color: #1f1f1f"><span>Parcerias</span></div><div class="c09-b" style="background: #1ed61e" data-layout-ignore></div></div>
+      <div class="c09-linha" id="c09-l2" style="top: 684px"><div class="c09-a" style="background: #1f1f1f; color: #f1f1f1"><span>Tecnologias</span></div><div class="c09-b" style="background: #c1ff95" data-layout-ignore></div></div>
+      <div class="c09-linha" id="c09-l3" style="top: 808px"><div class="c09-a" style="background: #c1ff95; color: #1f1f1f"><span>Migrações</span></div><div class="c09-b" style="background: #1f1f1f" data-layout-ignore></div></div>
+      <div class="c09-linha" id="c09-l4" style="top: 932px"><div class="c09-a" style="background: #1ed61e; color: #1f1f1f"><span>Inaugurações</span></div><div class="c09-b" style="background: #f1f1f1" data-layout-ignore></div></div>
+      <div class="c09-linha" id="c09-l5" style="top: 1056px"><div class="c09-a" style="background: #f1f1f1; color: #1f1f1f"><span>Projetos</span></div><div class="c09-b" style="background: #6aff00" data-layout-ignore></div></div>
+
+      <p id="c09-t2" class="t sub" style="top: 600px; font-size: 76px; font-weight: 300"><span class="linha">O início de uma</span><span class="linha">nova etapa de</span></p>
+      <h2 id="c09-t3" class="t" style="top: 800px; font-size: 158px; color: #c1ff95"><span class="linha">expansão</span></h2>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 8.267; // a próxima cena começa a entrar
+      const D = 8.7667;
+      EQ.empurraEntrada(tl, "#c09-palco");
+      EQ.entra(tl, "#c09-t", 0.2, { tipo: "letras" });
+      tl.fromTo("#c09-4", { y: 500 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0.2);
+      [0.26, 1.4, 2.36, 3.22, 4.06].forEach((h, i) => {
+        const id = "#c09-l" + (i + 1);
+        tl.fromTo(id + " .c09-a", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, V + h - 0.1);
+        tl.fromTo(id + " .c09-a span", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power4.out" }, V + h);
+        tl.fromTo(id + " .c09-b", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power4.out" }, V + h + 0.12);
+      });
+      // "nova etapa de expansão": as linhas saem para os lados e a palavra se expande
+      const E = V + 5.4;
+      tl.to([1, 2, 3, 4, 5].map((i) => "#c09-l" + i), { x: (i) => (i % 2 ? -1200 : 1000), duration: 0.45, ease: "power3.in", stagger: 0.03 }, E - 0.3);
+      EQ.entra(tl, "#c09-t2", 0, { horas: [5.56, 5.64, 5.92, 6.12, 6.24, 6.4, 6.78].map((h) => V + h) });
+      const letras = EQ.quebra("#c09-t3", "letra");
+      letras.forEach((l, i) => tl.fromTo(l, { opacity: 0, x: -58 * i }, { opacity: 1, x: 0, duration: 0.65, ease: "power4.out" }, V + 6.86));
+      EQ.empurraSaida(tl, "#c09-palco", FIM);
+      window.__timelines["cena-09-conquistas"] = tl;
+    })();
+  </script>
+</template>

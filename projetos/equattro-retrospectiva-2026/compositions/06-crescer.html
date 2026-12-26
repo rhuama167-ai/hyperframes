@@ -1,0 +1,71 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .c06-q { position: absolute; inset: 0; overflow: hidden; }
+    #c06-a { background: #1ed61e; color: #1f1f1f; }
+    #c06-b { background: #1f1f1f; }
+    #c06-c { background: #f1f1f1; color: #1f1f1f; }
+    .c06-bloco { position: absolute; background: #1ed61e; bottom: 0; width: 216px; }
+  </style>
+  <div id="root" data-composition-id="cena-06-crescer" data-width="1080" data-height="1920">
+    <div id="c06-palco" class="eq">
+      <div id="c06-a" class="c06-q">
+        <svg id="c06-setas" width="1080" height="640" viewBox="0 0 1080 640" style="position: absolute; left: 0; top: 1180px" data-layout-ignore>
+          <g fill="none" stroke="#1f1f1f" stroke-width="64"><path class="c06-seta" d="M60 60 L320 320 L60 580" /><path class="c06-seta" d="M380 60 L640 320 L380 580" /><path class="c06-seta" d="M700 60 L960 320 L700 580" /></g>
+        </svg>
+        <p id="c06-a1" class="t sub" style="top: 560px; font-size: 84px; font-weight: 300">Crescer exige</p>
+        <h2 id="c06-a2" class="t" style="top: 670px; font-size: 134px"><span class="linha">movimento</span></h2>
+      </div>
+      <div id="c06-b" class="c06-q">
+        <svg id="c06-olho" width="1" height="1" style="position: absolute; left: 540px; top: 1500px; overflow: visible" data-layout-ignore></svg>
+        <p id="c06-b1" class="t sub" style="top: 560px; font-size: 84px; font-weight: 300">Evoluir exige</p>
+        <h2 id="c06-b2" class="t" style="top: 650px; font-size: 230px; color: #1ed61e"><span class="linha">visão</span></h2>
+      </div>
+      <div id="c06-c" class="c06-q">
+        <div class="c06-bloco" style="left: 0; height: 200px" data-layout-ignore></div><div class="c06-bloco" style="left: 216px; height: 310px" data-layout-ignore></div><div class="c06-bloco" style="left: 432px; height: 420px" data-layout-ignore></div><div class="c06-bloco" style="left: 648px; height: 530px" data-layout-ignore></div><div class="c06-bloco" style="left: 864px; height: 640px" data-layout-ignore></div>
+        <p id="c06-c1" class="t sub" style="top: 460px; font-size: 76px; font-weight: 300"><span class="linha">Construir o futuro</span><span class="linha">exige</span></p>
+        <h2 id="c06-c2" class="t" style="top: 650px; font-size: 158px"><span class="linha">coragem</span></h2>
+        <span id="c06-c3" class="etq" style="left: 120px; top: 860px; font-size: 80px; background: #1f1f1f; color: #f1f1f1">para ir além</span>
+      </div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const V = 0.4; // a fala desta cena começa aqui; os tempos abaixo são V + tempo da palavra
+      const FIM = 6.7; // a próxima cena começa a entrar
+      const D = 7.2;
+      EQ.empurraEntrada(tl, "#c06-palco");
+      const B = V + 1.72;
+      const C = V + 2.86;
+      // crescer / movimento
+      EQ.entra(tl, "#c06-a1", 0, { tipo: "lado", horas: [V + 0.2, V + 0.6] });
+      EQ.entra(tl, "#c06-a2", V + 0.9, { tipo: "letras" });
+      tl.fromTo(".c06-seta", { x: -1100 }, { x: 0, duration: 0.7, ease: "power4.out", stagger: { each: 0.09, from: "end" } }, 0.35);
+      tl.to(".c06-seta", { x: 1300, duration: 0.6, ease: "power3.in", stagger: { each: 0.05, from: "end" } }, B - 0.55);
+      // evoluir / visão: a tela abre como um olhar
+      tl.fromTo("#c06-b", { clipPath: "ellipse(1400px 0px at 540px 800px)" }, { clipPath: "ellipse(1400px 1500px at 540px 800px)", duration: 0.45, ease: "power3.inOut" }, B - 0.2);
+      const rs = EQ.raios("#c06-olho", { n: 24, r0: 210, r1: 640, esp: 26 });
+      tl.fromTo(rs, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out", stagger: 0.012 }, B + 0.1);
+      EQ.entra(tl, "#c06-b1", B + 0.05, { tipo: "foco" });
+      EQ.entra(tl, "#c06-b2", V + 2.46, { tipo: "letras" });
+      // construir / coragem: degraus sobem
+      tl.fromTo("#c06-c", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.inOut" }, C + 0.1);
+      tl.fromTo(".c06-bloco", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "power4.out", stagger: 0.13 }, C + 0.4);
+      EQ.entra(tl, "#c06-c1", 0, { horas: [3.3, 3.7, 3.88, 4.2].map((h) => V + h) });
+      EQ.entra(tl, "#c06-c2", V + 4.55, { tipo: "letras" });
+      EQ.etiqueta(tl, "#c06-c3", V + 5.1);
+      // painéis já cobertos saem de cena
+      tl.set(["#c06-a1", "#c06-a2"], { opacity: 0 }, B + 0.3);
+      tl.set(["#c06-b1", "#c06-b2"], { opacity: 0 }, C + 0.55);
+      EQ.empurraSaida(tl, "#c06-palco", FIM);
+      window.__timelines["cena-06-crescer"] = tl;
+    })();
+  </script>
+</template>
