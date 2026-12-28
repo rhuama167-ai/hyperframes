@@ -1671,14 +1671,34 @@ const DEFAULT_LAYER = {
   card: "front",
 };
 
+// Graded copies written by bake-grade.mjs stand in for the footage and its cutouts, as long as they
+// still belong to this plan: a moved beat or a new grade needs them baked again.
+function useGraded(plan) {
+  const { graded } = plan;
+  if (!graded) return false;
+  const shape = (cutout) =>
+    JSON.stringify(
+      Array.isArray(cutout) ? cutout.map((c) => [c.id, c.start, c.duration]) : Boolean(cutout),
+    );
+  if (
+    JSON.stringify(graded.grade) !== JSON.stringify(plan.grade) ||
+    shape(graded.cutout) !== shape(plan.cutout)
+  )
+    throw new Error("the graded copies do not match the plan any more: run bake-grade.mjs again");
+  plan.footage = graded.footage;
+  plan.cutout = graded.cutout;
+  return true;
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const plan = readJson(args.plan);
   const project = args.project;
+  if (!plan.footage) throw new Error("plan.footage is required");
+  const baked = useGraded(plan);
   const W = plan.canvas?.width ?? 1080;
   const H = plan.canvas?.height ?? 1920;
   const fps = plan.canvas?.fps ?? 30;
-  if (!plan.footage) throw new Error("plan.footage is required");
   const footagePath = join(project, plan.footage);
   if (!existsSync(footagePath)) throw new Error(`footage not found: ${footagePath}`);
   const probed = probeDuration(footagePath);
@@ -1770,7 +1790,10 @@ function main() {
   );
   assignLanes(sfx.clips, nextLane);
 
-  const grades = keptGrades(indexPath);
+  // the colour is already in the baked files: a grade in the page would apply it twice
+  const grades = baked ? {} : keptGrades(indexPath);
+  if (plan.grade && !baked)
+    warnings.push("the plan has a grade that is not in the picture yet: run bake-grade.mjs");
   if (grades.footage && typeof plan.cutout === "string" && !grades.cutout)
     warnings.push(
       "the footage is graded but the cutout is not: give #cutout the same grade or the person will not match",

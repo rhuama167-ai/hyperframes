@@ -18,6 +18,7 @@ Regras deste comando:
 - Se a pessoa mandar uma paleta de cores, aplique-a nas legendas e nas palavras-heróis como o `plan-format.md` explica. Se pedir efeitos leves, use `sfx.volume` 0.4-0.5; se pedir sem efeitos sonoros, use `"sfx": false`; se pedir zoom moderado, mantenha o zoom entre 1.04 e 1.4.
 - Vídeo com mais de um minuto: não recorte tudo; depois do plano, rode `cutout-beats.mjs`, que recorta a pessoa só sob as palavras-heróis. Se o vídeo já vem com cortes, termine cada palavra-herói dentro da mesma tomada.
 - Nunca coloque música de fundo, a não ser que a pessoa peça.
+- Ajuste de cor: ponha em `grade` no plano e rode `bake-grade.mjs` antes do render. Cor calculada na página deixa o render várias vezes mais lento.
 - Mostre o plano de batidas numa tabela curta (tempo, palavras, efeito) e espere o "ok" antes de renderizar, a não ser que o pedido diga "sem paradas".
 - Antes de entregar: `npx hyperframes check` sem erros, snapshots de cada batida revisados, áudio medido.
 - Se o pedido mencionar "antes/depois", "vitrine" ou "showcase", gere também a moldura com `build-showcase.mjs` depois do render.

@@ -36,9 +36,9 @@ Footage and cutout always move together inside `#cam`, so the matte never slips.
 6. **Sound and photos.** Resolve one file per cue (`whoosh`, `swish`, `impact`, `pop`, `tap`, `riser`) with `npx hyperframes media-use resolve --type sfx --intent "<cue>" --project .`, two takes for `whoosh` and `impact`. Photos are the person's own (listings, products, screenshots) or `/media-use` images.
 7. **The plan.** Write `reel-plan.json` from the transcript with the beat grammar below; every field is in [references/plan-format.md](references/plan-format.md), a full example in [examples/reel-plan.example.json](examples/reel-plan.example.json). Show the person the beat list (time, words, effect) in one short table before building, unless they asked for no stops.
 8. **Build.** `node <SKILL_DIR>/scripts/build-reel.mjs reel-plan.json` writes `index.html` and one `compositions/<beat-id>.html` per beat.
-9. **Grade.** The reference look is cool and desaturated so the blue type pops. Grade the footage and the cutout identically, or the person will not match the plate: `npx hyperframes media-treatment --selector '#footage' --grading '{"adjust":{"saturation":-0.4,"temperature":-0.12,"contrast":-0.05,"blacks":0.06}}' --apply`, then the same with `--selector '#cutout'`. Rebuilding keeps both grades.
+9. **Grade.** The reference look is cool and desaturated so the blue type pops; a clip that already looks good needs only a touch. Set it in the plan, `"grade": { "saturation": -0.4, "temperature": -0.12, "contrast": -0.05, "blacks": 0.06 }`, run `node <SKILL_DIR>/scripts/bake-grade.mjs reel-plan.json`, and build again. It writes the colour into copies of the footage and of every cutout, so the person always matches the plate and the render does not work it out again on every frame (on a 4-core machine without a GPU, a clip with captions rendered about three times faster). To try values live in Studio, `npx hyperframes media-treatment --selector '#footage' --grading '{"adjust":{...}}' --apply` (and the same on `#cutout`) does the same maths in the page; move the final values to the plan before rendering.
 10. **Check and look.** `npx hyperframes lint`, `npx hyperframes check --json`, then `npx hyperframes snapshot --at <each beat start + 0.35>` and look at every frame (the review list below). Fix in the plan and rebuild, never by hand-editing generated files: a rebuild overwrites them.
-11. **Deliver.** Preview, then `npx hyperframes render -o renders/edit.mp4` when the person approves.
+11. **Deliver.** Preview, then `npx hyperframes render -o renders/edit.mp4` when the person approves. With the grade baked, `-w 4` on a 4-core machine is faster than the automatic worker count; time a few seconds first (`--start 6 --end 10`).
 12. **Showcase (optional).** The reel's before/after frame with comment, chat prompt and timeline: `node <SKILL_DIR>/scripts/build-showcase.mjs --after renders/edit.mp4 --before assets/footage.mp4 --plan reel-plan.json --out showcase --comment "..." --prompt "..." --badge "..."`, then lint and render that folder.
 
 ## The beat grammar
@@ -78,13 +78,14 @@ On each snapshot: the hero word is behind the head and still readable; nothing i
 
 ## Files
 
-| File                                                   | What                                                                     |
-| ------------------------------------------------------ | ------------------------------------------------------------------------ |
-| [references/style-dna.md](references/style-dna.md)     | The reference reel decoded: layers, sizes, colours, eases, rhythm, sound |
-| [references/plan-format.md](references/plan-format.md) | Every field of `reel-plan.json`                                          |
-| [references/pipeline.md](references/pipeline.md)       | Tools, installs, horizontal clips, troubleshooting                       |
-| `scripts/measure-subject.mjs`                          | Head, shoulder, chest and belly lines from the cutout's alpha            |
-| `scripts/track-face.py`                                | Smoothed per-frame face track (MediaPipe, OpenCV fallback)               |
-| `scripts/cutout-beats.mjs`                             | Alpha cutouts for the `behind` and `photos` stretches only               |
-| `scripts/build-reel.mjs`                               | Plan → HyperFrames project (scenes, camera, shakes, sfx)                 |
-| `scripts/build-showcase.mjs`                           | The before/after presentation frame                                      |
+| File                                                   | What                                                                           |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| [references/style-dna.md](references/style-dna.md)     | The reference reel decoded: layers, sizes, colours, eases, rhythm, sound       |
+| [references/plan-format.md](references/plan-format.md) | Every field of `reel-plan.json`                                                |
+| [references/pipeline.md](references/pipeline.md)       | Tools, installs, horizontal clips, troubleshooting                             |
+| `scripts/measure-subject.mjs`                          | Head, shoulder, chest and belly lines from the cutout's alpha                  |
+| `scripts/track-face.py`                                | Smoothed per-frame face track (MediaPipe, OpenCV fallback)                     |
+| `scripts/cutout-beats.mjs`                             | Alpha cutouts for the `behind` and `photos` stretches only                     |
+| `scripts/bake-grade.mjs`                               | Writes the plan's colour grade into the footage and cutouts, for a fast render |
+| `scripts/build-reel.mjs`                               | Plan → HyperFrames project (scenes, camera, shakes, sfx)                       |
+| `scripts/build-showcase.mjs`                           | The before/after presentation frame                                            |

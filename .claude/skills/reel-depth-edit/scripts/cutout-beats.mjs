@@ -122,9 +122,11 @@ async function main() {
   };
   await Promise.all(Array.from({ length: args.jobs }, work));
 
-  // matte files of beats that are gone
+  // matte files of beats that are gone, with their graded copies (bake-grade.mjs)
   const keep = new Set(list.map((s) => `${s.id}.webm`));
-  for (const f of readdirSync(dir)) if (f.endsWith(".webm") && !keep.has(f)) rmSync(join(dir, f));
+  for (const f of readdirSync(dir))
+    if (f.endsWith(".webm") && !keep.has(f.replace(/-graded\.webm$/, ".webm")))
+      rmSync(join(dir, f));
 
   plan.cutout = list.map((s) => ({
     id: s.id,
