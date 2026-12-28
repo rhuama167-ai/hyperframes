@@ -4,20 +4,20 @@
 
 ## Top level
 
-| Field      | Default                                        | Meaning                                                                                                      |
-| ---------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `footage`  | required                                       | The clip, with its own voice (`assets/footage.mp4`)                                                          |
-| `cutout`   | none                                           | Alpha cutout of the same clip (`assets/cutout.webm`). Without it, `behind` beats draw in front of the person |
-| `subject`  | none                                           | `subject.json` from `measure-subject.mjs`: body lines for anchors                                            |
-| `face`     | none                                           | `face.json` from `track-face.py`: the camera's face lock and the head the words ride on                      |
-| `canvas`   | `{ "width": 1080, "height": 1920, "fps": 30 }` | Output size                                                                                                  |
-| `duration` | the footage's length                           | Seconds; beats are clamped to it                                                                             |
-| `lang`     | `"pt-BR"`                                      | The page's language tag                                                                                      |
-| `style`    | see below                                      | Colours and font                                                                                             |
-| `camera`   | see below                                      | Face lock, punches, shakes                                                                                   |
-| `sfx`      | see below                                      | Sound library; `false` for none                                                                              |
-| `captions` | none                                           | Word-by-word captions of the whole transcript, see below                                                     |
-| `beats`    | `[]`                                           | The edit, one entry per beat                                                                                 |
+| Field      | Default                                        | Meaning                                                                                                                                                                                           |
+| ---------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `footage`  | required                                       | The clip, with its own voice (`assets/footage.mp4`)                                                                                                                                               |
+| `cutout`   | none                                           | Alpha cutout of the same clip (`assets/cutout.webm`), or a list of stretches `{ id, src, start, duration }` written by `cutout-beats.mjs`. Without it, `behind` beats draw in front of the person |
+| `subject`  | none                                           | `subject.json` from `measure-subject.mjs`: body lines for anchors                                                                                                                                 |
+| `face`     | none                                           | `face.json` from `track-face.py`: the camera's face lock and the head the words ride on                                                                                                           |
+| `canvas`   | `{ "width": 1080, "height": 1920, "fps": 30 }` | Output size                                                                                                                                                                                       |
+| `duration` | the footage's length                           | Seconds; beats are clamped to it                                                                                                                                                                  |
+| `lang`     | `"pt-BR"`                                      | The page's language tag                                                                                                                                                                           |
+| `style`    | see below                                      | Colours and font                                                                                                                                                                                  |
+| `camera`   | see below                                      | Face lock, punches, shakes                                                                                                                                                                        |
+| `sfx`      | see below                                      | Sound library; `false` for none                                                                                                                                                                   |
+| `captions` | none                                           | Word-by-word captions of the whole transcript, see below                                                                                                                                          |
+| `beats`    | `[]`                                           | The edit, one entry per beat                                                                                                                                                                      |
 
 ### `style`
 

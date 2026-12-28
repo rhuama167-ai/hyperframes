@@ -8,8 +8,13 @@ Detector: MediaPipe's face detector (model downloaded once from storage.googleap
 measure-subject.mjs) each frame is searched in a crop around the head, upscaled, which finds the
 small faces of full-body shots that a whole-frame search misses.
 
+Frames without a face (a head in profile, turned to a screen, or too far) get the head from
+MediaPipe's body pose model, matched to the face boxes of the same clip. --no-pose turns it off.
+
 Output, in source pixels: samples (raw detections, found or interpolated) and smooth (zero-phase
 Gaussian smoothing, sigma 0.12 s for position and 0.3 s for size), which the camera follows.
+Hard cuts in the clip are found too (cuts, in seconds): the track starts afresh at each one and is
+never smoothed across it, so the camera jumps with the cut instead of sliding into the new shot.
 Needs: pip install mediapipe opencv-python-headless numpy
 """
 
@@ -27,6 +32,25 @@ MODEL_URL = (
     "https://storage.googleapis.com/mediapipe-models/face_detector/"
     "blaze_face_short_range/float16/latest/blaze_face_short_range.tflite"
 )
+POSE_URL = (
+    "https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
+    "pose_landmarker_full/float16/latest/pose_landmarker_full.task"
+)
+
+
+def cached_model(url):
+    """The model's local path, downloaded once."""
+    cache = os.path.join(os.path.expanduser("~"), ".cache", "reel-depth-edit")
+    os.makedirs(cache, exist_ok=True)
+    path = os.path.join(cache, url.rsplit("/", 1)[1])
+    if not os.path.exists(path):
+        try:
+            urllib.request.urlretrieve(url, path + ".part")
+            os.replace(path + ".part", path)
+        except OSError as err:
+            print(f"warn: could not download {url.rsplit('/', 1)[1]} ({err})", file=sys.stderr)
+            return None
+    return path
 
 
 def load_mediapipe(model_path):
@@ -36,16 +60,9 @@ def load_mediapipe(model_path):
         from mediapipe.tasks.python import vision
     except ImportError:
         return None
+    model_path = model_path or cached_model(MODEL_URL)
     if not model_path:
-        cache = os.path.join(os.path.expanduser("~"), ".cache", "reel-depth-edit")
-        os.makedirs(cache, exist_ok=True)
-        model_path = os.path.join(cache, "blaze_face_short_range.tflite")
-        if not os.path.exists(model_path):
-            try:
-                urllib.request.urlretrieve(MODEL_URL, model_path)
-            except OSError as err:
-                print(f"warn: could not download the MediaPipe face model ({err}); using OpenCV", file=sys.stderr)
-                return None
+        return None
     options = vision.FaceDetectorOptions(
         base_options=mp_python.BaseOptions(model_asset_path=model_path),
         min_detection_confidence=0.45,
@@ -81,6 +98,91 @@ def load_haar():
         return [(int(x), int(y), int(w), int(h), 0.5) for (x, y, w, h) in found]
 
     return detect
+
+
+def load_pose(model_path):
+    """frame -> (head x, head y, body scale) from the body pose, or None."""
+    try:
+        import mediapipe as mp
+        from mediapipe.tasks import python as mp_python
+        from mediapipe.tasks.python import vision
+    except ImportError:
+        return None
+    model_path = model_path or cached_model(POSE_URL)
+    if not model_path:
+        return None
+    options = vision.PoseLandmarkerOptions(
+        base_options=mp_python.BaseOptions(model_asset_path=model_path),
+        min_pose_detection_confidence=0.5,
+        min_pose_presence_confidence=0.5,
+    )
+    try:
+        landmarker = vision.PoseLandmarker.create_from_options(options)
+    except (OSError, RuntimeError) as err:
+        print(f"warn: the pose model could not start ({err})", file=sys.stderr)
+        return None
+
+    def head(bgr):
+        h, w = bgr.shape[:2]
+        fit = min(1.0, 960 / max(h, w))
+        small = cv2.resize(bgr, None, fx=fit, fy=fit, interpolation=cv2.INTER_AREA) if fit < 1 else bgr
+        rgb = np.ascontiguousarray(cv2.cvtColor(small, cv2.COLOR_BGR2RGB))
+        found = landmarker.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)).pose_landmarks
+        if not found:
+            return None
+        lm = found[0]
+        nose, ears = lm[0], (lm[7], lm[8])
+        if max(nose.visibility, ears[0].visibility, ears[1].visibility) < 0.5 or not 0 < nose.x < 1:
+            return None
+        x = (nose.x + (ears[0].x + ears[1].x) / 2) / 2 * w
+        y = (nose.y + (ears[0].y + ears[1].y) / 2) / 2 * h
+        shoulders = ((lm[11].x + lm[12].x) / 2 * w, (lm[11].y + lm[12].y) / 2 * h)
+        hips = ((lm[23].x + lm[24].x) / 2 * w, (lm[23].y + lm[24].y) / 2 * h)
+        torso = math.hypot(shoulders[0] - hips[0], shoulders[1] - hips[1])
+        return (x, y, torso) if torso > 1 else None
+
+    head.close = landmarker.close
+    return head
+
+
+def fill_from_pose(video, rows, every, head):
+    """Give the frames without a face the head of the body pose. Frames that have both tell how
+    the face box sits on that head, and its size against the torso."""
+    missing = {i for i, r in enumerate(rows) if not r["found"]}
+    found = [i for i, r in enumerate(rows) if r["found"] and r["score"] >= 0.85]
+    if not missing or len(found) < 5:
+        return 0
+    both = set(found[:: max(1, len(found) // 60)])
+    heads = {}
+    cap = cv2.VideoCapture(video)
+    for i in range(len(rows)):
+        for _ in range(every - 1 if i else 0):
+            cap.grab()
+        if not cap.grab():
+            break
+        if i in missing or i in both:
+            ok, frame = cap.retrieve()
+            at = head(frame) if ok else None
+            if at:
+                heads[i] = at
+    cap.release()
+    pairs = [(rows[i], heads[i]) for i in both if i in heads]
+    if len(pairs) < 5:
+        return 0
+    size = float(np.median([r["h"] / t for r, (_, _, t) in pairs]))
+    dx = float(np.median([(r["cx"] - x) / r["h"] for r, (x, _, _) in pairs]))
+    dy = float(np.median([(r["cy"] - y) / r["h"] for r, (_, y, _) in pairs]))
+    typical = float(np.median([r["h"] for r, _ in pairs]))
+    count = 0
+    for i in sorted(missing):
+        if i not in heads:
+            continue
+        x, y, torso = heads[i]
+        # a bent or half-hidden body shortens the torso: keep the size near the clip's own
+        h = min(1.5 * typical, max(0.5 * typical, size * torso))
+        rows[i].update(cx=x + dx * h, cy=y + dy * h, w=h, h=h, found=True, score=0.5, by="pose")
+        count += 1
+    return count
 
 
 def subject_lookup(path):
@@ -156,6 +258,24 @@ def pick(boxes, prev, gap=1, sure=0.85):
     return max(confident, key=lambda b: b[4]) if confident and gap > 3 else None
 
 
+def thumb(frame):
+    small = cv2.resize(frame, (54, 96), interpolation=cv2.INTER_AREA)
+    return cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.float32)
+
+
+def find_cuts(diffs, floor=5.0, ratio=3.3, window=6):
+    """Hard cuts: frames whose change from the frame before stands far above the changes around it.
+    A fast pan changes many frames in a row by about the same, so it never stands out."""
+    cuts = []
+    for i in range(1, len(diffs)):
+        near = sorted(diffs[max(1, i - window) : i] + diffs[i + 1 : i + 1 + window])
+        if len(near) > 2:
+            near = near[:-1]  # another cut a few frames away must not hide this one
+        if diffs[i] > floor and diffs[i] > ratio * max(0.5, near[-1] if near else 0):
+            cuts.append(i)
+    return cuts
+
+
 def reject_outliers(rows, window=7):
     """Drop detections far from the local median of their neighbours; they get interpolated."""
     found = [i for i, r in enumerate(rows) if r["found"]]
@@ -181,16 +301,19 @@ def gaussian_smooth(values, sigma_samples):
     return list(np.convolve(padded, kernel, mode="valid"))
 
 
-def interpolate_gaps(rows):
+def interpolate_gaps(rows, shots):
+    """Fill the frames without a face, inside each shot. A shot with no face at all bridges its
+    neighbours."""
     found = [i for i, r in enumerate(rows) if r["found"]]
     if not found:
         return False
-    for key in ("cx", "cy", "w", "h"):
-        xs = np.array(found, dtype=float)
-        ys = np.array([rows[i][key] for i in found], dtype=float)
-        filled = np.interp(np.arange(len(rows)), xs, ys)
-        for i, r in enumerate(rows):
-            r[key] = float(filled[i])
+    source = [dict(r) for r in rows]
+    for a, b in shots:
+        own = [i for i in found if a <= i < b] or found
+        for key in ("cx", "cy", "w", "h"):
+            filled = np.interp(np.arange(a, b), own, [source[i][key] for i in own])
+            for i in range(a, b):
+                rows[i][key] = float(filled[i - a])
     return True
 
 
@@ -202,6 +325,8 @@ def main():
     ap.add_argument("--subject", help="subject.json from measure-subject.mjs, to search around the head")
     ap.add_argument("--model", help="MediaPipe .tflite face model (default: download once)")
     ap.add_argument("--haar", action="store_true", help="force the OpenCV Haar detector")
+    ap.add_argument("--pose-model", help="MediaPipe .task pose model (default: download once)")
+    ap.add_argument("--no-pose", action="store_true", help="leave frames without a face to interpolation")
     ap.add_argument("--debug", help="write a contact sheet with the boxes drawn")
     args = ap.parse_args()
 
@@ -223,20 +348,27 @@ def main():
     total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 0
     wanted = {every * int(round(i * max(0, total - 1) / 11 / every)) for i in range(12)} if args.debug else set()
 
-    rows, debug_frames = [], []
-    prev = None
+    rows, debug_frames, diffs = [], [], []
+    prev = last = None
+    quiet = 0.0  # the usual change between frames, for spotting a cut while reading
     index = 0
     while True:
         ok, frame = cap.read()
         if not ok:
             break
+        now = thumb(frame)
+        diffs.append(0.0 if last is None else float(np.mean(np.abs(now - last))))
+        last = now
+        if index and diffs[-1] > 5 and diffs[-1] > 3.3 * max(0.5, quiet):
+            prev = None  # looks like a cut: search the new shot afresh
+        quiet = 0.7 * quiet + 0.3 * min(diffs[-1], 12.0)
         if index % every:
             index += 1
             continue
         t = index / src_fps
         gap = 1
         for r in reversed(rows):
-            if r["found"]:
+            if r["found"] or prev is None:
                 break
             gap += 1
         box = None
@@ -267,13 +399,27 @@ def main():
     if hasattr(detect, "close"):
         detect.close()
 
-    reject_outliers(rows)
+    cuts = find_cuts(diffs)
+    edges = sorted({0, len(rows), *(min(len(rows), -(-c // every)) for c in cuts)})
+    shots = list(zip(edges[:-1], edges[1:]))
+    for a, b in shots:
+        reject_outliers(rows[a:b])
+    posed = 0
+    if not args.no_pose and any(not r["found"] for r in rows):
+        head = load_pose(args.pose_model)
+        if head:
+            posed = fill_from_pose(args.video, rows, every, head)
+            head.close()
+            for a, b in shots:
+                reject_outliers(rows[a:b])
     hit = sum(1 for r in rows if r["found"])
-    if not interpolate_gaps(rows):
+    if not interpolate_gaps(rows, shots):
         sys.exit("no face found on any frame; try --subject, or a clip where the face is visible")
     step = 1.0 / (src_fps / every)
-    smooth = {k: gaussian_smooth([r[k] for r in rows], 0.12 / step) for k in ("cx", "cy")}
-    smooth.update({k: gaussian_smooth([r[k] for r in rows], 0.3 / step) for k in ("w", "h")})
+    smooth = {}
+    for keys, sigma in ((("cx", "cy"), 0.12), (("w", "h"), 0.3)):
+        for k in keys:
+            smooth[k] = [v for a, b in shots for v in gaussian_smooth([r[k] for r in rows[a:b]], sigma / step)]
     result = {
         "source": args.video,
         "width": width,
@@ -282,6 +428,7 @@ def main():
         "detector": detector_name,
         "found": hit,
         "frames": len(rows),
+        "cuts": [round(c / src_fps, 4) for c in cuts],
         "note": "Source pixels. smooth is what the camera follows; samples marks interpolated frames found=false.",
         "samples": [{k: (round(v, 1) if isinstance(v, float) else v) for k, v in r.items()} for r in rows],
         "smooth": [
@@ -307,7 +454,10 @@ def main():
         sheet = np.vstack([np.hstack(tiles[k : k + 4]) for k in range(0, len(tiles), 4)])
         cv2.imwrite(args.debug, sheet)
 
-    print(f"face: {hit}/{len(rows)} frames found by {detector_name}, smoothed track → {args.out}")
+    print(
+        f"face: {hit}/{len(rows)} frames found by {detector_name} ({posed} from the body pose), "
+        f"{len(cuts)} hard cut(s), smoothed track → {args.out}"
+    )
     if hit < 0.6 * len(rows):
         print("warn: under 60% of frames found a face; check the debug sheet before trusting the camera", file=sys.stderr)
 

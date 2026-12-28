@@ -12,10 +12,11 @@ Regras deste comando:
 - Responda em português.
 - Se nenhum vídeo foi informado, peça o caminho do arquivo e pare.
 - Crie o projeto numa pasta nova ao lado do vídeo (`<nome-do-video>-reel/`), nunca dentro deste repositório.
-- Transcreva no idioma falado (`--model small --language pt` para português).
+- Transcreva no idioma falado (`--model small --language pt` para português; em vídeo com mais de um minuto, `--engine parakeet`, mais rápido e mais preciso) e confira de novo, em separado, os trechos que não fizerem sentido.
 - Faça o recorte da pessoa, a medição do corpo e o rastreamento do rosto, e confira as imagens de debug antes de montar o plano.
 - Vídeo com mais de uns 20 s (pregação, aula, palestra): ligue as legendas dinâmicas (`captions`) com a fala inteira, poucas palavras-heróis atrás da pessoa (uma a cada 20-30 s, só nomes e ideias centrais, com a maiúscula certa: Cristo, Jesus, Deus) e batidas `zoom` entre elas. Corrija a transcrição em `captions.fix`.
-- Se a pessoa mandar uma paleta de cores, aplique-a nas legendas e nas palavras-heróis como o `plan-format.md` explica. Se pedir efeitos leves, use `sfx.volume` 0.4-0.5; se pedir zoom moderado, mantenha o zoom entre 1.04 e 1.4.
+- Se a pessoa mandar uma paleta de cores, aplique-a nas legendas e nas palavras-heróis como o `plan-format.md` explica. Se pedir efeitos leves, use `sfx.volume` 0.4-0.5; se pedir sem efeitos sonoros, use `"sfx": false`; se pedir zoom moderado, mantenha o zoom entre 1.04 e 1.4.
+- Vídeo com mais de um minuto: não recorte tudo; depois do plano, rode `cutout-beats.mjs`, que recorta a pessoa só sob as palavras-heróis. Se o vídeo já vem com cortes, termine cada palavra-herói dentro da mesma tomada.
 - Nunca coloque música de fundo, a não ser que a pessoa peça.
 - Mostre o plano de batidas numa tabela curta (tempo, palavras, efeito) e espere o "ok" antes de renderizar, a não ser que o pedido diga "sem paradas".
 - Antes de entregar: `npx hyperframes check` sem erros, snapshots de cada batida revisados, áudio medido.

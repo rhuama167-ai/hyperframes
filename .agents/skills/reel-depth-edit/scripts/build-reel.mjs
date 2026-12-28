@@ -129,7 +129,8 @@ function emWidth(text) {
 // Tracks: face (track-face.py) and subject (measure-subject.mjs)
 // ---------------------------------------------------------------------------------------------
 
-function interpolator(samples, keys) {
+// `cuts` are the clip's hard cuts: a value is never blended across one.
+function interpolator(samples, keys, cuts = []) {
   if (!samples?.length) return null;
   return (t) => {
     if (t <= samples[0].t) return samples[0];
@@ -144,6 +145,8 @@ function interpolator(samples, keys) {
     }
     const a = samples[lo];
     const b = samples[hi];
+    const cut = cuts.find((c) => c > a.t + 1e-3 && c <= b.t + 1e-3);
+    if (cut !== undefined) return t >= cut - 1e-3 ? b : a;
     const k = (t - a.t) / (b.t - a.t || 1);
     const out = { t };
     for (const key of keys) out[key] = a[key] + (b[key] - a[key]) * k;
@@ -154,11 +157,13 @@ function interpolator(samples, keys) {
 function loadTracks(plan, project, W, H) {
   let faceAt = null;
   let subjectAt = null;
+  let cuts = [];
   if (plan.face) {
     const p = join(project, plan.face);
     if (existsSync(p)) {
       const face = readJson(p);
-      faceAt = interpolator(face.smooth ?? face.samples, ["cx", "cy", "w", "h"]);
+      cuts = face.cuts ?? [];
+      faceAt = interpolator(face.smooth ?? face.samples, ["cx", "cy", "w", "h"], cuts);
     } else
       console.warn(
         `warn: face track ${plan.face} not found; anchors fall back to the subject or defaults`,
@@ -169,14 +174,8 @@ function loadTracks(plan, project, W, H) {
     if (existsSync(p)) {
       const subject = readJson(p);
       const flat = subject.samples.map((s) => ({ t: s.t, headCx: s.headCx, ...s.anchors }));
-      subjectAt = interpolator(flat, [
-        "headCx",
-        "head",
-        "aboveHead",
-        "shoulders",
-        "chest",
-        "belly",
-      ]);
+      const keys = ["headCx", "head", "aboveHead", "shoulders", "chest", "belly"];
+      subjectAt = interpolator(flat, keys, cuts);
     } else console.warn(`warn: subject file ${plan.subject} not found`);
   }
   const DEFAULT_Y = {
@@ -239,7 +238,7 @@ function loadTracks(plan, project, W, H) {
     }
     return null;
   }
-  return { point, head, hasFace: Boolean(faceAt), hasSubject: Boolean(subjectAt) };
+  return { point, head, cuts, hasFace: Boolean(faceAt), hasSubject: Boolean(subjectAt) };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -448,19 +447,27 @@ function followLines(sel, tracks, beat) {
   if (!h0) return [];
   const amount = typeof beat.follow === "number" ? beat.follow : 1;
   const step = 1 / 15;
-  const pts = [];
-  for (let t = 0; t <= beat.end - beat.start + 1e-6; t += step) {
+  const length = beat.end - beat.start;
+  const jumps = tracks.cuts.map((c) => c - start).filter((c) => c > 0.02 && c < length);
+  const times = [];
+  for (let t = 0; t <= length + 1e-6; t += step)
+    if (!jumps.some((c) => Math.abs(c - t) < 0.02)) times.push([t, 0]);
+  for (const c of jumps) times.push([c, 1]);
+  times.sort((a, b) => a[0] - b[0]);
+  const pts = times.map(([t, jump]) => {
     const h = tracks.head(start + t);
-    pts.push([r3(t), Math.round((h.x - h0.x) * amount), Math.round((h.y - h0.y) * amount)]);
-  }
+    const at = [r3(t), Math.round((h.x - h0.x) * amount), Math.round((h.y - h0.y) * amount)];
+    return jump ? [...at, 1] : at;
+  });
   const moved = pts.some(([, x, y]) => Math.abs(x) > 1 || Math.abs(y) > 1);
   if (!moved) return [];
   return [
     `    const FOLLOW = ${JSON.stringify(pts)};`,
     `    for (let i = 1; i < FOLLOW.length; i++) {`,
     `      const [t0] = FOLLOW[i - 1];`,
-    `      const [t, x, y] = FOLLOW[i];`,
-    `      tl.to("${sel}", { x, y, duration: t - t0, ease: "none" }, t0);`,
+    `      const [t, x, y, cut] = FOLLOW[i];`,
+    `      if (cut) tl.set("${sel}", { x, y }, t - 0.016);`,
+    `      else tl.to("${sel}", { x, y, duration: t - t0, ease: "none" }, t0);`,
     `    }`,
   ];
 }
@@ -1047,12 +1054,15 @@ function restingZoom(plan, tracks, H, duration, fps) {
     }
     const sigma = Math.max(1, (cam.fit.smooth ?? 0.25) * fps);
     const reach = Math.ceil(sigma * 3);
+    const edges = [0, ...tracks.cuts.map((c) => Math.round(c * fps)).filter((c) => c < n), n];
+    let shot = 0;
     curve = raw.map((_, i) => {
+      while (i >= edges[shot + 1]) shot++;
       let sum = 0;
       let weight = 0;
       for (let k = -reach; k <= reach; k++) {
         const g = Math.exp(-(k * k) / (2 * sigma * sigma));
-        sum += raw[clamp(i + k, 0, n - 1)] * g;
+        sum += raw[clamp(i + k, edges[shot], edges[shot + 1] - 1)] * g;
         weight += g;
       }
       return sum / weight;
@@ -1114,6 +1124,7 @@ function buildCamera(plan, events, tracks, W, H, duration, fps, resting) {
     : mode === "face-lock"
       ? { x: W / 2, y: clamp(mean.y, H * 0.26, H * 0.42) }
       : mean;
+  const cutFrames = new Set(tracks.cuts.map((c) => Math.round(c * fps)));
   const keys = [];
   heads.forEach((h, i) => {
     const t = i * step;
@@ -1124,18 +1135,21 @@ function buildCamera(plan, events, tracks, W, H, duration, fps, resting) {
     // screen = s * world + offset; keep f at target, then clamp so the frame never shows an edge
     const x = clamp(target.x - s * f.x, W - s * W, 0);
     const y = clamp(target.y - s * f.y, H - s * H, 0);
-    keys.push([
+    const key = [
       r3(t),
       Math.round(s * 10000) / 10000,
       Math.round(x * 10) / 10,
       Math.round(y * 10) / 10,
-    ]);
+    ];
+    keys.push(cutFrames.has(i) ? [...key, 1] : key);
   });
   // merge runs that do not change
   const merged = keys.filter(
     (k, i) =>
       i === 0 ||
       i === keys.length - 1 ||
+      k.length > 4 ||
+      keys[i + 1].length > 4 ||
       k.slice(1).some((v, j) => v !== keys[i - 1][j + 1]) ||
       keys[i + 1].slice(1).some((v, j) => v !== k[j + 1]),
   );
@@ -1160,7 +1174,7 @@ function buildCamera(plan, events, tracks, W, H, duration, fps, resting) {
     frames[frames.length - 1] = { x: 0, y: 0, rotation: 0 };
     shakes.push({ t: r3(e.t + 0.12), dur, frames });
   });
-  return { keys: merged, shakes, mode, base, punch };
+  return { keys: merged, shakes, mode, base, punch, fps };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1312,13 +1326,15 @@ function buildIndex({ plan, W, H, duration, hosts, camera, sfx, footageLane, cut
   const { keys, shakes } = camera;
   const camScript = keys.length
     ? `
-      // Camera: scale and position about the face, one key per frame (from the face track).
+      // Camera: scale and position about the face, one key per frame (from the face track). A key
+      // that ends in 1 is a hard cut in the clip: the camera jumps with it.
       const CAM = ${JSON.stringify(keys)};
       tl.set("#cam", { transformOrigin: "0 0", scale: CAM[0][1], x: CAM[0][2], y: CAM[0][3] }, 0);
       for (let i = 1; i < CAM.length; i++) {
         const [t0] = CAM[i - 1];
-        const [t, scale, x, y] = CAM[i];
-        tl.to("#cam", { scale, x, y, duration: t - t0, ease: "none" }, t0);
+        const [t, scale, x, y, cut] = CAM[i];
+        if (cut) tl.set("#cam", { scale, x, y }, t - ${r3(0.5 / camera.fps)});
+        else tl.to("#cam", { scale, x, y, duration: t - t0, ease: "none" }, t0);
       }`
     : "";
   const shakeScript = shakes.length
@@ -1335,9 +1351,19 @@ function buildIndex({ plan, W, H, duration, hosts, camera, sfx, footageLane, cut
   const screen = hosts.filter((h) => h.layer === "screen");
   const hostTag = (h, z) =>
     `<div id="${h.id}" data-composition-id="${h.id}" data-composition-src="compositions/${h.id}.html" data-start="${h.start}" data-duration="${h.dur}" data-track-index="${h.lane}" data-track-kind="${h.track ?? "graphics"}" data-width="${W}" data-height="${H}" style="position: absolute; inset: 0; z-index: ${z}"></div>`;
-  const cutout = plan.cutout
-    ? `<video id="cutout" class="clip" src="${esc(plan.cutout)}" data-start="0" data-duration="${duration}" data-track-index="${cutoutLane}" muted playsinline data-layout-allow-occlusion${grades.cutout ?? ""} style="z-index: 50"></video>`
-    : "";
+  // One matte for the whole clip, or one per stretch that needs it (cutout-beats.mjs). Stretches
+  // take the footage's grade, so they always match it.
+  const cutoutTag = (id, src, start, dur, grade) =>
+    `<video id="${id}" class="clip cutout" src="${esc(src)}" data-start="${start}" data-duration="${dur}" data-track-index="${cutoutLane}" muted playsinline data-layout-allow-occlusion${grade ?? ""} style="z-index: 50"></video>`;
+  const cutout = Array.isArray(plan.cutout)
+    ? plan.cutout
+        .map((c) =>
+          cutoutTag(`cutout-${c.id}`, c.src, c.start, c.duration, grades.footage ?? grades.cutout),
+        )
+        .join("\n          ")
+    : plan.cutout
+      ? cutoutTag("cutout", plan.cutout, 0, duration, grades.cutout)
+      : "";
   const audio = sfx.clips
     .map(
       (c, i) =>
@@ -1377,7 +1403,7 @@ ${MARK}
         inset: 0;
       }
       #footage,
-      #cutout {
+      .cutout {
         position: absolute;
         left: 0;
         top: 0;
@@ -1713,8 +1739,15 @@ function main() {
     }
     writeFileSync(join(project, "compositions", `${beat.id}.html`), writer(beat, ctx));
     const layer = beat.layer ?? DEFAULT_LAYER[beat.kind];
-    if (layer === "behind" && !plan.cutout)
-      warnings.push(`${beat.id}: no cutout in the plan, so "behind" draws in front of the person`);
+    const matted = Array.isArray(plan.cutout)
+      ? plan.cutout.some(
+          (c) => c.start <= beat.start + 0.04 && c.start + c.duration >= beat.end - 0.04,
+        )
+      : plan.cutout;
+    if (layer === "behind" && !matted)
+      warnings.push(
+        `${beat.id}: no cutout ${plan.cutout ? "over this beat (run cutout-beats.mjs again)" : "in the plan"}, so "behind" draws in front of the person`,
+      );
     hosts.push({ id: beat.id, start: beat.start, dur: r3(beat.end - beat.start), layer });
   }
 
@@ -1738,7 +1771,7 @@ function main() {
   assignLanes(sfx.clips, nextLane);
 
   const grades = keptGrades(indexPath);
-  if (grades.footage && plan.cutout && !grades.cutout)
+  if (grades.footage && typeof plan.cutout === "string" && !grades.cutout)
     warnings.push(
       "the footage is graded but the cutout is not: give #cutout the same grade or the person will not match",
     );
@@ -1763,7 +1796,7 @@ function main() {
     `duration ${duration}s · camera ${camera.mode}${resting.max(0, duration) > camera.base ? ` (fit up to ${resting.max(0, duration).toFixed(2)})` : ""} (${cameraTrack.keys.length} keys, ${cameraTrack.shakes.length} shakes) · ${sfx.clips.length} sfx`,
   );
   console.log(
-    `tracks: face ${tracks.hasFace ? "yes" : "no"}, subject ${tracks.hasSubject ? "yes" : "no"}`,
+    `tracks: face ${tracks.hasFace ? "yes" : "no"}, subject ${tracks.hasSubject ? "yes" : "no"}, ${tracks.cuts.length} hard cut(s)`,
   );
   if (sfx.skipped.length)
     warnings.push(`no sound file for cue(s): ${sfx.skipped.join(", ")} (add them to sfx.library)`);
