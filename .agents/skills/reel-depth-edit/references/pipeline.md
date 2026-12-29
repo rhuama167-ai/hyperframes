@@ -87,6 +87,7 @@ When a word's place is still unclear, cut that second out (`ffmpeg -ss 1.2 -t 0.
 | A walk-in starts tiny and ends cropped                 | `camera.fit` (`{ "face": 0.1, "max": 1.5 }`) and `anchor: "head"` on the far beats                                                                                                                       |
 | A front line is cut at the frame edge                  | Shorter words or `size`; at the end of a clip where the person walks out, `layer: "screen"`, `x: 0.5`, `follow: false`                                                                                   |
 | `check` warns `outside_safe_zone` or `line_unread`     | Expected for a style this fast and big; act only when a word is actually cut or unreadable on the snapshot                                                                                               |
+| `cutout-beats` fails with `spawn npx` on Windows       | Install the CLI in the project (`npm install hyperframes`) and pass `--hf "node node_modules/hyperframes/dist/cli.js"`                                                                                   |
 | Studio changes vanished                                | A rebuild rewrites generated files; put lasting changes in `reel-plan.json`                                                                                                                              |
 
 ## Checking the face track at any moment

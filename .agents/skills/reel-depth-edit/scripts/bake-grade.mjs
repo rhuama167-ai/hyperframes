@@ -10,7 +10,7 @@
 
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, extname, join, resolve } from "node:path";
+import { basename, dirname, extname, join, posix, resolve } from "node:path";
 
 const KEYS = ["exposure", "contrast", "highlights", "shadows", "whites", "blacks"].concat([
   "temperature",
@@ -100,8 +100,9 @@ const LUT =
   "scale=in_color_matrix=bt709:in_range=tv,format=gbrp,lut3d=assets/grade.cube," +
   "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p";
 
+// plan paths end up in HTML, so they keep forward slashes on Windows too
 const gradedName = (src) =>
-  join(dirname(src), `${basename(src, extname(src))}-graded${extname(src)}`);
+  posix.join(posix.dirname(src), `${basename(src, extname(src))}-graded${extname(src)}`);
 
 function encodeArgs(src, out) {
   if (extname(src) !== ".webm")
@@ -153,7 +154,7 @@ async function main() {
   const work = async () => {
     for (let src = queue.shift(); src; src = queue.shift()) {
       const out = gradedName(src);
-      const part = join(dirname(out), `part-${basename(out)}`);
+      const part = posix.join(posix.dirname(out), `part-${basename(out)}`);
       try {
         await ffmpeg(encodeArgs(src, part), args.project);
         renameSync(join(args.project, part), join(args.project, out));

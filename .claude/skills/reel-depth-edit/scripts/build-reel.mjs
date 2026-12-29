@@ -163,7 +163,13 @@ function loadTracks(plan, project, W, H) {
     if (existsSync(p)) {
       const face = readJson(p);
       cuts = face.cuts ?? [];
-      faceAt = interpolator(face.smooth ?? face.samples, ["cx", "cy", "w", "h"], cuts);
+      // the track is in the footage's own pixels, the scene in the canvas's
+      const kx = W / (face.width || W);
+      const ky = H / (face.height || H);
+      const samples = (face.smooth ?? face.samples).map((s) =>
+        kx === 1 && ky === 1 ? s : { ...s, cx: s.cx * kx, w: s.w * kx, cy: s.cy * ky, h: s.h * ky },
+      );
+      faceAt = interpolator(samples, ["cx", "cy", "w", "h"], cuts);
     } else
       console.warn(
         `warn: face track ${plan.face} not found; anchors fall back to the subject or defaults`,
