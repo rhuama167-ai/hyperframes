@@ -1466,6 +1466,7 @@ function captionWords(cap, project) {
   const raw = readJson(path);
   const list = Array.isArray(raw) ? raw : (raw.words ?? []);
   const fix = cap.fix ?? {};
+  const breaks = new Set(cap.breaks ?? []);
   const out = [];
   list.forEach((w, i) => {
     const f = fix[String(i)];
@@ -1474,14 +1475,19 @@ function captionWords(cap, project) {
       .filter(Boolean);
     const span = (w.end - w.start) / Math.max(1, texts.length);
     texts.forEach((text, k) =>
-      out.push({ text, start: w.start + k * span, end: w.start + (k + 1) * span }),
+      out.push({
+        text,
+        start: w.start + k * span,
+        end: w.start + (k + 1) * span,
+        opens: k === 0 && breaks.has(i), // the plan starts a line here
+      }),
     );
   });
   return out.filter((w) => bare(w.text));
 }
 
 // Lines of up to `words` words and `chars` characters, broken at a sentence end, after a comma
-// once two words are in, and at a pause.
+// once two words are in, at a pause, and before the words the plan lists in `breaks`.
 function captionGroups(words, cap) {
   const maxWords = cap.words ?? 3;
   const maxChars = cap.chars ?? 18;
@@ -1493,6 +1499,7 @@ function captionGroups(words, cap) {
     if (cur.length) {
       const chars = cur.reduce((n, x) => n + x.text.length + 1, 0) + w.text.length;
       if (
+        w.opens ||
         cur.length >= maxWords ||
         chars > maxChars ||
         w.start - prev.end >= pause ||
@@ -1509,11 +1516,42 @@ function captionGroups(words, cap) {
   return groups;
 }
 
+// `captions.script`: some words in a handwritten font among the plain ones. The font file is
+// inlined, so the render never depends on a font being installed or downloaded.
+function captionScript(cap, project) {
+  if (!cap.script) return null;
+  const s = cap.script === true ? {} : cap.script;
+  const font = s.font ?? "Dancing Script";
+  const file = s.file ?? "assets/fonts/dancing-script-700.woff2";
+  const path = join(project, file);
+  if (!existsSync(path))
+    throw new Error(`captions.script: font file ${path} not found (see references/plan-format.md)`);
+  const type = /\.(woff2|woff|ttf|otf)$/i.exec(file)?.[1].toLowerCase();
+  if (!type) throw new Error(`captions.script: ${file} must be a .woff2, .woff, .ttf or .otf`);
+  return {
+    font,
+    size: s.size ?? 1.5,
+    words: new Set((s.words ?? cap.emphasis ?? []).map(bare)),
+    face: `
+    @font-face {
+      font-family: "${font}";
+      font-weight: ${s.weight ?? 700};
+      src: url(data:font/${type};base64,${readFileSync(path).toString("base64")});
+    }`,
+    weight: s.weight ?? 700,
+  };
+}
+
+// "alegre," -> "Alegre,": a handwritten word reads best with only its first letter large.
+const capitalised = (t) => t.replace(/\p{L}/u, (c) => c.toLocaleUpperCase());
+
 function sceneCaptions(cap, words, ctx, duration) {
-  const { W, H, style } = ctx;
+  const { W, H, style, script } = ctx;
   const groups = captionGroups(words, cap);
   const upper = cap.uppercase !== false;
-  const shown = (t) => (upper ? t.toLocaleUpperCase() : t);
+  const isScript = (w) => Boolean(script?.words.has(bare(w.text)));
+  const shown = (w) =>
+    isScript(w) ? capitalised(w.text) : upper ? w.text.toLocaleUpperCase() : w.text;
   const color = cap.color ?? "#ffffff";
   const outline = cap.outline ?? "#000000";
   const active = cap.active ?? style.hero[1];
@@ -1526,6 +1564,8 @@ function sceneCaptions(cap, words, ctx, duration) {
   const maxWidth = cap.maxWidth ?? Math.round(W * 0.82);
   const centre = Math.round(frac(cap.y ?? 0.6, H));
   const isEmph = (w) => emph.has(bare(w.text));
+  // a handwritten letter is about 0.72 of a Poppins one
+  const wide = (w) => emWidth(shown(w)) * (isScript(w) ? script.size * 0.72 : isEmph(w) ? EMPH : 1);
 
   const body = [];
   const WORDS = []; // [index, enter, on, off or null, emphasised, rise]
@@ -1533,9 +1573,7 @@ function sceneCaptions(cap, words, ctx, duration) {
   let floor = 0; // nothing of a line enters before the last line has left
   let n = 0;
   groups.forEach((g, gi) => {
-    const em =
-      g.reduce((sum, w) => sum + emWidth(shown(w.text)) * (isEmph(w) ? EMPH : 1), 0) +
-      GAP * (g.length - 1);
+    const em = g.reduce((sum, w) => sum + wide(w), 0) + GAP * (g.length - 1);
     const size = Math.round(Math.min(maxSize, maxWidth / Math.max(1, em)));
     const enterAt = g.map((w) => r3(Math.max(w.start - 0.04, floor + 0.01)));
     const lastIn = enterAt[enterAt.length - 1] + 0.18;
@@ -1546,8 +1584,8 @@ function sceneCaptions(cap, words, ctx, duration) {
     const gid = `cap-g${gi}`;
     const spans = g.map((w, k) => {
       const i = n + k;
-      const cls = isEmph(w) ? "cap-w cap-e" : "cap-w";
-      return `<span class="${cls}" id="cap-w${i}"><span class="cap-bg" id="cap-b${i}"></span><span class="cap-t" id="cap-t${i}">${esc(shown(w.text))}</span></span>`;
+      const cls = `cap-w${isEmph(w) ? " cap-e" : ""}${isScript(w) ? " cap-s" : ""}`;
+      return `<span class="${cls}" id="cap-w${i}"><span class="cap-bg" id="cap-b${i}"></span><span class="cap-t" id="cap-t${i}">${esc(shown(w))}</span></span>`;
     });
     body.push(
       `<div class="cap-g" id="${gid}" style="top: ${Math.round(centre - size * 0.6)}px; font-size: ${size}px">${spans.join("")}</div>`,
@@ -1561,7 +1599,7 @@ function sceneCaptions(cap, words, ctx, duration) {
         enterAt[k],
         on,
         off < close - 0.2 ? off : null,
-        isEmph(w) ? 1 : 0,
+        isEmph(w) || isScript(w) ? 1 : 0,
         Math.round(size * 0.22),
       ]);
     });
@@ -1595,7 +1633,7 @@ function sceneCaptions(cap, words, ctx, duration) {
     `-3px 0 0 ${outline}`,
     `0 8px 24px rgba(0, 0, 0, 0.45)`,
   ].join(", ");
-  const css = `
+  const css = `${script?.face ?? ""}
     .cap-g {
       position: absolute;
       left: 0;
@@ -1633,6 +1671,21 @@ function sceneCaptions(cap, words, ctx, duration) {
     }
     .cap-e .cap-t {
       color: ${emphColor};
+    }${
+      script
+        ? `
+    .cap-s {
+      font-family: "${script.font}", cursive;
+      font-weight: ${script.weight};
+      font-size: ${script.size}em;
+      line-height: 0.8;
+      letter-spacing: 0;
+    }
+    .cap-s .cap-t {
+      color: ${emphColor};
+      -webkit-text-stroke: 0.016em currentColor;
+    }`
+        : ""
     }`;
   return {
     html: sceneFile({
@@ -1780,7 +1833,8 @@ function main() {
   if (plan.captions) {
     if (ids.has("captions")) throw new Error('beat id "captions" is taken by the captions scene');
     const words = captionWords(plan.captions, project);
-    const cap = sceneCaptions(plan.captions, words, { W, H, style }, duration);
+    const script = captionScript(plan.captions, project);
+    const cap = sceneCaptions(plan.captions, words, { W, H, style, script }, duration);
     writeFileSync(join(project, "compositions", "captions.html"), cap.html);
     hosts.push({ id: "captions", start: 0, dur: duration, layer: "screen", track: "captions" });
     console.log(`captions: ${cap.words} words in ${cap.groups} lines`);

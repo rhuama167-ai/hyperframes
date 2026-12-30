@@ -4,7 +4,7 @@
 
 | Tool                                                       | For                                                | Notes                                                                                                                                                                                                                                                                                                                                                     |
 | ---------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node 22+                                                   | the three `.mjs` scripts, the HyperFrames CLI      | no npm packages needed                                                                                                                                                                                                                                                                                                                                    |
+| Node 22+                                                   | the `.mjs` scripts, the HyperFrames CLI            | no npm packages needed                                                                                                                                                                                                                                                                                                                                    |
 | `ffmpeg`, `ffprobe`                                        | probing, alpha reading, sound peaks                | on PATH                                                                                                                                                                                                                                                                                                                                                   |
 | Python 3.10+ with `mediapipe opencv-python-headless numpy` | `track-face.py`                                    | `pip install mediapipe opencv-python-headless numpy`. On first run it downloads MediaPipe's 230 KB face model, and the 9 MB pose model when some frames have no face, from storage.googleapis.com into `~/.cache/reel-depth-edit/`. On a headless Linux box without `libEGL` MediaPipe cannot start and the script uses OpenCV's bundled detector instead |
 | HyperFrames CLI                                            | transcribe, remove-background, lint, check, render | `npx hyperframes …`                                                                                                                                                                                                                                                                                                                                       |
@@ -40,6 +40,16 @@ ffmpeg -i in.mp4 -filter_complex "[0:v]split[a][b];[a][b]freezeframes=first=947:
 ```
 
 - **A messenger copy** (WhatsApp sends 540×960 at about 1 Mbit/s) goes soft once scaled to 1080×1920 and zoomed. Ask for the original file; meanwhile scale with `lanczos` plus a light `unsharp=5:5:0.35`, keep zooms under 1.35, and convert a `yuvj420p` clip to TV range (`scale=...:in_range=full:out_range=tv`).
+
+## Pauses and stumbles
+
+`scripts/tighten.mjs` shortens every pause over `--min` (0.28 s) to a breath of about 0.2 s (`--after` 0.12 s past the last word, `--before` 0.07 s ahead of the next), drops the passages in `--drop`, and moves the transcript along. A 1:48 sermon cut went to 1:23.
+
+- It finds pauses by loudness, because transcript words end late and hide them. The gate is printed; on a loud room, or when a soft word is clipped, set it with `--noise -38`.
+- Stumbles are for you to find: read the transcript against a second model, and check the envelope (below) for sound where no word was written. A recognizer often tidies a repeated word away, so transcribe a doubtful second alone. Put a `--drop` edge inside a silence or a dip between words.
+- Keep the talk's own rhythm words ("né?", "amém?") unless the person asks. Say in the delivery what else was cut.
+- Lift the voice before this step, so both clips have the same level.
+- `--apply cuts.json` makes the very same cuts on another copy of the clip that starts at the same instant, whatever its size. Edit on a light copy, then swap in the full-quality one: transcript, face times and plan stay valid (track the face again if the framing differs).
 
 ## Choosing words
 

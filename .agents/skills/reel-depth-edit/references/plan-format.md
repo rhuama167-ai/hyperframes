@@ -69,12 +69,29 @@ The whole transcript as short lines, one at a time, on the screen layer (they do
 | `transcript`                | `assets/transcript.json`                    | From `npx hyperframes transcribe`                                                                                               |
 | `fix`                       | none                                        | Corrections by the transcript's own word index: a string replaces, an array splits the word's time evenly, `""` drops it        |
 | `words`, `chars`, `pause`   | 3, 18, 0.3                                  | A line ends at this many words or characters, at a pause this long, at a sentence end, or after a comma once it has two words   |
+| `breaks`                    | none                                        | Transcript indexes that start a new line, so lines break by sense ("pela fé", not "a Deus pela" + "fé de uma")                  |
 | `y`                         | 0.6                                         | Centre of the line, fraction of the height or px. Keep the line's bottom above y 1248 on 1080×1920, where every app's UI starts |
 | `size`, `maxWidth`          | 84, 0.82 of the width                       | Largest font size; each line shrinks to fit `maxWidth`                                                                          |
 | `uppercase`                 | `true`                                      |                                                                                                                                 |
 | `color`, `outline`          | `#ffffff`, `#000000`                        | Resting word colour and its hard outline shadow                                                                                 |
 | `active`, `activeBg`        | the hero's middle colour, translucent black | The spoken word's colour and its box                                                                                            |
 | `emphasis`, `emphasisColor` | none, `active`                              | Words (any case, accents ignored) shown larger and in their own colour                                                          |
+
+**Handwritten words among the plain ones.** `script` sets some words in a cursive font, in the emphasis colour, with only their first letter large; the rest stay in the caption font:
+
+```json
+"script": { "font": "Dancing Script", "file": "assets/fonts/dancing-script-700.woff2", "size": 1.5, "words": ["alegre", "esperança", "fé"] }
+```
+
+| Field    | Default                                 | Meaning                                                                             |
+| -------- | --------------------------------------- | ----------------------------------------------------------------------------------- |
+| `font`   | `"Dancing Script"`                      | Family name                                                                         |
+| `file`   | `assets/fonts/dancing-script-700.woff2` | The font file (`.woff2`, `.woff`, `.ttf`, `.otf`), inlined in the captions scene    |
+| `weight` | 700                                     | The file's weight                                                                   |
+| `size`   | 1.5                                     | Against the caption size: script letters are small, so 1.4-1.6 matches the capitals |
+| `words`  | `emphasis`                              | Which words, matched as `emphasis` is                                               |
+
+Get the file with `npm pack @fontsource/dancing-script` (open licence) and take `files/dancing-script-latin-700-normal.woff2`, which has the Portuguese accents. About one script word every two or three lines, on feelings and names, reads best; a line of script only is hard to read at speed.
 
 A palette of four colours maps as: the darkest to `outline`, a dark one to `activeBg`, the accent to `active`, `emphasisColor` and the `style.hero` gradient, the lightest to `color` and `style.kicker`.
 

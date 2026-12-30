@@ -327,6 +327,7 @@ def main():
     ap.add_argument("--haar", action="store_true", help="force the OpenCV Haar detector")
     ap.add_argument("--pose-model", help="MediaPipe .task pose model (default: download once)")
     ap.add_argument("--no-pose", action="store_true", help="leave frames without a face to interpolation")
+    ap.add_argument("--cuts", help="cuts.json from tighten.mjs: joins to treat as hard cuts even when the picture barely jumps")
     ap.add_argument("--debug", help="write a contact sheet with the boxes drawn")
     args = ap.parse_args()
 
@@ -400,6 +401,11 @@ def main():
         detect.close()
 
     cuts = find_cuts(diffs)
+    if args.cuts:
+        with open(args.cuts, encoding="utf-8") as f:
+            joins = [int(round(t * src_fps)) for t in json.load(f)["joins"]]
+        # the detector may put a join one frame off: the known place wins
+        cuts = sorted({c for c in cuts if all(abs(c - j) > 2 for j in joins)} | {j for j in joins if 0 < j < len(diffs)})
     edges = sorted({0, len(rows), *(min(len(rows), -(-c // every)) for c in cuts)})
     shots = list(zip(edges[:-1], edges[1:]))
     for a, b in shots:
