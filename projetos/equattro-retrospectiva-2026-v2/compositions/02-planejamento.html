@@ -1,0 +1,41 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-02-planejamento" data-width="1080" data-height="1920">
+    <div id="c02-palco" class="eq BR">
+      <p id="c02-t0" class="t sub" style="left: 120px; top: 318px; font-size: 58px; font-weight: 300"><span class="linha">Um ano de</span></p>
+      <span id="c02-e1" class="etq" style="left: 120px; top: 404px; font-size: 84px; background: #1f1f1f; color: #f1f1f1">planejamento</span>
+      <span id="c02-e2" class="etq" style="left: 120px; top: 540px; font-size: 92px; background: #1ed61e; border-left-color: #1f1f1f">estratégia</span>
+      <span id="c02-e3" class="etq" style="left: 120px; top: 686px; font-size: 78px">visão de futuro</span>
+      <div id="c02-s1" class="slot" style="left: 120px; top: 860px; width: 960px; height: 1060px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 02</b><span>Mesa de planejamento, quadro, equipe</span><em>960 × 1060 px</em></div></div>
+      <div class="fio" id="c02-f" style="left: 0; top: 860px; width: 60px; height: 1060px" data-layout-ignore></div>
+    </div>
+    <canvas id="c02-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 3.9; // a próxima cena começa a entrar
+      const D = 4.5;
+      EQ.capa(tl, "#c02-capa", "#c02-palco", "barras", ["#1ed61e", "#1f1f1f"], 1.0);
+      EQ.entra(tl, "#c02-t0", 0.47, { tipo: "foco" });
+      EQ.etiqueta(tl, "#c02-e1", 1.01);
+      EQ.etiqueta(tl, "#c02-e2", 1.97);
+      EQ.etiqueta(tl, "#c02-e3", 2.75);
+      EQ.abre(tl, "#c02-s1", 0.65, "esq");
+      tl.fromTo("#c02-f", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power4.inOut" }, 0.5);
+      EQ.ladoSaida(tl, "#c02-palco", FIM);
+      window.__timelines["cena-02-planejamento"] = tl;
+    })();
+  </script>
+</template>

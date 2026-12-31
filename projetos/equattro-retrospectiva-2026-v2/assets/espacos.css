@@ -1,0 +1,12 @@
+/* Espaços de imagem. Versão GUIA: painel com número e assunto. */
+.slot { position: absolute; overflow: hidden; background: linear-gradient(180deg, #3a3a3a 0%, #242424 100%); }
+.slot .g { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #f1f1f1; font-family: "Sora", sans-serif; text-align: center; padding: 0 30px; }
+.slot .g svg { width: 120px; height: 100px; }
+.slot .g b { font-weight: 800; font-size: 60px; letter-spacing: -0.04em; line-height: 1; }
+.slot .g span { font-weight: 500; font-size: 36px; letter-spacing: -0.02em; line-height: 1.2; max-width: 760px; }
+.slot .g em { font-style: normal; font-weight: 400; font-size: 28px; color: #b9b9b9; }
+.slot.peq .g svg { width: 78px; height: 66px; }
+.slot.peq .g b { font-size: 44px; }
+.slot.peq .g span { font-size: 29px; }
+.slot.peq .g em { font-size: 24px; }
+.slot .barra { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; }

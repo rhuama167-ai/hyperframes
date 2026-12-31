@@ -1,0 +1,56 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .c16-q { position: absolute; inset: 0; overflow: hidden; }
+    .c16-bl { position: absolute; background: #1ed61e; bottom: 0; width: 216px; }
+  </style>
+  <div id="root" data-composition-id="cena-16-crescer" data-width="1080" data-height="1920">
+    <div id="c16-palco" class="eq VD">
+      <div id="c16-a" class="c16-q" style="background: #1ed61e; color: #1f1f1f"><svg class="c16-seta" width="1080" height="640" viewBox="0 0 1080 640" style="position: absolute; left: 0; top: 1180px" data-layout-ignore><path fill="none" stroke="#1f1f1f" stroke-width="64" d="M60 60 L320 320 L60 580" /></svg><svg class="c16-seta" width="1080" height="640" viewBox="0 0 1080 640" style="position: absolute; left: 0; top: 1180px" data-layout-ignore><path fill="none" stroke="#1f1f1f" stroke-width="64" d="M380 60 L640 320 L380 580" /></svg><svg class="c16-seta" width="1080" height="640" viewBox="0 0 1080 640" style="position: absolute; left: 0; top: 1180px" data-layout-ignore><path fill="none" stroke="#1f1f1f" stroke-width="64" d="M700 60 L960 320 L700 580" /></svg>
+      <p id="c16-a1" class="t sub" style="left: 120px; top: 560px; font-size: 84px; font-weight: 300"><span class="linha">Crescer exige</span></p>
+      <h2 id="c16-a2" class="t " style="left: 120px; top: 670px; font-size: 134px"><span class="linha">movimento</span></h2>
+      </div>
+      <div id="c16-b" class="c16-q" style="background: #1f1f1f; color: #f1f1f1"><svg id="c16-olho" width="1" height="1" style="position: absolute; left: 540px; top: 1500px; overflow: visible" data-layout-ignore></svg>
+      <p id="c16-b1" class="t sub" style="left: 120px; top: 560px; font-size: 84px; font-weight: 300"><span class="linha">Evoluir exige</span></p>
+      <h2 id="c16-b2" class="t " style="left: 120px; top: 650px; font-size: 230px; color: #1ed61e"><span class="linha">visão</span></h2>
+      </div>
+      <div id="c16-c" class="c16-q" style="background: #f1f1f1; color: #1f1f1f"><div class="c16-bl" style="left: 0px; height: 200px" data-layout-ignore></div><div class="c16-bl" style="left: 216px; height: 310px" data-layout-ignore></div><div class="c16-bl" style="left: 432px; height: 420px" data-layout-ignore></div><div class="c16-bl" style="left: 648px; height: 530px" data-layout-ignore></div><div class="c16-bl" style="left: 864px; height: 640px" data-layout-ignore></div>
+      <p id="c16-c1" class="t sub" style="left: 120px; top: 440px; font-size: 76px; font-weight: 300"><span class="linha">Construir o amanhã</span><span class="linha">exige</span></p>
+      <h2 id="c16-c2" class="t " style="left: 120px; top: 630px; font-size: 158px"><span class="linha">coragem</span></h2>
+      <span id="c16-c3" class="etq" style="left: 120px; top: 840px; font-size: 80px; background: #1f1f1f; color: #f1f1f1">para ir além</span>
+      </div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 6.8; // a próxima cena começa a entrar
+      const D = 7.4;
+      EQ.empurraEntrada(tl, "#c16-palco");
+      EQ.entra(tl, "#c16-a1", 0, { tipo: "lado", horas: [0.66, 1.1] });
+      EQ.entra(tl, "#c16-a2", 1.46, { tipo: "letras" });
+      tl.fromTo(".c16-seta", { x: -1100 }, { x: 0, duration: 0.7, ease: "power4.out", stagger: { each: 0.09, from: "end" } }, 0.35);
+      tl.to(".c16-seta", { x: 1300, duration: 0.6, ease: "power3.in", stagger: { each: 0.05, from: "end" } }, 1.72);
+      tl.fromTo("#c16-b", { clipPath: "ellipse(1400px 0px at 540px 800px)" }, { clipPath: "ellipse(1400px 1500px at 540px 800px)", duration: 0.45, ease: "power3.inOut" }, 2.07);
+      tl.fromTo(EQ.raios("#c16-olho", { n: 24, r0: 210, r1: 640, esp: 26 }), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out", stagger: 0.012 }, 2.42);
+      EQ.entra(tl, "#c16-b1", 0, { tipo: "foco", horas: [2.28, 2.62] });
+      EQ.entra(tl, "#c16-b2", 3.02, { tipo: "letras" });
+      tl.fromTo("#c16-c", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.inOut" }, 3.47);
+      tl.fromTo(".c16-bl", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "power4.out", stagger: 0.13 }, 3.77);
+      EQ.mascara(tl, "#c16-c1", 0, { horas: [3.76, 4.14, 4.32, 4.72] });
+      EQ.entra(tl, "#c16-c2", 5.12, { tipo: "letras" });
+      EQ.etiqueta(tl, "#c16-c3", 5.6);
+      tl.set(["#c16-a1", "#c16-a2"], { opacity: 0 }, 2.57);
+      tl.set(["#c16-b1", "#c16-b2"], { opacity: 0 }, 3.92);
+      window.__timelines["cena-16-crescer"] = tl;
+    })();
+  </script>
+</template>

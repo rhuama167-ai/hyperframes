@@ -1,0 +1,58 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .c01-faixa { position: absolute; left: 0; display: flex; gap: 34px; font-size: 500px; font-weight: 800; letter-spacing: -0.07em; line-height: 1; white-space: nowrap; font-family: "Sora Vazada"; }
+    .c01-oco { color: transparent; -webkit-text-stroke: 4px #1ed61e; }
+  </style>
+  <div id="root" data-composition-id="cena-01-abertura" data-width="1080" data-height="1920">
+    <div id="c01-palco" class="eq VE">
+      <img class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 330px; top: 520px; width: 1240px; opacity: 0.1" data-layout-ignore />
+      <svg id="c01-raios" class="p" width="1" height="1" style="left: 540px; top: 790px; overflow: visible; opacity: 0.16" data-layout-ignore></svg>
+      <div id="c01-f1" class="c01-faixa" style="top: 40px" data-layout-ignore><span>2026</span><span class="c01-oco">2026</span><span>2026</span></div>
+      <div id="c01-f2" class="c01-faixa" style="top: 1290px" data-layout-ignore><span class="c01-oco">2026</span><span>2026</span><span class="c01-oco">2026</span></div>
+      <div id="c01-marca" class="fundo"><p class="t sub" style="top: 690px; left: 150px; font-size: 92px; font-weight: 300">Retrospectiva</p><img src="assets/img/logo-equattro-negativo.svg" alt="Equattro" style="position: absolute; left: 150px; top: 830px; width: 780px" /></div>
+      <div id="c01-s1" class="slot" style="left: 0px; top: 720px; width: 1080px; height: 1200px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 01A</b><span>Cleberson: bastidores e decisões</span><em>1080 × 1200 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 01B</b><span>Reuniões e encontros</span><em>1080 × 1200 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 01C</b><span>Planejamento com a equipe</span><em>1080 × 1200 px</em></div><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i></div>
+      <h2 id="c01-t1" class="t " style="left: 120px; top: 330px; font-size: 128px"><span class="linha">Decisões</span><span class="linha">importantes</span></h2>
+      <h2 id="c01-t2" class="t " style="left: 120px; top: 330px; font-size: 138px"><span class="linha">Grandes</span><span class="linha">encontros</span></h2>
+      <h2 id="c01-t3" class="t " style="left: 120px; top: 330px; font-size: 136px; color: #c1ff95"><span class="linha">Conquistas</span></h2>
+      <p id="c01-t4" class="t sub" style="left: 120px; top: 480px; font-size: 56px"><span class="linha">que começaram muito</span><span class="linha">antes de se tornarem</span></p>
+      <span id="c01-t5" class="etq" style="left: 120px; top: 300px; font-size: 112px">realidade</span>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 9.533; // a próxima cena começa a entrar
+      const D = 10.133;
+      tl.fromTo(EQ.raios("#c01-raios", { n: 16, r0: 0, r1: 1150, esp: 16, cor: "#1ed61e" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 0);
+      // Quadro 0 já é a capa: 2026 e a marca em cena.
+      tl.fromTo("#c01-f1", { x: 60 }, { x: -1090, duration: 2.94, ease: "power1.out" }, 0);
+      tl.fromTo("#c01-f2", { x: -1500 }, { x: -340, duration: 2.94, ease: "power1.out" }, 0);
+      tl.fromTo("#c01-marca", { scale: 1.1, transformOrigin: "50% 42%" }, { scale: 1, duration: 0.8, ease: "power4.out" }, 0);
+      tl.to("#c01-f1", { x: -4200, duration: 0.6, ease: "power3.in" }, 2.95);
+      tl.to("#c01-f2", { x: 1200, duration: 0.6, ease: "power3.in" }, 2.95);
+      EQ.sai(tl, ["#c01-marca"], 3.0);
+      EQ.abre(tl, "#c01-s1", 3.2, "sobe");
+      EQ.troca(tl, "#c01-s1", 4.87, 1, 1);
+      EQ.troca(tl, "#c01-s1", 5.81, 2, -1);
+      EQ.mascara(tl, "#c01-t1", 0, { horas: [3.34, 3.8] });
+      EQ.sai(tl, ["#c01-t1"], 4.64);
+      EQ.mascara(tl, "#c01-t2", 0, { horas: [4.88, 5.08] });
+      EQ.sai(tl, ["#c01-t2"], 5.58);
+      EQ.entra(tl, "#c01-t3", 5.86, { tipo: "letras" });
+      EQ.entra(tl, "#c01-t4", 0, { tipo: "foco", horas: [6.26, 6.48, 6.98, 7.22, 7.62, 7.84, 7.98] });
+      EQ.sai(tl, ["#c01-t3", "#c01-t4"], 8.16);
+      gsap.set("#c01-t5", { top: 440 });
+      EQ.etiqueta(tl, "#c01-t5", 8.44);
+      window.__timelines["cena-01-abertura"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,50 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-04-essencia" data-width="1080" data-height="1920">
+    <div id="c04-palco" class="eq PR">
+      <p id="c04-t1" class="t sub" style="left: 120px; top: 300px; font-size: 72px; font-weight: 300"><span class="linha">Entre tantos</span><span class="linha">momentos marcantes</span></p>
+      <div id="c04-s1" class="slot peq" style="left: 0px; top: 560px; width: 528px; height: 668px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 04</b><span>Momento marcante 1</span><em>528 × 668 px</em></div></div>
+      <div id="c04-s2" class="slot peq" style="left: 552px; top: 560px; width: 528px; height: 668px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 05</b><span>Momento marcante 2</span><em>528 × 668 px</em></div></div>
+      <div id="c04-s3" class="slot peq" style="left: 0px; top: 1252px; width: 528px; height: 668px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 06</b><span>Momento marcante 3</span><em>528 × 668 px</em></div></div>
+      <div id="c04-s4" class="slot peq" style="left: 552px; top: 1252px; width: 528px; height: 668px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 07</b><span>Momento marcante 4</span><em>528 × 668 px</em></div></div>
+      <h2 id="c04-t2" class="t " style="left: 120px; top: 560px; font-size: 170px"><span class="linha">Um deles</span></h2>
+      <p id="c04-t3" class="t sub" style="left: 120px; top: 790px; font-size: 78px"><span class="linha">traduziu a essência</span><span class="linha">de tudo aquilo que</span><span class="linha">acreditamos</span></p>
+      <svg id="c04-raios" class="p" width="1" height="1" style="left: 1080px; top: 1920px; overflow: visible; opacity: 1" data-layout-ignore></svg>
+    </div>
+    <canvas id="c04-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 6.1; // a próxima cena começa a entrar
+      const D = 6.7;
+      EQ.capa(tl, "#c04-capa", "#c04-palco", "diagonal", ["#6aff00", "#1f1f1f"], 1.0);
+      EQ.entra(tl, "#c04-t1", 0, { tipo: "foco", horas: [0.7, 0.78, 1.22, 1.5] });
+      EQ.abre(tl, "#c04-s1", 0.59, "dir", 0.5);
+      EQ.fecha(tl, "#c04-s1", 2.62, "dir");
+      EQ.abre(tl, "#c04-s2", 0.89, "esq", 0.5);
+      EQ.fecha(tl, "#c04-s2", 2.67, "esq");
+      EQ.abre(tl, "#c04-s3", 1.19, "sobe", 0.5);
+      EQ.fecha(tl, "#c04-s3", 2.72, "sobe");
+      EQ.abre(tl, "#c04-s4", 1.49, "sobe", 0.5);
+      EQ.fecha(tl, "#c04-s4", 2.77, "sobe");
+      EQ.sai(tl, ["#c04-t1"], 2.54);
+      EQ.peso(tl, "#c04-t2", 2.74, { passo: 0.03 });
+      EQ.mascara(tl, "#c04-t3", 0, { horas: [2.92, 3.5, 3.58, 4.04, 4.2, 4.42, 4.66, 4.94] });
+      tl.fromTo(EQ.raios("#c04-raios", { n: 28, r0: 240, r1: 800, esp: 30, cor: "#1ed61e" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 2.99);
+      tl.fromTo("#c04-raios", { rotation: 0 }, { rotation: 8, duration: D, ease: "none" }, 0);
+      window.__timelines["cena-04-essencia"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,53 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-11-oportunidades" data-width="1080" data-height="1920">
+    <div id="c11-palco" class="eq PR">
+      <h2 id="c11-t0" class="t " style="left: 120px; top: 320px; font-size: 108px"><span class="linha">Criamos</span><span class="linha">oportunidades</span></h2>
+      <div id="c11-n0" class="p" style="left: 120px; top: 322px; width: 120px; height: 190px; background: #1ed61e; color: #1f1f1f; font-weight: 800; font-size: 130px; letter-spacing: -0.06em; line-height: 180px; text-align: center">1</div>
+      <h2 id="c11-p0" class="t " style="left: 272px; top: 318px; font-size: 84px"><span class="linha">aprofundar</span><span class="linha">conhecimentos</span></h2>
+      <div id="c11-n1" class="p" style="left: 120px; top: 322px; width: 120px; height: 190px; background: #1ed61e; color: #1f1f1f; font-weight: 800; font-size: 130px; letter-spacing: -0.06em; line-height: 180px; text-align: center">2</div>
+      <h2 id="c11-p1" class="t " style="left: 272px; top: 318px; font-size: 92px"><span class="linha">explorar todo</span><span class="linha">o potencial</span></h2>
+      <div id="c11-n2" class="p" style="left: 120px; top: 322px; width: 120px; height: 190px; background: #1ed61e; color: #1f1f1f; font-weight: 800; font-size: 130px; letter-spacing: -0.06em; line-height: 180px; text-align: center">3</div>
+      <h2 id="c11-p2" class="t " style="left: 272px; top: 318px; font-size: 104px"><span class="linha">preparar</span><span class="linha">gestores</span></h2>
+      <h2 id="c11-t4" class="t " style="left: 120px; top: 340px; font-size: 86px; color: #6aff00"><span class="linha">decisões cada vez</span><span class="linha">mais estratégicas</span></h2>
+      <div id="c11-s1" class="slot" style="left: 0px; top: 620px; width: 1080px; height: 1300px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 20A</b><span>Capacitação: aula ou treinamento</span><em>1080 × 1300 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 20B</b><span>Soluções Equattro em uso</span><em>1080 × 1300 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 20C</b><span>Gestor usando os dados</span><em>1080 × 1300 px</em></div><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i></div>
+      <div class="fio" style="left: 0; top: 600px; width: 1080px; height: 20px" id="c11-f" data-layout-ignore></div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 10.667; // a próxima cena começa a entrar
+      const D = 11.267;
+      EQ.ladoEntrada(tl, "#c11-palco");
+      EQ.mascara(tl, "#c11-t0", 0, { horas: [0.46, 0.82] });
+      EQ.sai(tl, ["#c11-t0"], 1.7);
+      tl.fromTo("#c11-n0", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 1.95);
+      EQ.mascara(tl, "#c11-p0", 2.0, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n0", "#c11-p0"], 3.54);
+      tl.fromTo("#c11-n1", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 3.75);
+      EQ.mascara(tl, "#c11-p1", 3.8, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n1", "#c11-p1"], 6.7);
+      tl.fromTo("#c11-n2", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 6.91);
+      EQ.mascara(tl, "#c11-p2", 6.96, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n2", "#c11-p2"], 7.66);
+      EQ.mascara(tl, "#c11-t4", 0, { horas: [8.08, 8.6, 8.82, 9.1, 9.38] });
+      EQ.abre(tl, "#c11-s1", 1.75, "porta");
+      EQ.troca(tl, "#c11-s1", 3.75, 1, 1);
+      EQ.troca(tl, "#c11-s1", 6.91, 2, -1);
+      tl.fromTo("#c11-f", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 8.65, ease: "none" }, 1.8);
+      window.__timelines["cena-11-oportunidades"] = tl;
+    })();
+  </script>
+</template>

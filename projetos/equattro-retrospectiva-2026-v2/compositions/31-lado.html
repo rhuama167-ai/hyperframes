@@ -1,0 +1,48 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-31-lado" data-width="1080" data-height="1920">
+    <div id="c31-palco" class="eq VD">
+      <p id="c31-t0" class="t sub" style="left: 120px; top: 300px; font-size: 64px; font-weight: 300"><span class="linha">Em 2027, seguiremos</span></p>
+      <h2 id="c31-t1" class="t " style="left: 120px; top: 384px; font-size: 152px"><span class="linha">lado a lado</span></h2>
+      <p id="c31-t2" class="t sub" style="left: 120px; top: 560px; font-size: 54px"><span class="linha">com nossos clientes e parceiros</span></p>
+      <h2 id="c31-p1" class="t " style="left: 120px; top: 310px; font-size: 140px"><span class="linha">Mais</span><span class="linha">preparados</span></h2>
+      <h2 id="c31-p2" class="t " style="left: 120px; top: 310px; font-size: 140px"><span class="linha">Mais</span><span class="linha">conectados</span></h2>
+      <h2 id="c31-p3" class="t " style="left: 120px; top: 310px; font-size: 112px"><span class="linha">A mesma</span><span class="linha">determinação</span></h2>
+      <span id="c31-e" class="etq" style="left: 120px; top: 570px; font-size: 72px; background: #1f1f1f; color: #f1f1f1; border-left-color: #f1f1f1">de sempre</span>
+      <div id="c31-s1" class="slot peq" style="left: 0px; top: 720px; width: 528px; height: 1200px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 45</b><span>Cliente</span><em>528 × 1200 px</em></div></div>
+      <div id="c31-s2" class="slot peq" style="left: 552px; top: 720px; width: 528px; height: 1200px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 46</b><span>Equipe Equattro</span><em>528 × 1200 px</em></div></div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 9.7; // a próxima cena começa a entrar
+      const D = 10.3;
+      EQ.ladoEntrada(tl, "#c31-palco");
+      EQ.entra(tl, "#c31-t0", 0, { tipo: "foco", horas: [0.64, 0.72, 2.22] });
+      EQ.mascara(tl, "#c31-t1", 0, { horas: [2.74, 2.98, 3.1] });
+      EQ.entra(tl, "#c31-t2", 0, { tipo: "foco", horas: [3.36, 3.58, 3.8, 4.44, 4.5] });
+      EQ.sai(tl, ["#c31-t0", "#c31-t1", "#c31-t2"], 5.24);
+      EQ.mascara(tl, "#c31-p1", 0, { horas: [5.5, 5.7] });
+      EQ.sai(tl, ["#c31-p1"], 6.34);
+      EQ.mascara(tl, "#c31-p2", 0, { horas: [6.54, 6.68] });
+      EQ.sai(tl, ["#c31-p2"], 7.29);
+      EQ.mascara(tl, "#c31-p3", 0, { horas: [7.72, 7.8, 8.0] });
+      EQ.etiqueta(tl, "#c31-e", 8.74);
+      EQ.abre(tl, "#c31-s1", 0.55, "dir");
+      EQ.abre(tl, "#c31-s2", 2.16, "esq");
+      window.__timelines["cena-31-lado"] = tl;
+    })();
+  </script>
+</template>

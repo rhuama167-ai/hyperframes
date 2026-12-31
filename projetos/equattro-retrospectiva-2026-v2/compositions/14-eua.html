@@ -1,0 +1,49 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-14-eua" data-width="1080" data-height="1920">
+    <div id="c14-palco" class="eq BR">
+      <div class="topo" data-layout-ignore><img src="assets/img/icone-4.svg" alt="" /><span>Mercado internacional</span></div>
+      <div id="c14-fx" class="p" style="left: 0; top: 268px; white-space: nowrap; font-weight: 800; font-size: 250px; letter-spacing: -0.06em; line-height: 1" data-layout-ignore><span>Estados Unidos</span><span style="color: #1ed61e; margin-left: 90px">Estados Unidos</span></div>
+      <div id="c14-n" class="p" style="left: 120px; top: 560px; background: #1f1f1f; color: #f1f1f1; border-left: 22px solid #1ed61e; padding: 20px 34px 24px 28px"><p class="p" style="position: static; margin: 0; font-weight: 800; font-size: 66px; letter-spacing: -0.05em; line-height: 1.05; white-space: nowrap">Cleberson de Matos</p><p class="p" style="position: static; margin: 6px 0 0; font-weight: 400; font-size: 40px; letter-spacing: -0.03em">CEO da Equattro</p></div>
+      <h2 id="c14-t1" class="t " style="left: 120px; top: 560px; font-size: 86px"><span class="linha">fortalecendo</span><span class="linha">relacionamentos</span></h2>
+      <h2 id="c14-t2" class="t " style="left: 120px; top: 560px; font-size: 100px"><span class="linha">construindo</span><span class="linha">conexões</span></h2>
+      <h2 id="c14-t3" class="t " style="left: 120px; top: 560px; font-size: 96px"><span class="linha">parceiros</span><span class="linha">internacionais</span></h2>
+      <div id="c14-s1" class="slot" style="left: 0px; top: 800px; width: 1080px; height: 1120px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 22A</b><span>Cleberson nos Estados Unidos</span><em>1080 × 1120 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 22B</b><span>Encontros e reuniões empresariais</span><em>1080 × 1120 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 22C</b><span>Visita a parceiros</span><em>1080 × 1120 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 22D</b><span>Parceiros internacionais</span><em>1080 × 1120 px</em></div><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i></div>
+    </div>
+    <canvas id="c14-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 9.167; // a próxima cena começa a entrar
+      const D = 9.767;
+      EQ.capa(tl, "#c14-capa", "#c14-palco", "disco", ["#ffffff", "#1ed61e"], 1.0, {"x": 428, "y": 1179});
+      tl.fromTo("#c14-fx", { x: 980 }, { x: 110, duration: 0.8, ease: "power4.out" }, 0.45);
+      tl.to("#c14-fx", { x: -1700, duration: 7.921, ease: "none" }, 1.25);
+      EQ.etiqueta(tl, "#c14-n", 2.62);
+      EQ.sai(tl, ["#c14-n"], 4.16);
+      EQ.mascara(tl, "#c14-t1", 0, { horas: [4.34, 4.92] });
+      EQ.sai(tl, ["#c14-t1"], 5.88);
+      EQ.mascara(tl, "#c14-t2", 0, { horas: [6.08, 6.56] });
+      EQ.sai(tl, ["#c14-t2"], 7.16);
+      EQ.mascara(tl, "#c14-t3", 0, { horas: [7.38, 7.88] });
+      EQ.abre(tl, "#c14-s1", 2.12, "sobe");
+      EQ.troca(tl, "#c14-s1", 4.33, 1, 1);
+      EQ.troca(tl, "#c14-s1", 6.07, 2, -1);
+      EQ.troca(tl, "#c14-s1", 7.37, 3, 1);
+      EQ.ladoSaida(tl, "#c14-palco", FIM);
+      window.__timelines["cena-14-eua"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-07-proposito" data-width="1080" data-height="1920">
+    <div id="c07-palco" class="eq VE">
+      <h2 id="c07-t0" class="t " style="left: 120px; top: 330px; font-size: 150px; color: #c1ff95"><span class="linha">Cada</span></h2>
+      <p id="c07-l0" class="p sub" style="left: 60px; top: 746px; margin: 0; font-size: 44px; white-space: nowrap">apresentação</p>
+      <div id="c07-s1" class="slot peq" style="left: 60px; top: 820px; width: 304px; height: 1100px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 10</b><span>E4 Next: apresentação</span><em>304 × 1100 px</em></div></div>
+      <p id="c07-l1" class="p sub" style="left: 388px; top: 746px; margin: 0; font-size: 44px; white-space: nowrap">conversa</p>
+      <div id="c07-s2" class="slot peq" style="left: 388px; top: 820px; width: 304px; height: 1100px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 11</b><span>E4 Next: conversa</span><em>304 × 1100 px</em></div></div>
+      <p id="c07-l2" class="p sub" style="left: 716px; top: 746px; margin: 0; font-size: 44px; white-space: nowrap">troca</p>
+      <div id="c07-s3" class="slot peq" style="left: 716px; top: 820px; width: 304px; height: 1100px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 12</b><span>E4 Next: troca de experiências</span><em>304 × 1100 px</em></div></div>
+      <p id="c07-t1" class="t sub" style="left: 120px; top: 500px; font-size: 72px"><span class="linha">fortaleceram a</span><span class="linha">nossa convicção</span></p>
+      <h2 id="c07-t2" class="t " style="left: 120px; top: 310px; font-size: 94px"><span class="linha">As grandes</span><span class="linha">transformações</span></h2>
+      <p id="c07-t3" class="t sub" style="left: 120px; top: 530px; font-size: 50px"><span class="linha">acontecem quando pessoas com</span><span class="linha">o mesmo propósito se encontram</span></p>
+      <div id="c07-s4" class="slot" style="left: 0px; top: 720px; width: 1080px; height: 1200px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 13A</b><span>E4 Next: público e palco</span><em>1080 × 1200 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 13B</b><span>E4 Next: abraços e aplausos</span><em>1080 × 1200 px</em></div><i class="barra" style="background: var(--linha)"></i></div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 12.467; // a próxima cena começa a entrar
+      const D = 13.067;
+      EQ.empurraEntrada(tl, "#c07-palco");
+      EQ.mascara(tl, "#c07-t0", 0.45);
+      EQ.mascara(tl, "#c07-l0", 0.63);
+      EQ.abre(tl, "#c07-s1", 0.53, "sobe", 0.5);
+      EQ.fecha(tl, "#c07-s1", 6.15, "desce");
+      EQ.mascara(tl, "#c07-l1", 1.99);
+      EQ.abre(tl, "#c07-s2", 1.89, "sobe", 0.5);
+      EQ.fecha(tl, "#c07-s2", 6.21, "desce");
+      EQ.mascara(tl, "#c07-l2", 2.99);
+      EQ.abre(tl, "#c07-s3", 2.89, "sobe", 0.5);
+      EQ.fecha(tl, "#c07-s3", 6.27, "desce");
+      EQ.sai(tl, ["#c07-t0", "#c07-l0", "#c07-l1", "#c07-l2"], 6.2);
+      EQ.entra(tl, "#c07-t1", 0, { tipo: "foco", horas: [4.24, 5.06, 5.14, 5.3] });
+      EQ.sai(tl, ["#c07-t1"], 6.25);
+      EQ.mascara(tl, "#c07-t2", 0, { horas: [6.54, 6.66, 6.92] });
+      EQ.entra(tl, "#c07-t3", 7.8, { tipo: "foco", passo: 0.16 });
+      EQ.abre(tl, "#c07-s4", 6.6, "sobe");
+      EQ.troca(tl, "#c07-s4", 9.07, 1, 1);
+      window.__timelines["cena-07-proposito"] = tl;
+    })();
+  </script>
+</template>

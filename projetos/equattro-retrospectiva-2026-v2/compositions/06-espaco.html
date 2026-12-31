@@ -1,0 +1,49 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/espacos.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-06-espaco" data-width="1080" data-height="1920">
+    <div id="c06-palco" class="eq PR">
+      <p id="c06-t0" class="t sub" style="left: 120px; top: 300px; font-size: 58px; font-weight: 300"><span class="linha">Um espaço para</span></p>
+      <h2 id="c06-p0" class="t " style="left: 120px; top: 390px; font-size: 108px"><span class="linha">compartilhar</span><span class="linha">experiências</span></h2>
+      <h2 id="c06-p1" class="t " style="left: 120px; top: 390px; font-size: 88px"><span class="linha">apresentar novas</span><span class="linha">tecnologias</span></h2>
+      <h2 id="c06-p2" class="t " style="left: 120px; top: 390px; font-size: 80px"><span class="linha">discutir os desafios</span><span class="linha">do setor</span></h2>
+      <h2 id="c06-p3" class="t " style="left: 120px; top: 390px; font-size: 104px; color: #6aff00"><span class="linha">revelar os</span><span class="linha">próximos passos</span></h2>
+      <div class="p" id="c06-prog" style="left: 120px; top: 660px; width: 780px; height: 10px; background: #3a3a3a" data-layout-ignore><div class="fio" id="c06-pb" style="left: 0; top: 0; width: 780px; height: 10px"></div></div>
+      <div id="c06-s1" class="slot" style="left: 0px; top: 740px; width: 1080px; height: 1180px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 09A</b><span>E4 Next: troca de experiências</span><em>1080 × 1180 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 09B</b><span>E4 Next: demonstração de tecnologia</span><em>1080 × 1180 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 09C</b><span>E4 Next: debate no palco</span><em>1080 × 1180 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 09D</b><span>E4 Next: anúncio dos próximos passos</span><em>1080 × 1180 px</em></div><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i></div>
+    </div>
+    <canvas id="c06-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 9.4; // a próxima cena começa a entrar
+      const D = 10.0;
+      EQ.capa(tl, "#c06-capa", "#c06-palco", "linhas", ["#1f1f1f", "#1ed61e"], 1.0);
+      EQ.entra(tl, "#c06-t0", 0, { tipo: "foco", horas: [0.51, 0.61, 0.91] });
+      EQ.mascara(tl, "#c06-p0", 1.2, { passo: 0.1 });
+      EQ.sai(tl, ["#c06-p0"], 2.75);
+      EQ.mascara(tl, "#c06-p1", 2.94, { passo: 0.1 });
+      EQ.sai(tl, ["#c06-p1"], 4.81);
+      EQ.mascara(tl, "#c06-p2", 5.0, { passo: 0.1 });
+      EQ.sai(tl, ["#c06-p2"], 6.91);
+      EQ.mascara(tl, "#c06-p3", 7.1, { passo: 0.1 });
+      tl.fromTo("#c06-pb", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 8.649, ease: "none" }, 0.55);
+      EQ.abre(tl, "#c06-s1", 0.85, "fenda");
+      EQ.troca(tl, "#c06-s1", 2.94, 1, 1);
+      EQ.troca(tl, "#c06-s1", 5.0, 2, -1);
+      EQ.troca(tl, "#c06-s1", 7.1, 3, 1);
+      EQ.empurraSaida(tl, "#c06-palco", FIM);
+      window.__timelines["cena-06-espaco"] = tl;
+    })();
+  </script>
+</template>
