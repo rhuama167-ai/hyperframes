@@ -1,6 +1,5 @@
 <template>
   <link rel="stylesheet" href="assets/kit.css" />
-  <link rel="stylesheet" href="assets/espacos.css" />
   <style>
     #root {
       position: absolute;
@@ -10,6 +9,8 @@
   </style>
   <div id="root" data-composition-id="cena-08-conhecimento" data-width="1080" data-height="1920">
     <div id="c08-palco" class="eq BR">
+      <img id="c08-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.1" data-layout-ignore />
+      <canvas id="c08-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.6" data-layout-ignore></canvas>
       <p id="c08-t0" class="t sub" style="left: 120px; top: 520px; font-size: 74px; font-weight: 300"><span class="linha">E o conhecimento</span><span class="linha">também ganhou</span></p>
       <h2 id="c08-t1" class="t " style="left: 120px; top: 710px; font-size: 168px"><span class="linha">novos</span><span class="linha">caminhos</span></h2>
       <h2 id="c08-t2" class="t" style="left: 131px; top: 1070px; font-size: 92px"><span class="marcado"><i></i><b>em 2026</b></span></h2>
@@ -23,12 +24,14 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 4.9; // a próxima cena começa a entrar
-      const D = 5.5;
+      const FIM = 3.633; // a próxima cena começa a entrar
+      const D = 4.233;
       EQ.capa(tl, "#c08-capa", "#c08-palco", "leque", ["#6aff00", "#1ed61e"], 1.1);
-      EQ.entra(tl, "#c08-t0", 0, { tipo: "foco", horas: [0.58, 0.66, 0.7, 1.38, 1.82] });
-      EQ.peso(tl, "#c08-t1", 2.26, { passo: 0.03 });
-      EQ.marca(tl, "#c08-t2", 3.06);
+      tl.fromTo("#c08-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c08-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 5.6, luz: true }));
+      EQ.entra(tl, "#c08-t0", 0, { tipo: "foco", horas: [0.57, 0.62, 0.68, 1.2, 1.56] });
+      EQ.peso(tl, "#c08-t1", 1.94, { passo: 0.03 });
+      EQ.marca(tl, "#c08-t2", 2.6);
       tl.fromTo("#c08-via", { strokeDasharray: 3400, strokeDashoffset: 3400 }, { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut" }, 0.35);
       tl.fromTo("#c08-via2", { strokeDasharray: 3400, strokeDashoffset: 3400 }, { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut" }, 0.55);
       EQ.empurraSaida(tl, "#c08-palco", FIM);

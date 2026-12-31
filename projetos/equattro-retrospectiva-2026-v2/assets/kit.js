@@ -80,7 +80,7 @@ window.EQ = (() => {
   // Onda de pontos do manual (malha em perspectiva).
   const onda = (
     cv,
-    { cor = "#1ed61e", amp = 70, fase = 0, vel = 0.5, col = 64, lin = 30 } = {},
+    { cor = "#1ed61e", amp = 70, fase = 0, vel = 0.5, col = 64, lin = 30, luz = false } = {},
   ) => {
     const c = $(cv);
     const g = c.getContext("2d");
@@ -91,6 +91,10 @@ window.EQ = (() => {
       for (let j = 0; j < lin; j++) {
         const z = j / (lin - 1);
         const p = 0.35 + z * z * 1.25;
+        // faixa de luz que percorre a malha do fundo para a frente
+        const l = luz
+          ? Math.exp(-Math.pow((z - (((t * 0.22 + fase * 0.3) % 1.5) - 0.25)) * 9, 2))
+          : 0;
         for (let i = 0; i < col; i++) {
           const u = i / (col - 1) - 0.5;
           const h =
@@ -100,8 +104,8 @@ window.EQ = (() => {
           const y = H * (0.2 + 0.72 * z * z) + h * p * 0.8;
           if (x < -10 || x > W + 10) continue;
           const crista = 0.5 + h / (amp * 2.9);
-          g.globalAlpha = Math.min(1, 0.12 + crista * 0.9) * (0.35 + 0.65 * z);
-          const r = 1.6 + 4.2 * p * (0.35 + crista * 0.65);
+          g.globalAlpha = Math.min(1, (0.12 + crista * 0.9) * (0.35 + 0.65 * z) * (1 + l * 0.9));
+          const r = (1.6 + 4.2 * p * (0.35 + crista * 0.65)) * (1 + l * 0.35);
           g.beginPath();
           g.arc(x, y, r, 0, 6.2832);
           g.fill();

@@ -1,6 +1,5 @@
 <template>
   <link rel="stylesheet" href="assets/kit.css" />
-  <link rel="stylesheet" href="assets/espacos.css" />
   <style>
     #root {
       position: absolute;
@@ -10,6 +9,8 @@
   </style>
   <div id="root" data-composition-id="cena-03-encontros" data-width="1080" data-height="1920">
     <div id="c03-palco" class="eq VE">
+      <img id="c03-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.13" data-layout-ignore />
+      <canvas id="c03-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.75" data-layout-ignore></canvas>
       <h2 id="c03-i" class="t " style="left: 120px; top: 300px; font-size: 100px"><span class="linha">Ao longo dessa</span><span class="linha">trajetória</span></h2>
       <h2 id="c03-t" class="t " style="left: 120px; top: 300px; font-size: 92px"><span class="linha">Estivemos</span><span class="linha">presentes em</span></h2>
       <span id="c03-e1" class="etq" style="left: 120px; top: 520px; font-size: 72px">grandes encontros</span>
@@ -17,8 +18,6 @@
       <span id="c03-e3" class="etq" style="left: 120px; top: 520px; font-size: 88px; background: #c1ff95">eventos</span>
       <h2 id="c03-h1" class="t " style="left: 120px; top: 300px; font-size: 128px; color: #c1ff95"><span class="linha">Novos</span><span class="linha">horizontes</span></h2>
       <h2 id="c03-h2" class="t " style="left: 120px; top: 300px; font-size: 122px"><span class="linha">Conexões</span><span class="linha">mais fortes</span></h2>
-      <div id="c03-m1" class="p" style="left: 82px; top: 678px; width: 940px; height: 1080px; border: 5px solid var(--linha)" data-layout-ignore></div>
-      <div id="c03-s1" class="slot" style="left: 60px; top: 700px; width: 940px; height: 1080px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 03A</b><span>Grandes encontros</span><em>940 × 1080 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 03B</b><span>Reuniões estratégicas</span><em>940 × 1080 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 03C</b><span>Eventos do setor</span><em>940 × 1080 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 03D</b><span>Conexões: apertos de mão, conversas</span><em>940 × 1080 px</em></div><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i></div>
     </div>
   </div>
   <script src="assets/gsap.min.js"></script>
@@ -27,26 +26,23 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 9.933; // a próxima cena começa a entrar
-      const D = 10.533;
+      const FIM = 8.867; // a próxima cena começa a entrar
+      const D = 9.467;
       EQ.ladoEntrada(tl, "#c03-palco");
-      EQ.mascara(tl, "#c03-i", 0, { horas: [0.32, 0.42, 0.68, 0.92] });
-      EQ.sai(tl, ["#c03-i"], 1.64);
-      EQ.mascara(tl, "#c03-t", 0, { horas: [1.86, 2.38, 3.04] });
-      EQ.etiqueta(tl, "#c03-e1", 3.24);
-      EQ.sai(tl, ["#c03-e1"], 4.32);
-      EQ.etiqueta(tl, "#c03-e2", 4.54);
-      EQ.sai(tl, ["#c03-e2"], 5.9);
-      EQ.etiqueta(tl, "#c03-e3", 6.12);
-      EQ.sai(tl, ["#c03-t", "#c03-e3"], 6.67);
-      EQ.entra(tl, "#c03-h1", 7.24, { tipo: "letras" });
-      EQ.sai(tl, ["#c03-h1"], 8.3);
-      EQ.mascara(tl, "#c03-h2", 0, { horas: [8.57, 8.9, 9.04] });
-      EQ.abre(tl, "#c03-s1", 0.3, "porta");
-      tl.fromTo("#c03-m1", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(-2% -2% -2% -2%)", duration: 0.6, ease: "power3.inOut" }, 0.5);
-      EQ.troca(tl, "#c03-s1", 4.49, 1, 1);
-      EQ.troca(tl, "#c03-s1", 6.07, 2, -1);
-      EQ.troca(tl, "#c03-s1", 8.62, 3, 1);
+      tl.fromTo("#c03-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c03-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 2.1, luz: true }));
+      EQ.mascara(tl, "#c03-i", 0, { horas: [0.34, 0.78, 0.96, 1.16] });
+      EQ.sai(tl, ["#c03-i"], 1.66);
+      EQ.mascara(tl, "#c03-t", 0, { horas: [1.88, 2.2, 2.66] });
+      EQ.etiqueta(tl, "#c03-e1", 2.88);
+      EQ.sai(tl, ["#c03-e1"], 3.76);
+      EQ.etiqueta(tl, "#c03-e2", 3.98);
+      EQ.sai(tl, ["#c03-e2"], 5.08);
+      EQ.etiqueta(tl, "#c03-e3", 5.3);
+      EQ.sai(tl, ["#c03-t", "#c03-e3"], 5.89);
+      EQ.entra(tl, "#c03-h1", 6.46, { tipo: "letras" });
+      EQ.sai(tl, ["#c03-h1"], 7.54);
+      EQ.mascara(tl, "#c03-h2", 0, { horas: [7.81, 8.14, 8.28] });
       window.__timelines["cena-03-encontros"] = tl;
     })();
   </script>

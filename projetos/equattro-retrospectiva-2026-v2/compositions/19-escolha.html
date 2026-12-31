@@ -1,0 +1,44 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-19-escolha" data-width="1080" data-height="1920">
+    <div id="c19-palco" class="eq BR">
+      <img id="c19-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.1" data-layout-ignore />
+      <canvas id="c19-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.6" data-layout-ignore></canvas>
+      <h2 id="c19-t0" class="t " style="left: 120px; top: 300px; font-size: 140px"><span class="linha">Escolheu</span></h2>
+      <span id="c19-e0" class="etq" style="left: 120px; top: 464px; font-size: 82px; background: #1f1f1f; color: #f1f1f1">a confiança</span>
+      <span id="c19-e1" class="etq" style="left: 120px; top: 594px; font-size: 82px">a proximidade</span>
+      <span id="c19-e2" class="etq" style="left: 120px; top: 724px; font-size: 82px; background: #1ed61e; border-left-color: #1f1f1f">a solidez</span>
+      <p id="c19-t1" class="t sub" style="left: 120px; top: 310px; font-size: 70px; font-weight: 300"><span class="linha">que construímos</span><span class="linha">ao longo</span></p>
+      <h2 id="c19-t2" class="t " style="left: 120px; top: 490px; font-size: 144px"><span class="linha">de todos</span><span class="linha">esses anos</span></h2>
+    </div>
+    <canvas id="c19-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 5.933; // a próxima cena começa a entrar
+      const D = 6.533;
+      EQ.capa(tl, "#c19-capa", "#c19-palco", "linhas", ["#1ed61e", "#1f1f1f"], 1.0);
+      tl.fromTo("#c19-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c19-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 13.3, luz: true }));
+      EQ.entra(tl, "#c19-t0", 0.447, { tipo: "letras" });
+      EQ.etiqueta(tl, "#c19-e0", 0.832);
+      EQ.etiqueta(tl, "#c19-e1", 1.752);
+      EQ.etiqueta(tl, "#c19-e2", 2.752);
+      EQ.sai(tl, ["#c19-t0", "#c19-e0", "#c19-e1", "#c19-e2"], 2.992);
+      EQ.entra(tl, "#c19-t1", 0, { tipo: "foco", horas: [3.172, 3.392, 3.952, 4.192] });
+      EQ.mascara(tl, "#c19-t2", 0, { horas: [4.392, 4.532, 4.852, 5.172] });
+      window.__timelines["cena-19-escolha"] = tl;
+    })();
+  </script>
+</template>

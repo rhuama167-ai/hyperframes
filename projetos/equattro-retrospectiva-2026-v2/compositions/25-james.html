@@ -1,0 +1,42 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #c25-palco { background: #000000; }
+  </style>
+  <div id="root" data-composition-id="cena-25-james" data-width="1080" data-height="1920">
+    <div id="c25-palco" class="eq JA">
+      <div id="c25-tela" class="fundo" style="background: var(--fundo)">
+      <img id="c25-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.12" data-layout-ignore />
+      <canvas id="c25-onda" width="1080" height="1300" style="left: 0; top: 620px; opacity: 0.45" data-layout-ignore></canvas>
+      <svg id="c25-raios" class="p" width="1" height="1" style="left: 540px; top: 1400px; overflow: visible; opacity: 0.22" data-layout-ignore></svg>
+      <h2 id="c25-t" class="t " style="left: 120px; top: 312px; font-size: 258px; color: #6aff00; letter-spacing: -0.06em"><span class="linha">James</span></h2>
+      <p id="c25-s" class="t sub" style="left: 120px; top: 600px; font-size: 70px"><span class="linha">nosso agente de</span><span class="linha">inteligência artificial</span></p>
+      </div>
+      <div id="c25-risco" class="p" style="left: 0; top: 955px; width: 1080px; height: 10px; background: #c8ff5a" data-layout-ignore></div>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 3.267; // a próxima cena começa a entrar
+      const D = 3.867;
+      tl.fromTo("#c25-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c25-onda", { cor: "#6aff00", amp: 78, lin: 40, fase: 17.5, luz: true }));
+      tl.fromTo(EQ.raios("#c25-raios", { n: 36, r0: 560, r1: 1500, esp: 10, cor: "#6aff00" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 0.6);
+      tl.fromTo("#c25-raios", { rotation: 0 }, { rotation: 10, duration: D, ease: "none" }, 0);
+      EQ.entra(tl, "#c25-s", 0, { tipo: "foco", horas: [1.593, 1.853, 2.253, 2.433, 2.833] });
+      tl.fromTo("#c25-risco", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power4.in" }, 0.05);
+      tl.to("#c25-risco", { opacity: 0, duration: 0.12, ease: "none" }, 0.44);
+      tl.fromTo("#c25-tela", { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power4.out" }, 0.36);
+      EQ.peso(tl, "#c25-t", 0.823, { passo: 0.05 });
+      window.__timelines["cena-25-james"] = tl;
+    })();
+  </script>
+</template>

@@ -1,6 +1,5 @@
 <template>
   <link rel="stylesheet" href="assets/kit.css" />
-  <link rel="stylesheet" href="assets/espacos.css" />
   <style>
     #root {
       position: absolute;
@@ -10,15 +9,14 @@
   </style>
   <div id="root" data-composition-id="cena-09-lives" data-width="1080" data-height="1920">
     <div id="c09-palco" class="eq BR">
+      <img id="c09-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.1" data-layout-ignore />
+      <canvas id="c09-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.6" data-layout-ignore></canvas>
       <h2 id="c09-t0" class="t " style="left: 120px; top: 300px; font-size: 96px"><span class="linha">Nosso braço</span><span class="linha">educacional</span></h2>
       <h2 id="c09-t1" class="t " style="left: 120px; top: 306px; font-size: 180px; font-weight: 800"><span class="linha">Lives</span></h2>
-      <canvas id="c09-onda" width="1080" height="620" style="left: 0; top: 1300px; opacity: 1" data-layout-ignore></canvas>
-      <div id="c09-jan" class="p" style="left: 60px; top: 516px; width: 960px; height: 640px; background: #1f1f1f" data-layout-ignore><i class="p" style="left: 30px; top: 34px; width: 32px; height: 32px; background: #1ed61e"></i><i class="p" style="left: 78px; top: 34px; width: 32px; height: 32px; background: #6aff00"></i><i class="p" style="left: 126px; top: 34px; width: 32px; height: 32px; background: #c1ff95"></i><svg id="c09-eq" class="p" width="300" height="60" style="left: 630px; top: 20px"></svg></div>
-      <div id="c09-s1" class="slot" style="left: 60px; top: 616px; width: 960px; height: 540px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 14A</b><span>Live: abertura e apresentador</span><em>960 × 540 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 14B</b><span>Live: conteúdo especializado</span><em>960 × 540 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 14C</b><span>Live: demonstração prática</span><em>960 × 540 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 14D</b><span>Live: interação com o público</span><em>960 × 540 px</em></div><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i></div>
+      <div id="c09-jan" class="p" style="left: 60px; top: 516px; width: 960px; height: 100px; background: #1f1f1f" data-layout-ignore><i class="p" style="left: 30px; top: 34px; width: 32px; height: 32px; background: #1ed61e"></i><i class="p" style="left: 78px; top: 34px; width: 32px; height: 32px; background: #6aff00"></i><i class="p" style="left: 126px; top: 34px; width: 32px; height: 32px; background: #c1ff95"></i><svg id="c09-eq" class="p" width="300" height="60" style="left: 630px; top: 20px"></svg></div>
       <span id="c09-e0" class="etq" style="left: 120px; top: 1168px; font-size: 54px">conteúdos especializados</span>
       <span id="c09-e1" class="etq" style="left: 120px; top: 1168px; font-size: 54px; background: #1f1f1f; color: #f1f1f1">experiências práticas</span>
       <span id="c09-e2" class="etq" style="left: 120px; top: 1168px; font-size: 54px; background: #1ed61e; border-left-color: #1f1f1f">novas perspectivas</span>
-      <div id="c09-s2" class="slot" style="left: 60px; top: 1290px; width: 960px; height: 630px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 15</b><span>Gestor assistindo e aplicando na loja</span><em>960 × 630 px</em></div></div>
       <p id="c09-t3" class="t sub" style="left: 120px; top: 1176px; font-size: 60px; font-weight: 800"><span class="linha">na rotina dos gestores</span></p>
     </div>
   </div>
@@ -28,14 +26,15 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 11.233; // a próxima cena começa a entrar
-      const D = 11.833;
+      const FIM = 9.567; // a próxima cena começa a entrar
+      const D = 10.167;
       EQ.empurraEntrada(tl, "#c09-palco");
-      EQ.mascara(tl, "#c09-t0", 0, { horas: [0.92, 1.16, 1.72] });
-      EQ.sai(tl, ["#c09-t0"], 3.03);
-      EQ.peso(tl, "#c09-t1", 3.4, { passo: 0.05 });
-      EQ.pinta(tl, D, EQ.onda("#c09-onda", { cor: "#c4c4c4", amp: 54 }));
-      tl.fromTo("#c09-jan", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power4.inOut" }, 0.25);
+      tl.fromTo("#c09-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c09-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 6.3, luz: true }));
+      EQ.mascara(tl, "#c09-t0", 0, { horas: [0.867, 1.047, 1.407] });
+      EQ.sai(tl, ["#c09-t0"], 2.377);
+      EQ.peso(tl, "#c09-t1", 2.747, { passo: 0.05 });
+      tl.fromTo("#c09-jan", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power4.inOut" }, 0.25);
       const barras = [];
       for (let i = 0; i < 20; i++) {
         const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
@@ -52,18 +51,13 @@
           r.setAttribute("y", 30 - h / 2);
         }),
       );
-      EQ.abre(tl, "#c09-s1", 0.45, "fenda");
-      EQ.troca(tl, "#c09-s1", 4.71, 1, 1);
-      EQ.troca(tl, "#c09-s1", 6.49, 2, -1);
-      EQ.troca(tl, "#c09-s1", 7.95, 3, 1);
-      EQ.etiqueta(tl, "#c09-e0", 4.76);
-      EQ.sai(tl, ["#c09-e0"], 6.32);
-      EQ.etiqueta(tl, "#c09-e1", 6.54);
-      EQ.sai(tl, ["#c09-e1"], 7.78);
-      EQ.etiqueta(tl, "#c09-e2", 8.0);
-      EQ.abre(tl, "#c09-s2", 8.94, "sobe");
-      EQ.sai(tl, ["#c09-e2"], 8.94);
-      EQ.mascara(tl, "#c09-t3", 9.14, { passo: 0.12 });
+      EQ.etiqueta(tl, "#c09-e0", 3.867);
+      EQ.sai(tl, ["#c09-e0"], 5.267);
+      EQ.etiqueta(tl, "#c09-e1", 5.487);
+      EQ.sai(tl, ["#c09-e1"], 6.647);
+      EQ.etiqueta(tl, "#c09-e2", 6.867);
+      EQ.sai(tl, ["#c09-e2"], 7.847);
+      EQ.mascara(tl, "#c09-t3", 8.047, { passo: 0.12 });
       window.__timelines["cena-09-lives"] = tl;
     })();
   </script>

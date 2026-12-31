@@ -1,6 +1,5 @@
 <template>
   <link rel="stylesheet" href="assets/kit.css" />
-  <link rel="stylesheet" href="assets/espacos.css" />
   <style>
     #root {
       position: absolute;
@@ -10,11 +9,12 @@
   </style>
   <div id="root" data-composition-id="cena-02-planejamento" data-width="1080" data-height="1920">
     <div id="c02-palco" class="eq BR">
+      <img id="c02-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.1" data-layout-ignore />
+      <canvas id="c02-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.6" data-layout-ignore></canvas>
       <p id="c02-t0" class="t sub" style="left: 120px; top: 318px; font-size: 58px; font-weight: 300"><span class="linha">Um ano de</span></p>
       <span id="c02-e1" class="etq" style="left: 120px; top: 404px; font-size: 84px; background: #1f1f1f; color: #f1f1f1">planejamento</span>
       <span id="c02-e2" class="etq" style="left: 120px; top: 540px; font-size: 92px; background: #1ed61e; border-left-color: #1f1f1f">estratégia</span>
       <span id="c02-e3" class="etq" style="left: 120px; top: 686px; font-size: 78px">visão de futuro</span>
-      <div id="c02-s1" class="slot" style="left: 120px; top: 860px; width: 960px; height: 1060px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 02</b><span>Mesa de planejamento, quadro, equipe</span><em>960 × 1060 px</em></div></div>
       <div class="fio" id="c02-f" style="left: 0; top: 860px; width: 60px; height: 1060px" data-layout-ignore></div>
     </div>
     <canvas id="c02-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
@@ -25,14 +25,15 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 3.867; // a próxima cena começa a entrar
-      const D = 4.467;
+      const FIM = 3.933; // a próxima cena começa a entrar
+      const D = 4.533;
       EQ.capa(tl, "#c02-capa", "#c02-palco", "barras", ["#1ed61e", "#1f1f1f"], 1.0);
-      EQ.entra(tl, "#c02-t0", 0.42, { tipo: "foco" });
-      EQ.etiqueta(tl, "#c02-e1", 0.96);
-      EQ.etiqueta(tl, "#c02-e2", 1.92);
-      EQ.etiqueta(tl, "#c02-e3", 2.7);
-      EQ.abre(tl, "#c02-s1", 0.6, "esq");
+      tl.fromTo("#c02-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c02-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 1.4, luz: true }));
+      EQ.entra(tl, "#c02-t0", 0.433, { tipo: "foco" });
+      EQ.etiqueta(tl, "#c02-e1", 1.193);
+      EQ.etiqueta(tl, "#c02-e2", 2.173);
+      EQ.etiqueta(tl, "#c02-e3", 3.013);
       tl.fromTo("#c02-f", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power4.inOut" }, 0.5);
       EQ.ladoSaida(tl, "#c02-palco", FIM);
       window.__timelines["cena-02-planejamento"] = tl;

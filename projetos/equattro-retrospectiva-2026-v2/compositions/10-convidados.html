@@ -1,6 +1,5 @@
 <template>
   <link rel="stylesheet" href="assets/kit.css" />
-  <link rel="stylesheet" href="assets/espacos.css" />
   <style>
     #root {
       position: absolute;
@@ -10,14 +9,12 @@
   </style>
   <div id="root" data-composition-id="cena-10-convidados" data-width="1080" data-height="1920">
     <div id="c10-palco" class="eq VD">
+      <img id="c10-selo" class="marca-dagua" src="assets/img/icone-4-escuro.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.09" data-layout-ignore />
+      <canvas id="c10-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.5" data-layout-ignore></canvas>
       <h2 id="c10-t1" class="t " style="left: 120px; top: 300px; font-size: 124px"><span class="linha">Convidados</span><span class="linha">especiais</span></h2>
       <h2 id="c10-t2" class="t " style="left: 120px; top: 330px; font-size: 112px"><span class="linha">Especialistas</span></h2>
       <h2 id="c10-t3" class="t " style="left: 120px; top: 330px; font-size: 112px"><span class="linha">Profissionais</span></h2>
       <h2 id="c10-t4" class="t " style="left: 120px; top: 330px; font-size: 72px"><span class="linha">que vivem os desafios</span><span class="linha">do varejo alimentar</span></h2>
-      <div id="c10-s1" class="slot peq" style="left: 60px; top: 600px; width: 468px; height: 630px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 16</b><span>Convidado 1</span><em>468 × 630 px</em></div></div>
-      <div id="c10-s2" class="slot peq" style="left: 552px; top: 600px; width: 468px; height: 630px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 17</b><span>Convidado 2</span><em>468 × 630 px</em></div></div>
-      <div id="c10-s3" class="slot peq" style="left: 60px; top: 1270px; width: 468px; height: 630px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 18</b><span>Especialista</span><em>468 × 630 px</em></div></div>
-      <div id="c10-s4" class="slot peq" style="left: 552px; top: 1270px; width: 468px; height: 630px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 19</b><span>Profissional do varejo</span><em>468 × 630 px</em></div></div>
     </div>
     <canvas id="c10-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -27,20 +24,18 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 7.833; // a próxima cena começa a entrar
-      const D = 8.433;
+      const FIM = 6.5; // a próxima cena começa a entrar
+      const D = 7.1;
       EQ.capa(tl, "#c10-capa", "#c10-palco", "mosaico", ["#1f1f1f", "#6aff00"], 1.05);
-      EQ.mascara(tl, "#c10-t1", 0, { horas: [0.99, 1.59] });
-      EQ.sai(tl, ["#c10-t1"], 2.47);
-      EQ.entra(tl, "#c10-t2", 2.71, { tipo: "letras" });
-      EQ.sai(tl, ["#c10-t2"], 3.37);
-      EQ.entra(tl, "#c10-t3", 3.61, { tipo: "letras" });
-      EQ.sai(tl, ["#c10-t3"], 4.27);
-      EQ.mascara(tl, "#c10-t4", 0, { horas: [4.57, 4.77, 5.83, 5.95, 6.45, 6.55, 6.93] });
-      EQ.abre(tl, "#c10-s1", 0.42, "sobe");
-      EQ.abre(tl, "#c10-s2", 1.48, "sobe");
-      EQ.abre(tl, "#c10-s3", 2.61, "sobe");
-      EQ.abre(tl, "#c10-s4", 3.51, "sobe");
+      tl.fromTo("#c10-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c10-onda", { cor: "#0a5c06", amp: 78, lin: 40, fase: 7.0, luz: true }));
+      EQ.mascara(tl, "#c10-t1", 0, { horas: [1.1, 1.48] });
+      EQ.sai(tl, ["#c10-t1"], 2.1);
+      EQ.entra(tl, "#c10-t2", 2.34, { tipo: "letras" });
+      EQ.sai(tl, ["#c10-t2"], 3.14);
+      EQ.entra(tl, "#c10-t3", 3.38, { tipo: "letras" });
+      EQ.sai(tl, ["#c10-t3"], 3.52);
+      EQ.mascara(tl, "#c10-t4", 0, { horas: [3.82, 4.02, 5.1, 5.22, 5.74, 5.86, 6.16] });
       EQ.ladoSaida(tl, "#c10-palco", FIM);
       window.__timelines["cena-10-convidados"] = tl;
     })();

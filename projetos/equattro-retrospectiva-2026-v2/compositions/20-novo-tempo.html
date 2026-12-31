@@ -1,0 +1,44 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-20-novo-tempo" data-width="1080" data-height="1920">
+    <div id="c20-palco" class="eq VD">
+      <img id="c20-selo" class="marca-dagua" src="assets/img/icone-4-escuro.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.09" data-layout-ignore />
+      <canvas id="c20-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.5" data-layout-ignore></canvas>
+      <p id="c20-t0" class="t sub" style="left: 120px; top: 300px; font-size: 72px; font-weight: 300"><span class="linha">Essa escolha não</span><span class="linha">representa apenas</span></p>
+      <h2 id="c20-t1" class="t " style="left: 120px; top: 486px; font-size: 112px"><span class="linha">a força do</span><span class="linha">nosso trabalho</span></h2>
+      <span id="c20-e0" class="etq" style="left: 120px; top: 750px; font-size: 76px; background: #1f1f1f; color: #f1f1f1">hoje</span>
+      <p id="c20-t2" class="t sub" style="left: 120px; top: 300px; font-size: 68px; font-weight: 300"><span class="linha">mas o início de um</span></p>
+      <h2 id="c20-t3" class="t " style="left: 120px; top: 384px; font-size: 216px"><span class="linha">novo</span><span class="linha">tempo</span></h2>
+      <span id="c20-e1" class="etq" style="left: 120px; top: 850px; font-size: 58px">para a nossa empresa</span>
+    </div>
+    <canvas id="c20-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 6.133; // a próxima cena começa a entrar
+      const D = 6.733;
+      EQ.capa(tl, "#c20-capa", "#c20-palco", "mosaico", ["#1f1f1f", "#c1ff95"], 1.05);
+      tl.fromTo("#c20-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c20-onda", { cor: "#0a5c06", amp: 78, lin: 40, fase: 14.0, luz: true }));
+      EQ.entra(tl, "#c20-t0", 0, { tipo: "foco", horas: [0.493, 0.598, 0.978, 1.118, 1.398] });
+      EQ.mascara(tl, "#c20-t1", 0, { horas: [1.738, 1.918, 2.258, 2.498, 2.658] });
+      EQ.etiqueta(tl, "#c20-e0", 2.998);
+      EQ.sai(tl, ["#c20-t0", "#c20-t1", "#c20-e0"], 3.458);
+      EQ.entra(tl, "#c20-t2", 0, { tipo: "foco", horas: [3.658, 3.798, 3.958, 4.358, 4.558] });
+      EQ.peso(tl, "#c20-t3", 4.668, { passo: 0.04 });
+      EQ.etiqueta(tl, "#c20-e1", 5.258);
+      window.__timelines["cena-20-novo-tempo"] = tl;
+    })();
+  </script>
+</template>

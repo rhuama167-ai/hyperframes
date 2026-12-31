@@ -1,0 +1,47 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-38-lado" data-width="1080" data-height="1920">
+    <div id="c38-palco" class="eq VD">
+      <img id="c38-selo" class="marca-dagua" src="assets/img/icone-4-escuro.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.09" data-layout-ignore />
+      <canvas id="c38-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.5" data-layout-ignore></canvas>
+      <p id="c38-t0" class="t sub" style="left: 120px; top: 300px; font-size: 64px; font-weight: 300"><span class="linha">Em 2027, seguiremos</span></p>
+      <h2 id="c38-t1" class="t " style="left: 120px; top: 384px; font-size: 152px"><span class="linha">lado a lado</span></h2>
+      <p id="c38-t2" class="t sub" style="left: 120px; top: 560px; font-size: 54px"><span class="linha">com nossos clientes e parceiros</span></p>
+      <h2 id="c38-p1" class="t " style="left: 120px; top: 310px; font-size: 140px"><span class="linha">Mais</span><span class="linha">preparados</span></h2>
+      <h2 id="c38-p2" class="t " style="left: 120px; top: 310px; font-size: 140px"><span class="linha">Mais</span><span class="linha">conectados</span></h2>
+      <h2 id="c38-p3" class="t " style="left: 120px; top: 310px; font-size: 112px"><span class="linha">A mesma</span><span class="linha">determinação</span></h2>
+      <span id="c38-e" class="etq" style="left: 120px; top: 570px; font-size: 72px; background: #1f1f1f; color: #f1f1f1; border-left-color: #f1f1f1">de sempre</span>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 7.5; // a próxima cena começa a entrar
+      const D = 8.1;
+      EQ.ladoEntrada(tl, "#c38-palco");
+      tl.fromTo("#c38-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c38-onda", { cor: "#0a5c06", amp: 78, lin: 40, fase: 26.6, luz: true }));
+      EQ.entra(tl, "#c38-t0", 0, { tipo: "foco", horas: [0.412, 0.512, 1.392] });
+      EQ.mascara(tl, "#c38-t1", 0, { horas: [1.832, 2.152, 2.272] });
+      EQ.entra(tl, "#c38-t2", 0, { tipo: "foco", horas: [2.452, 2.592, 2.752, 3.292, 3.352] });
+      EQ.sai(tl, ["#c38-t0", "#c38-t1", "#c38-t2"], 3.832);
+      EQ.mascara(tl, "#c38-p1", 0, { horas: [4.092, 4.292] });
+      EQ.sai(tl, ["#c38-p1"], 4.892);
+      EQ.mascara(tl, "#c38-p2", 0, { horas: [5.092, 5.172] });
+      EQ.sai(tl, ["#c38-p2"], 5.822);
+      EQ.mascara(tl, "#c38-p3", 0, { horas: [6.252, 6.332, 6.572] });
+      EQ.etiqueta(tl, "#c38-e", 7.232);
+      window.__timelines["cena-38-lado"] = tl;
+    })();
+  </script>
+</template>

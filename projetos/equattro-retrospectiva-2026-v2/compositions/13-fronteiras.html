@@ -1,6 +1,5 @@
 <template>
   <link rel="stylesheet" href="assets/kit.css" />
-  <link rel="stylesheet" href="assets/espacos.css" />
   <style>
     #root {
       position: absolute;
@@ -10,6 +9,8 @@
   </style>
   <div id="root" data-composition-id="cena-13-fronteiras" data-width="1080" data-height="1920">
     <div id="c13-palco" class="eq PR">
+      <img id="c13-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 470px; top: 150px; width: 760px; opacity: 0.1" data-layout-ignore />
+      <canvas id="c13-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.35" data-layout-ignore></canvas>
       <div class="topo" data-layout-ignore><img src="assets/img/icone-4.svg" alt="" /><span>Nossa expansão</span></div>
       <canvas id="c13-globo" width="1080" height="1920" style="left: 0; top: 0" data-layout-ignore></canvas>
       <p id="c13-t0" class="t sub" style="left: 120px; top: 300px; font-size: 76px; font-weight: 300"><span class="linha">Nossa busca</span><span class="linha">por evolução</span></p>
@@ -23,9 +24,11 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 4.6; // a próxima cena começa a entrar
-      const D = 5.2;
+      const FIM = 3.567; // a próxima cena começa a entrar
+      const D = 4.167;
       EQ.empurraEntrada(tl, "#c13-palco");
+      tl.fromTo("#c13-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c13-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 9.1, luz: true }));
       const globo = EQ.globo("#c13-globo", { raio: 640, cx: 540, cy: 1370 });
       const est = { lon: -40, lat: -16, k: 0 };
       const desenha = () => globo.desenha(est.lon, est.lat, { de: [-51.9, -14.2], para: [-98, 39], ate: est.k });
@@ -33,9 +36,9 @@
       tl.to(est, { lon: -85, lat: 22, duration: FIM - 1.6, ease: "power2.inOut", onUpdate: desenha }, 1.6);
       tl.fromTo(est, { k: 0 }, { k: 1, duration: FIM - 1.3, ease: "power2.inOut", onUpdate: desenha }, 1.2);
       desenha();
-      EQ.entra(tl, "#c13-t0", 0, { tipo: "foco", horas: [0.57, 0.67, 1.07, 1.31] });
-      EQ.sai(tl, ["#c13-t0"], 2.69);
-      EQ.mascara(tl, "#c13-t1", 0, { horas: [2.93, 3.15, 3.37] });
+      EQ.entra(tl, "#c13-t0", 0, { tipo: "foco", horas: [0.512, 0.612, 0.952, 1.132] });
+      EQ.sai(tl, ["#c13-t0"], 2.252);
+      EQ.mascara(tl, "#c13-t1", 0, { horas: [2.492, 2.832, 2.992] });
       tl.to("#c13-globo", { scale: 1.9, transformOrigin: "428px 1179px", duration: 0.7, ease: "power3.in" }, FIM - 0.25);
       window.__timelines["cena-13-fronteiras"] = tl;
     })();

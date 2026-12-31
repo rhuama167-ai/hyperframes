@@ -1,4 +1,4 @@
-// Equattro v2 · espaços de imagem, trocas de cena e lettering. Tudo depende só do tempo da timeline.
+// Equattro v2 · lettering, trocas de cena e gráficos. Tudo depende só do tempo da timeline.
 (() => {
   const $ = (el) => (typeof el === "string" ? document.querySelector(el) : el);
   const lim = (x) => Math.max(0, Math.min(1, x));
@@ -68,41 +68,72 @@
     );
   };
 
-  // Espaços de imagem: abrem e fecham só por recorte, para a imagem de baixo aparecer inteira.
-  const RECORTE = {
-    sobe: "inset(100% 0% 0% 0%)",
-    desce: "inset(0% 0% 100% 0%)",
-    dir: "inset(0% 100% 0% 0%)",
-    esq: "inset(0% 0% 0% 100%)",
-    porta: "inset(0% 50% 0% 50%)",
-    fenda: "inset(50% 0% 50% 0%)",
-    centro: "inset(50% 50% 50% 50%)",
+  // Túnel: contornos do 4 que nascem no centro e passam pela câmera.
+  EQ.tunel = (cv, { icone, cx = 540, cy = 1330, n = 6, cor = "#1ed61e", vel = 0.3 } = {}) => {
+    const g = $(cv).getContext("2d");
+    const p = new Path2D(icone);
+    return (t) => {
+      g.clearRect(0, 0, W, H);
+      for (let i = 0; i < n; i++) {
+        const k = (t * vel + i / n) % 1;
+        const s = 0.1 * Math.pow(46, k);
+        g.save();
+        g.translate(cx, cy);
+        g.scale(s, s);
+        g.translate(-315, -300);
+        g.globalAlpha = 0.75 * Math.sin(Math.PI * k);
+        g.strokeStyle = cor;
+        g.lineWidth = 5 / s;
+        g.stroke(p);
+        g.restore();
+      }
+    };
   };
-  EQ.abre = (tl, el, em, modo = "sobe", dur = 0.6) =>
-    tl.fromTo(
-      el,
-      { clipPath: RECORTE[modo] },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: dur, ease: "power4.inOut" },
-      em,
-    );
-  EQ.fecha = (tl, el, em, modo = "desce", dur = 0.45) =>
-    tl.to(el, { clipPath: RECORTE[modo], duration: dur, ease: "power4.inOut" }, em);
-  // Troca de imagem dentro do mesmo espaço: a barra cobre tudo no instante `em`, que é o ponto do corte.
-  EQ.troca = (tl, el, em, n, dir = 1) => {
-    const e = $(el);
-    const b = e.querySelectorAll(".barra")[n - 1];
-    const g = e.querySelectorAll(".g");
-    tl.fromTo(
-      b,
-      { xPercent: -101 * dir },
-      { xPercent: 0, duration: 0.22, ease: "power3.in" },
-      em - 0.24,
-    );
-    tl.to(b, { xPercent: 101 * dir, duration: 0.3, ease: "power3.out" }, em + 0.04);
-    if (g[n]) {
-      tl.set(g[n - 1], { opacity: 0 }, em);
-      tl.set(g[n], { opacity: 1 }, em);
-    }
+  // Minas Gerais em pontos: surge a partir de `centro`; de `acende` em diante as lojas piscam no estado.
+  EQ.minas = (
+    cv,
+    { cor = "#1ed61e", loja = "#c1ff95", centro = [597, 504], de = 0.4, acende = 2 } = {},
+  ) => {
+    const g = $(cv).getContext("2d");
+    const P = window.EQ_MINAS;
+    const sorte = EQ.rng(27);
+    const pts = [];
+    for (let i = 0; i < P.length; i += 2)
+      pts.push([
+        P[i],
+        P[i + 1],
+        Math.hypot(P[i] - centro[0], P[i + 1] - centro[1]),
+        sorte(),
+        sorte(),
+      ]);
+    return (t) => {
+      g.clearRect(0, 0, 1080, 900);
+      pts.forEach(([x, y, d, a, b]) => {
+        const k = lim((t - de - d / 900) * 3.2);
+        if (k <= 0) return;
+        const onda = 0.5 + 0.5 * Math.sin(d * 0.02 - t * 3);
+        g.globalAlpha = k * (0.45 + 0.4 * onda);
+        g.fillStyle = cor;
+        g.beginPath();
+        g.arc(x + 70, y + 60, 6.5 * k, 0, 6.2832);
+        g.fill();
+        const q = a < 0.3 ? lim((t - acende - b * 1.3) * 4) : 0;
+        if (q <= 0) return;
+        const pulso = (t * 0.7 + b) % 1;
+        g.fillStyle = g.strokeStyle = loja;
+        g.globalAlpha = q;
+        g.beginPath();
+        g.arc(x + 70, y + 60, 9.5 * q, 0, 6.2832);
+        g.fill();
+        if (a > 0.09) return;
+        g.globalAlpha = q * (1 - pulso) * 0.8;
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(x + 70, y + 60, 10 + 34 * pulso, 0, 6.2832);
+        g.stroke();
+      });
+      g.globalAlpha = 1;
+    };
   };
 
   // Trocas de cena pintadas em canvas: cobrem a cena anterior e abrem a nova.

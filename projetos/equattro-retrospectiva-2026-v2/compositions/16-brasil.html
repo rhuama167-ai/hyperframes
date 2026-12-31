@@ -1,0 +1,41 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-16-brasil" data-width="1080" data-height="1920">
+    <div id="c16-palco" class="eq LI">
+      <img id="c16-selo" class="marca-dagua" src="assets/img/icone-4-escuro.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.07" data-layout-ignore />
+      <canvas id="c16-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.55" data-layout-ignore></canvas>
+      <p id="c16-t0" class="t sub" style="left: 120px; top: 310px; font-size: 62px; font-weight: 300"><span class="linha">Reflete diretamente na</span></p>
+      <h2 id="c16-t1" class="t " style="left: 120px; top: 392px; font-size: 108px"><span class="linha">nossa entrega</span></h2>
+      <h2 id="c16-t2" class="t " style="left: 120px; top: 508px; font-size: 108px"><span class="linha">e no suporte</span></h2>
+      <h2 id="c16-t3" class="t " style="left: 120px; top: 300px; font-size: 136px"><span class="linha">aos nossos</span><span class="linha">clientes</span></h2>
+      <h2 id="c16-t4" class="t" style="left: 129px; top: 610px; font-size: 80px"><span class="marcado"><i></i><b>aqui no Brasil</b></span></h2>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 5.967; // a próxima cena começa a entrar
+      const D = 6.567;
+      EQ.ladoEntrada(tl, "#c16-palco");
+      tl.fromTo("#c16-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c16-onda", { cor: "#0b8a05", amp: 78, lin: 40, fase: 11.2, luz: true }));
+      EQ.entra(tl, "#c16-t0", 0, { tipo: "foco", horas: [0.852, 1.332, 1.912] });
+      EQ.mascara(tl, "#c16-t1", 0, { horas: [2.152, 2.352] });
+      EQ.mascara(tl, "#c16-t2", 0, { horas: [2.852, 3.092, 3.172] });
+      EQ.sai(tl, ["#c16-t0", "#c16-t1", "#c16-t2"], 3.952);
+      EQ.mascara(tl, "#c16-t3", 0, { horas: [4.152, 4.332, 4.552] });
+      EQ.marca(tl, "#c16-t4", 5.052);
+      window.__timelines["cena-16-brasil"] = tl;
+    })();
+  </script>
+</template>

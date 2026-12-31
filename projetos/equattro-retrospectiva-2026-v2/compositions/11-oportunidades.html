@@ -1,6 +1,5 @@
 <template>
   <link rel="stylesheet" href="assets/kit.css" />
-  <link rel="stylesheet" href="assets/espacos.css" />
   <style>
     #root {
       position: absolute;
@@ -10,6 +9,8 @@
   </style>
   <div id="root" data-composition-id="cena-11-oportunidades" data-width="1080" data-height="1920">
     <div id="c11-palco" class="eq PR">
+      <img id="c11-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.1" data-layout-ignore />
+      <canvas id="c11-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.6" data-layout-ignore></canvas>
       <h2 id="c11-t0" class="t " style="left: 120px; top: 320px; font-size: 108px"><span class="linha">Criamos</span><span class="linha">oportunidades</span></h2>
       <div id="c11-n0" class="p" style="left: 120px; top: 322px; width: 120px; height: 190px; background: #1ed61e; color: #1f1f1f; font-weight: 800; font-size: 130px; letter-spacing: -0.06em; line-height: 180px; text-align: center">1</div>
       <h2 id="c11-p0" class="t " style="left: 272px; top: 318px; font-size: 84px"><span class="linha">aprofundar</span><span class="linha">conhecimentos</span></h2>
@@ -18,7 +19,6 @@
       <div id="c11-n2" class="p" style="left: 120px; top: 322px; width: 120px; height: 190px; background: #1ed61e; color: #1f1f1f; font-weight: 800; font-size: 130px; letter-spacing: -0.06em; line-height: 180px; text-align: center">3</div>
       <h2 id="c11-p2" class="t " style="left: 272px; top: 318px; font-size: 104px"><span class="linha">preparar</span><span class="linha">gestores</span></h2>
       <h2 id="c11-t4" class="t " style="left: 120px; top: 340px; font-size: 86px; color: #6aff00"><span class="linha">decisões cada vez</span><span class="linha">mais estratégicas</span></h2>
-      <div id="c11-s1" class="slot" style="left: 0px; top: 620px; width: 1080px; height: 1300px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 20A</b><span>Capacitação: aula ou treinamento</span><em>1080 × 1300 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 20B</b><span>Soluções Equattro em uso</span><em>1080 × 1300 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 20C</b><span>Gestor usando os dados</span><em>1080 × 1300 px</em></div><i class="barra" style="background: var(--linha)"></i><i class="barra" style="background: var(--linha)"></i></div>
       <div class="fio" style="left: 0; top: 600px; width: 1080px; height: 20px" id="c11-f" data-layout-ignore></div>
     </div>
   </div>
@@ -28,25 +28,24 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 10.533; // a próxima cena começa a entrar
-      const D = 11.133;
+      const FIM = 9.2; // a próxima cena começa a entrar
+      const D = 9.8;
       EQ.ladoEntrada(tl, "#c11-palco");
-      EQ.mascara(tl, "#c11-t0", 0, { horas: [0.36, 0.72] });
-      EQ.sai(tl, ["#c11-t0"], 1.6);
-      tl.fromTo("#c11-n0", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 1.85);
-      EQ.mascara(tl, "#c11-p0", 1.9, { passo: 0.12 });
-      EQ.sai(tl, ["#c11-n0", "#c11-p0"], 3.44);
-      tl.fromTo("#c11-n1", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 3.65);
-      EQ.mascara(tl, "#c11-p1", 3.7, { passo: 0.12 });
-      EQ.sai(tl, ["#c11-n1", "#c11-p1"], 6.6);
-      tl.fromTo("#c11-n2", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 6.81);
-      EQ.mascara(tl, "#c11-p2", 6.86, { passo: 0.12 });
-      EQ.sai(tl, ["#c11-n2", "#c11-p2"], 7.56);
-      EQ.mascara(tl, "#c11-t4", 0, { horas: [7.98, 8.5, 8.72, 9.0, 9.28] });
-      EQ.abre(tl, "#c11-s1", 0.3, "porta");
-      EQ.troca(tl, "#c11-s1", 3.65, 1, 1);
-      EQ.troca(tl, "#c11-s1", 6.81, 2, -1);
-      tl.fromTo("#c11-f", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 10.15, ease: "none" }, 0.3);
+      tl.fromTo("#c11-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c11-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 7.7, luz: true }));
+      EQ.mascara(tl, "#c11-t0", 0, { horas: [0.38, 0.885] });
+      EQ.sai(tl, ["#c11-t0"], 1.525);
+      tl.fromTo("#c11-n0", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 1.775);
+      EQ.mascara(tl, "#c11-p0", 1.825, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n0", "#c11-p0"], 2.965);
+      tl.fromTo("#c11-n1", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 3.175);
+      EQ.mascara(tl, "#c11-p1", 3.225, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n1", "#c11-p1"], 5.705);
+      tl.fromTo("#c11-n2", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 5.915);
+      EQ.mascara(tl, "#c11-p2", 5.965, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n2", "#c11-p2"], 6.545);
+      EQ.mascara(tl, "#c11-t4", 0, { horas: [6.965, 7.405, 7.705, 8.005, 8.245] });
+      tl.fromTo("#c11-f", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 8.8, ease: "none" }, 0.3);
       window.__timelines["cena-11-oportunidades"] = tl;
     })();
   </script>

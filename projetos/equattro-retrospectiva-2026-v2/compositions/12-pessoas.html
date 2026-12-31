@@ -1,6 +1,5 @@
 <template>
   <link rel="stylesheet" href="assets/kit.css" />
-  <link rel="stylesheet" href="assets/espacos.css" />
   <style>
     #root {
       position: absolute;
@@ -10,13 +9,14 @@
   </style>
   <div id="root" data-composition-id="cena-12-pessoas" data-width="1080" data-height="1920">
     <div id="c12-palco" class="eq LI">
+      <img id="c12-selo" class="marca-dagua" src="assets/img/icone-4-escuro.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.07" data-layout-ignore />
+      <canvas id="c12-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.55" data-layout-ignore></canvas>
       <h2 id="c12-i" class="t " style="left: 120px; top: 330px; font-size: 128px"><span class="linha">Porque</span><span class="linha">acreditamos</span></h2>
       <p id="c12-t0" class="t sub" style="left: 120px; top: 320px; font-size: 72px; font-weight: 300"><span class="linha">Tão importante</span><span class="linha">quanto desenvolver</span></p>
       <h2 id="c12-t1" class="t " style="left: 120px; top: 500px; font-size: 128px"><span class="linha">grandes</span><span class="linha">tecnologias</span></h2>
       <p id="c12-t2" class="t sub" style="left: 120px; top: 320px; font-size: 78px; font-weight: 300"><span class="linha">é capacitar</span></p>
       <h2 id="c12-t3" class="t " style="left: 120px; top: 408px; font-size: 150px"><span class="linha">as pessoas</span></h2>
       <p id="c12-t4" class="t sub" style="left: 120px; top: 600px; font-size: 50px"><span class="linha">para aproveitarem tudo aquilo</span><span class="linha">que elas podem oferecer</span></p>
-      <div id="c12-s1" class="slot" style="left: 0px; top: 820px; width: 1080px; height: 1100px" data-layout-ignore><div class="g" style="opacity: 1"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 21A</b><span>Tecnologia Equattro em detalhe</span><em>1080 × 1100 px</em></div><div class="g" style="opacity: 0"><svg viewBox="0 0 120 100" fill="none" stroke="#1ed61e" stroke-width="6" stroke-linejoin="round"><path d="M38 24 L46 8 H74 L82 24" /><rect x="6" y="24" width="108" height="70" rx="10" /><circle cx="60" cy="58" r="22" /></svg><b>Imagem 21B</b><span>Pessoas em treinamento</span><em>1080 × 1100 px</em></div><i class="barra" style="background: var(--linha)"></i></div>
     </div>
     <canvas id="c12-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -26,19 +26,19 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 9.767; // a próxima cena começa a entrar
-      const D = 10.367;
+      const FIM = 8.433; // a próxima cena começa a entrar
+      const D = 9.033;
       EQ.capa(tl, "#c12-capa", "#c12-palco", "diagonal", ["#1ed61e", "#1f1f1f"], 1.0);
-      EQ.mascara(tl, "#c12-i", 0, { horas: [0.44, 0.68] });
-      EQ.sai(tl, ["#c12-i"], 1.62);
-      EQ.entra(tl, "#c12-t0", 0, { tipo: "foco", horas: [1.84, 1.94, 2.54, 2.8] });
-      EQ.entra(tl, "#c12-t1", 3.55, { tipo: "letras" });
-      EQ.sai(tl, ["#c12-t0", "#c12-t1"], 4.78);
-      EQ.entra(tl, "#c12-t2", 0, { tipo: "foco", horas: [5.02, 5.26] });
-      EQ.peso(tl, "#c12-t3", 5.84, { passo: 0.03 });
-      EQ.entra(tl, "#c12-t4", 0, { tipo: "foco", horas: [6.36, 6.66, 7.32, 7.6, 8.0, 8.26, 8.42, 8.74] });
-      EQ.abre(tl, "#c12-s1", 0.42, "dir");
-      EQ.troca(tl, "#c12-s1", 5.01, 1, 1);
+      tl.fromTo("#c12-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c12-onda", { cor: "#0b8a05", amp: 78, lin: 40, fase: 8.4, luz: true }));
+      EQ.mascara(tl, "#c12-i", 0, { horas: [0.43, 0.705] });
+      EQ.sai(tl, ["#c12-i"], 1.125);
+      EQ.entra(tl, "#c12-t0", 0, { tipo: "foco", horas: [1.345, 1.625, 2.145, 2.365] });
+      EQ.entra(tl, "#c12-t1", 2.855, { tipo: "letras" });
+      EQ.sai(tl, ["#c12-t0", "#c12-t1"], 3.605);
+      EQ.entra(tl, "#c12-t2", 0, { tipo: "foco", horas: [3.845, 4.285] });
+      EQ.peso(tl, "#c12-t3", 4.745, { passo: 0.03 });
+      EQ.entra(tl, "#c12-t4", 0, { tipo: "foco", horas: [5.245, 5.485, 6.065, 6.325, 6.665, 6.925, 7.045, 7.305] });
       EQ.empurraSaida(tl, "#c12-palco", FIM);
       window.__timelines["cena-12-pessoas"] = tl;
     })();
