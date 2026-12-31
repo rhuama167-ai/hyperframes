@@ -13,6 +13,10 @@
       <canvas id="c05-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.55" data-layout-ignore></canvas>
       <svg id="c05-raios" class="p" width="1" height="1" style="left: 540px; top: 1560px; overflow: visible; opacity: 1" data-layout-ignore></svg>
       <div id="c05-nome" class="p" style="left: 120px; top: 330px; width: 840px; height: 420px; transform-origin: 0 0"><h2 id="c05-a" class="t" style="left: 0; top: 0; font-size: 300px; letter-spacing: -0.07em">E4</h2><h2 id="c05-b" class="t" style="left: 0; top: 240px; font-size: 300px; letter-spacing: -0.07em">Next</h2></div>
+      <div id="c05-m08A" class="cartao" style="left: 251px; top: 737px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c05-v08A" class="clip" src="assets/midia/08A.mp4" muted playsinline data-start="1.63" data-duration="2.92" data-track-index="1"></video></div></div>
+      <div id="c05-m08B" class="cartao" style="left: 221px; top: 737px; width: 638px; height: 948px" data-layout-ignore><div class="quadro"><img id="c05-v08B" src="assets/midia/08B.jpg" alt="" /></div></div>
+      <div id="c05-m08C" class="cartao" style="left: 251px; top: 737px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><img id="c05-v08C" src="assets/midia/08C.jpg" alt="" /></div></div>
+      <div id="c05-m08D" class="cartao" style="left: 181px; top: 737px; width: 718px; height: 951px" data-layout-ignore><div class="quadro"><img id="c05-v08D" src="assets/midia/08D.jpg" alt="" /></div></div>
       <p id="c05-q" class="t sub" style="left: 120px; top: 440px; font-size: 52px"><span class="linha">Um encontro que reuniu</span></p>
       <h2 id="c05-p0" class="t " style="left: 120px; top: 520px; font-size: 112px"><span class="linha">clientes</span></h2>
       <h2 id="c05-p1" class="t " style="left: 120px; top: 520px; font-size: 112px"><span class="linha">parceiros</span></h2>
@@ -43,6 +47,10 @@
       EQ.entra(tl, "#c05-b", 1.093, { tipo: "letras" });
       tl.to("#c05-nome", { scale: 0.36, y: -34, duration: 0.6, ease: "power4.inOut" }, 1.53);
       tl.to("#c05-b", { x: 432, y: -240, duration: 0.6, ease: "power4.inOut" }, 1.53);
+      EQ.cartao(tl, "#c05-m08A", 1.63, { de: "sobe", ate: 4.1 });
+      EQ.cartao(tl, "#c05-m08B", 4.1, { de: "lado", ate: 6.02, foto: 2.37 });
+      EQ.cartao(tl, "#c05-m08C", 6.02, { de: "lado", ate: 7.82, foto: 2.25 });
+      EQ.cartao(tl, "#c05-m08D", 7.82, { de: "lado", foto: 2.247 });
       EQ.entra(tl, "#c05-q", 0, { tipo: "foco", horas: [1.84, 2.0, 2.38, 2.52] });
       EQ.mascara(tl, "#c05-p0", 2.76);
       EQ.sai(tl, ["#c05-p0"], 3.34);

@@ -18,6 +18,10 @@
       <span id="c03-e3" class="etq" style="left: 120px; top: 520px; font-size: 88px; background: #c1ff95">eventos</span>
       <h2 id="c03-h1" class="t " style="left: 120px; top: 300px; font-size: 128px; color: #c1ff95"><span class="linha">Novos</span><span class="linha">horizontes</span></h2>
       <h2 id="c03-h2" class="t " style="left: 120px; top: 300px; font-size: 122px"><span class="linha">Conexões</span><span class="linha">mais fortes</span></h2>
+      <div id="c03-m03A" class="cartao" style="left: 241px; top: 717px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c03-v03A" class="clip" src="assets/midia/03A.mp4" muted playsinline data-start="0.25" data-duration="3.4" data-track-index="1"></video></div></div>
+      <div id="c03-m03B" class="cartao" style="left: 101px; top: 869px; width: 858px; height: 570px" data-layout-ignore><div class="quadro"><video id="c03-v03B" class="clip" src="assets/midia/03B.mp4" muted playsinline data-start="3.2" data-duration="1.63" data-track-index="1"></video></div></div>
+      <div id="c03-m03C" class="cartao" style="left: 231px; top: 717px; width: 598px; height: 976px" data-layout-ignore><div class="quadro"><video id="c03-v03C" class="clip" src="assets/midia/03C.mp4" muted playsinline data-start="4.38" data-duration="2.667" data-track-index="1"></video></div></div>
+      <div id="c03-m03D" class="cartao" style="left: 71px; top: 879px; width: 918px; height: 550px" data-layout-ignore><div class="quadro"><img id="c03-v03D" src="assets/midia/03D.jpg" alt="" /></div></div>
     </div>
   </div>
   <script src="assets/gsap.min.js"></script>
@@ -43,6 +47,10 @@
       EQ.entra(tl, "#c03-h1", 5.48, { tipo: "letras" });
       EQ.sai(tl, ["#c03-h1"], 6.34);
       EQ.mascara(tl, "#c03-h2", 0, { horas: [6.61, 6.94, 7.08] });
+      EQ.cartao(tl, "#c03-m03A", 0.25, { de: "sobe", ate: 3.2 });
+      EQ.cartao(tl, "#c03-m03B", 3.2, { de: "lado", ate: 4.38 });
+      EQ.cartao(tl, "#c03-m03C", 4.38, { de: "lado", ate: 6.61 });
+      EQ.cartao(tl, "#c03-m03D", 6.61, { de: "lado", foto: 1.69 });
       window.__timelines["cena-03-encontros"] = tl;
     })();
   </script>

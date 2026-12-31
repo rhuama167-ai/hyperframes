@@ -18,6 +18,12 @@
       <span id="c27-e2" class="etq" style="left: 120px; top: 588px; font-size: 88px; background: #1ed61e; border-left-color: #1f1f1f">confiança</span>
       <p id="c27-t2" class="t sub" style="left: 120px; top: 300px; font-size: 72px"><span class="linha">É essa confiança</span><span class="linha">que nos impulsiona</span></p>
       <h2 id="c27-t3" class="t " style="left: 120px; top: 470px; font-size: 136px"><span class="linha">cada vez</span><span class="linha">mais longe</span></h2>
+      <div id="c27-m38A" class="cartao" style="left: 311px; top: 795px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c27-v38A" class="clip" src="assets/midia/38A.mp4" muted playsinline data-start="0.3" data-duration="2.852" data-track-index="1"></video></div></div>
+      <div id="c27-m38B" class="cartao" style="left: 311px; top: 795px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c27-v38B" class="clip" src="assets/midia/38B.mp4" muted playsinline data-start="2.702" data-duration="1.63" data-track-index="1"></video></div></div>
+      <div id="c27-m38D" class="cartao" style="left: 311px; top: 795px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c27-v38D" class="clip" src="assets/midia/38D.mp4" muted playsinline data-start="5.042" data-duration="6.4" data-track-index="1"></video></div></div>
+      <div id="c27-r0" class="passa esq" style="top: 853px; font-size: 244px; color: #1f1f1f" data-layout-ignore><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span></div>
+      <div id="c27-r1" class="passa dir" style="top: 1153px; font-size: 244px; color: #1ed61e" data-layout-ignore><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span></div>
+      <div id="c27-r2" class="passa esq" style="top: 1453px; font-size: 244px; color: #1f1f1f" data-layout-ignore><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span><span>dedicação</span></div>
       <div class="fio" id="c27-f" style="left: 0; top: 800px; width: 60px; height: 1120px" data-layout-ignore></div>
     </div>
   </div>
@@ -42,6 +48,12 @@
       EQ.sai(tl, ["#c27-e2", "#c27-t0", "#c27-t1"], 7.302);
       EQ.entra(tl, "#c27-t2", 0, { tipo: "foco", horas: [7.582, 7.662, 7.862, 8.382, 8.502, 8.622] });
       EQ.mascara(tl, "#c27-t3", 0, { horas: [9.402, 9.582, 9.982, 10.142] });
+      EQ.cartao(tl, "#c27-m38A", 0.3, { de: "sobe", ate: 2.702 });
+      EQ.cartao(tl, "#c27-m38B", 2.702, { de: "lado", ate: 3.882 });
+      EQ.cartao(tl, "#c27-m38D", 5.042, { de: "lado" });
+      EQ.passa(tl, "#c27-r0", D, { em: 3.982, ate: 5.022, dir: -1, vel: 260 });
+      EQ.passa(tl, "#c27-r1", D, { em: 4.032, ate: 5.022, dir: 1, vel: 260 });
+      EQ.passa(tl, "#c27-r2", D, { em: 4.082, ate: 5.022, dir: -1, vel: 260 });
       tl.fromTo("#c27-f", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.7, ease: "power4.inOut" }, 0.2);
       window.__timelines["cena-27-historia"] = tl;
     })();

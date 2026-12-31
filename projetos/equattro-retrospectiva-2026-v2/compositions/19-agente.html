@@ -23,6 +23,8 @@
       <h2 id="c19-p3" class="t " style="left: 200px; top: 330px; font-size: 98px"><span class="linha">auxiliar</span><span class="linha">os gestores</span></h2>
       <b id="c19-k4" class="p" style="left: 120px; top: 336px; font-weight: 800; font-size: 92px; letter-spacing: -0.04em; line-height: 1.05; color: #c8ff5a">&gt;</b>
       <h2 id="c19-p4" class="t " style="left: 200px; top: 330px; font-size: 98px; color: #6aff00"><span class="linha">na tomada</span><span class="linha">de decisões</span></h2>
+      <div id="c19-m27A" class="cartao" style="left: 161px; top: 637px; width: 758px; height: 942px" data-layout-ignore><div class="quadro"><video id="c19-v27A" class="clip" src="assets/midia/27A.mp4" muted playsinline data-start="0.4" data-duration="5.765" data-track-index="1"></video></div></div>
+      <div id="c19-m27D" class="cartao" style="left: 251px; top: 637px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c19-v27D" class="clip" src="assets/midia/27D.mp4" muted playsinline data-start="5.715" data-duration="3.133" data-track-index="1"></video></div></div>
     </div>
     <canvas id="c19-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -53,6 +55,8 @@
       EQ.sai(tl, ["#c19-k3", "#c19-p3"], 6.355);
       tl.fromTo("#c19-k4", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 6.515);
       EQ.digita(tl, "#c19-p4", 6.575, { passo: 0.028 });
+      EQ.cartao(tl, "#c19-m27A", 0.4, { de: "sobe", ate: 5.715 });
+      EQ.cartao(tl, "#c19-m27D", 5.715, { de: "lado" });
       EQ.empurraSaida(tl, "#c19-palco", FIM);
       window.__timelines["cena-19-agente"] = tl;
     })();

@@ -15,6 +15,7 @@
       <span id="c02-e1" class="etq" style="left: 120px; top: 404px; font-size: 84px; background: #1f1f1f; color: #f1f1f1">planejamento</span>
       <span id="c02-e2" class="etq" style="left: 120px; top: 540px; font-size: 92px; background: #1ed61e; border-left-color: #1f1f1f">estratégia</span>
       <span id="c02-e3" class="etq" style="left: 120px; top: 686px; font-size: 78px">visão de futuro</span>
+      <div id="c02-m02" class="cartao" style="left: 251px; top: 877px; width: 698px; height: 925px" data-layout-ignore><div class="quadro"><img id="c02-v02" src="assets/midia/02.jpg" alt="" /></div></div>
       <div class="fio" id="c02-f" style="left: 0; top: 860px; width: 60px; height: 1060px" data-layout-ignore></div>
     </div>
     <canvas id="c02-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
@@ -34,6 +35,7 @@
       EQ.etiqueta(tl, "#c02-e1", 0.853);
       EQ.etiqueta(tl, "#c02-e2", 1.713);
       EQ.etiqueta(tl, "#c02-e3", 2.453);
+      EQ.cartao(tl, "#c02-m02", 0.543, { de: "sobe", foto: 4.09 });
       tl.fromTo("#c02-f", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power4.inOut" }, 0.5);
       EQ.ladoSaida(tl, "#c02-palco", FIM);
       window.__timelines["cena-02-planejamento"] = tl;

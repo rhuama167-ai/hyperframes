@@ -15,6 +15,10 @@
       <h2 id="c10-t2" class="t " style="left: 120px; top: 330px; font-size: 112px"><span class="linha">Especialistas</span></h2>
       <h2 id="c10-t3" class="t " style="left: 120px; top: 330px; font-size: 112px"><span class="linha">Profissionais</span></h2>
       <h2 id="c10-t4" class="t " style="left: 120px; top: 330px; font-size: 72px"><span class="linha">que vivem os desafios</span><span class="linha">do varejo alimentar</span></h2>
+      <div id="c10-m16" class="cartao" style="left: 101px; top: 654px; width: 878px; height: 502px" data-layout-ignore><div class="quadro"><video id="c10-v16" class="clip" src="assets/midia/16.mp4" muted playsinline data-start="0.37" data-duration="6.767" data-track-index="1"></video></div></div>
+      <div id="c10-m17" class="cartao" style="left: 101px; top: 654px; width: 878px; height: 502px" data-layout-ignore><div class="quadro"><video id="c10-v17" class="clip" src="assets/midia/17.mp4" muted playsinline data-start="1.315" data-duration="5.833" data-track-index="1"></video></div></div>
+      <div id="c10-m18" class="cartao" style="left: 101px; top: 654px; width: 878px; height: 502px" data-layout-ignore><div class="quadro"><video id="c10-v18" class="clip" src="assets/midia/18.mp4" muted playsinline data-start="1.945" data-duration="5.2" data-track-index="1"></video></div></div>
+      <div id="c10-m19" class="cartao" style="left: 101px; top: 654px; width: 878px; height: 502px" data-layout-ignore><div class="quadro"><video id="c10-v19" class="clip" src="assets/midia/19.mp4" muted playsinline data-start="2.785" data-duration="4.333" data-track-index="1"></video></div></div>
     </div>
     <canvas id="c10-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -36,6 +40,14 @@
       EQ.entra(tl, "#c10-t3", 2.935, { tipo: "letras" });
       EQ.sai(tl, ["#c10-t3"], 3.135);
       EQ.mascara(tl, "#c10-t4", 0, { horas: [3.435, 3.635, 4.615, 4.735, 5.195, 5.335, 5.635] });
+      EQ.cartao(tl, "#c10-m16", 0.37, { de: "sobe" });
+      tl.to("#c10-m16", { x: -256, y: -105, scale: 0.56, duration: 0.6, ease: "power4.inOut" }, 3.485);
+      EQ.cartao(tl, "#c10-m17", 1.315, { de: "lado" });
+      tl.to("#c10-m17", { x: 256, y: -105, scale: 0.56, duration: 0.6, ease: "power4.inOut" }, 3.485);
+      EQ.cartao(tl, "#c10-m18", 1.945, { de: "esq" });
+      tl.to("#c10-m18", { x: -256, y: 190, scale: 0.56, duration: 0.6, ease: "power4.inOut" }, 3.485);
+      EQ.cartao(tl, "#c10-m19", 2.785, { de: "lado" });
+      tl.to("#c10-m19", { x: 256, y: 190, scale: 0.56, duration: 0.6, ease: "power4.inOut" }, 3.485);
       EQ.ladoSaida(tl, "#c10-palco", FIM);
       window.__timelines["cena-10-convidados"] = tl;
     })();

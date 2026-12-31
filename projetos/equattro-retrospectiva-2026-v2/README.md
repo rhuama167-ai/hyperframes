@@ -2,7 +2,7 @@
 
 Vídeo vertical 1080×1920, 30 fps, 4min18s, 33 cenas. Identidade: skill `marca-equattro`.
 
-O vídeo entrega lettering, transições, efeitos baixos e a narração final, sem música. Cada cena tem fundo vivo (onda de pontos e o 4 da Equattro em marca d'água) e uma área livre para fotos e vídeos entrarem por cima na edição.
+O vídeo entrega lettering, transições, efeitos baixos, a narração final e as fotos e os vídeos do evento, sem música e com os vídeos mudos. O logo da Equattro fica no alto, ao centro, do primeiro ao último quadro (`#logo-fixo` no `index.html`).
 
 ## Paletas por assunto
 
@@ -13,10 +13,16 @@ O vídeo entrega lettering, transições, efeitos baixos e a narração final, s
 | 21 a 24 | E4 Hub.App                        | Logo oficial: `#e6fd04`, branco, grafite e linha `#ff0073` (classe `.HU`) |
 | 25 a 33 | Expansão, gratidão e encerramento | Manual da marca                                                           |
 
-## Fundo e espaços
+## Fundo, cartões e letras
 
 - Todas as cenas levam `EQ.onda` (malha de pontos com faixa de luz) e `icone-4*.svg` com pouca opacidade, nas cores do tema.
-- A área das imagens fica livre, sem painel nem moldura. As fotos entram por cima do vídeo pronto.
+- `.cartao`: cada foto ou vídeo entra pelo número do mapa das imagens, com moldura de borda redonda na cor do tema (`EQ.cartao`).
+- `.passa`: onde o mapa não tem imagem (13B, 20C, 28B, 38C, 39, 44 a 47), palavras grandes da fala atravessam a tela (`EQ.passa`).
+- Tela 29: só as logos E4 ERP, E4 Palm, James e E4 Pay.
+
+## Fotos e vídeos
+
+`assets/midia/` fica fora do repositório: são imagens de pessoas e arquivos grandes. Para renderizar, recolocar ali os arquivos com o número do mapa (`01A.mp4`, `02.jpg`, `40_01.png`...).
 
 ## Narração
 

@@ -13,10 +13,15 @@
       <canvas id="c09-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.6" data-layout-ignore></canvas>
       <h2 id="c09-t0" class="t " style="left: 120px; top: 300px; font-size: 96px"><span class="linha">Nosso braço</span><span class="linha">educacional</span></h2>
       <h2 id="c09-t1" class="t " style="left: 120px; top: 306px; font-size: 180px; font-weight: 800"><span class="linha">Lives</span></h2>
-      <div id="c09-jan" class="p" style="left: 60px; top: 516px; width: 960px; height: 100px; background: #1f1f1f" data-layout-ignore><i class="p" style="left: 30px; top: 34px; width: 32px; height: 32px; background: #1ed61e"></i><i class="p" style="left: 78px; top: 34px; width: 32px; height: 32px; background: #6aff00"></i><i class="p" style="left: 126px; top: 34px; width: 32px; height: 32px; background: #c1ff95"></i><svg id="c09-eq" class="p" width="300" height="60" style="left: 630px; top: 20px"></svg></div>
+      <div id="c09-jan" class="p" style="left: 81px; top: 512px; width: 918px; height: 96px; border-radius: 40px; background: #1f1f1f" data-layout-ignore><i class="p" style="left: 30px; top: 34px; width: 32px; height: 32px; background: #1ed61e"></i><i class="p" style="left: 78px; top: 34px; width: 32px; height: 32px; background: #6aff00"></i><i class="p" style="left: 126px; top: 34px; width: 32px; height: 32px; background: #c1ff95"></i><svg id="c09-eq" class="p" width="300" height="60" style="left: 580px; top: 18px"></svg></div>
+      <div id="c09-m14A" class="cartao" style="left: 81px; top: 633px; width: 918px; height: 521px" data-layout-ignore><div class="quadro"><img id="c09-v14A" src="assets/midia/14A.jpg" alt="" /></div></div>
+      <div id="c09-m14B" class="cartao" style="left: 81px; top: 633px; width: 918px; height: 520px" data-layout-ignore><div class="quadro"><video id="c09-v14B" class="clip" src="assets/midia/14B.mp4" muted playsinline data-start="3.527" data-duration="1.8" data-track-index="1"></video></div></div>
+      <div id="c09-m14C" class="cartao" style="left: 81px; top: 633px; width: 918px; height: 520px" data-layout-ignore><div class="quadro"><video id="c09-v14C" class="clip" src="assets/midia/14C.mp4" muted playsinline data-start="4.887" data-duration="1.59" data-track-index="1"></video></div></div>
+      <div id="c09-m14D" class="cartao" style="left: 81px; top: 633px; width: 918px; height: 500px" data-layout-ignore><div class="quadro"><video id="c09-v14D" class="clip" src="assets/midia/14D.mp4" muted playsinline data-start="6.027" data-duration="3.533" data-track-index="1"></video></div></div>
       <span id="c09-e0" class="etq" style="left: 120px; top: 1168px; font-size: 54px">conteúdos especializados</span>
       <span id="c09-e1" class="etq" style="left: 120px; top: 1168px; font-size: 54px; background: #1f1f1f; color: #f1f1f1">experiências práticas</span>
       <span id="c09-e2" class="etq" style="left: 120px; top: 1168px; font-size: 54px; background: #1ed61e; border-left-color: #1f1f1f">novas perspectivas</span>
+      <div id="c09-m15" class="cartao" style="left: 81px; top: 1291px; width: 918px; height: 518px" data-layout-ignore><div class="quadro"><video id="c09-v15" class="clip" src="assets/midia/15.mp4" muted playsinline data-start="6.957" data-duration="2.6" data-track-index="1"></video></div></div>
       <p id="c09-t3" class="t sub" style="left: 120px; top: 1176px; font-size: 60px; font-weight: 800"><span class="linha">na rotina dos gestores</span></p>
     </div>
   </div>
@@ -51,11 +56,16 @@
           r.setAttribute("y", 30 - h / 2);
         }),
       );
+      EQ.cartao(tl, "#c09-m14A", 0.4, { de: "sobe", ate: 3.527, foto: 3.577 });
+      EQ.cartao(tl, "#c09-m14B", 3.527, { de: "lado", ate: 4.887 });
+      EQ.cartao(tl, "#c09-m14C", 4.887, { de: "lado", ate: 6.027 });
+      EQ.cartao(tl, "#c09-m14D", 6.027, { de: "lado" });
       EQ.etiqueta(tl, "#c09-e0", 3.627);
       EQ.sai(tl, ["#c09-e0"], 4.767);
       EQ.etiqueta(tl, "#c09-e1", 4.987);
       EQ.sai(tl, ["#c09-e1"], 5.907);
       EQ.etiqueta(tl, "#c09-e2", 6.127);
+      EQ.cartao(tl, "#c09-m15", 6.957, { de: "sobe" });
       EQ.sai(tl, ["#c09-e2"], 7.007);
       EQ.mascara(tl, "#c09-t3", 7.207, { passo: 0.12 });
       window.__timelines["cena-09-lives"] = tl;

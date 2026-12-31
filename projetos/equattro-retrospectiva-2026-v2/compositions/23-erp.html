@@ -20,6 +20,10 @@
       <div id="c23-i1" class="p" style="left: 120px; top: 310px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 64px; letter-spacing: -0.05em; white-space: nowrap; line-height: 1.1"><svg width="66" height="66" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="var(--hub-a)" /><path class="ck" d="M20 37 L32 49 L53 24" fill="none" stroke="var(--hub-b)" stroke-width="9" /></svg><span>consulta informações</span></div>
       <div id="c23-i2" class="p" style="left: 120px; top: 400px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 64px; letter-spacing: -0.05em; white-space: nowrap; line-height: 1.1"><svg width="66" height="66" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="var(--hub-a)" /><path class="ck" d="M20 37 L32 49 L53 24" fill="none" stroke="var(--hub-b)" stroke-width="9" /></svg><span>executa tarefas</span></div>
       <div id="c23-i3" class="p" style="left: 120px; top: 490px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 64px; letter-spacing: -0.05em; white-space: nowrap; line-height: 1.1"><svg width="66" height="66" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="var(--hub-a)" /><path class="ck" d="M20 37 L32 49 L53 24" fill="none" stroke="var(--hub-b)" stroke-width="9" /></svg><span>conduz o seu negócio</span></div>
+      <div id="c23-m31A" class="cartao" style="left: 66px; top: 637px; width: 948px; height: 544px" data-layout-ignore><div class="quadro"><img id="c23-v31A" src="assets/midia/31A.jpg" alt="" /></div></div>
+      <div id="c23-m31B" class="cartao" style="left: 66px; top: 637px; width: 948px; height: 549px" data-layout-ignore><div class="quadro"><img id="c23-v31B" src="assets/midia/31B.jpg" alt="" /></div></div>
+      <div id="c23-m32A" class="cartao" style="left: 151px; top: 1221px; width: 778px; height: 588px" data-layout-ignore><div class="quadro"><img id="c23-v32A" src="assets/midia/32A.jpg" alt="" /></div></div>
+      <div id="c23-m32B" class="cartao" style="left: 151px; top: 1221px; width: 778px; height: 588px" data-layout-ignore><div class="quadro"><video id="c23-v32B" class="clip" src="assets/midia/32B.mp4" muted playsinline data-start="9.815" data-duration="3.1" data-track-index="1"></video></div></div>
     </div>
     <canvas id="c23-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -49,6 +53,10 @@
       tl.fromTo("#c23-i2 .ck", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 10.165);
       tl.fromTo("#c23-i3", { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 11.135);
       tl.fromTo("#c23-i3 .ck", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 11.385);
+      EQ.cartao(tl, "#c23-m31A", 0.45, { de: "sobe", ate: 4.345, foto: 4.345 });
+      EQ.cartao(tl, "#c23-m31B", 4.345, { de: "lado", foto: 8.655 });
+      EQ.cartao(tl, "#c23-m32A", 7.085, { de: "sobe", ate: 9.815, foto: 3.18 });
+      EQ.cartao(tl, "#c23-m32B", 9.815, { de: "lado" });
       window.__timelines["cena-23-erp"] = tl;
     })();
   </script>

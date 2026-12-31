@@ -68,6 +68,44 @@
     );
   };
 
+  // Cartão de foto ou vídeo: entra com mola curta; na troca, sai para o lado enquanto o próximo chega.
+  EQ.cartao = (tl, alvo, em, { de = "sobe", ate, foto } = {}) => {
+    const partida = {
+      sobe: { y: 420, rotation: 3, scale: 0.86 },
+      lado: { x: 760, rotation: 7, scale: 0.88 },
+      esq: { x: -760, rotation: -7, scale: 0.88 },
+      pop: { scale: 0.6, rotation: -3 },
+    }[de];
+    const chega = Object.fromEntries(Object.keys(partida).map((k) => [k, k === "scale" ? 1 : 0]));
+    tl.fromTo(alvo, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "none" }, em);
+    tl.fromTo(alvo, partida, { ...chega, duration: 0.55, ease: "power4.out" }, em);
+    if (foto)
+      tl.fromTo(alvo + " img", { scale: 1 }, { scale: 1.06, duration: foto, ease: "none" }, em);
+    if (ate !== undefined) {
+      tl.to(
+        alvo,
+        { x: -820, rotation: -7, scale: 0.9, duration: 0.34, ease: "power2.in" },
+        ate - 0.06,
+      );
+      tl.to(alvo, { opacity: 0, duration: 0.1, ease: "none" }, ate + 0.2);
+    }
+  };
+  // Letras passando: chegam rápido pela borda, seguem andando e saem acelerando.
+  EQ.passa = (tl, alvo, dur, { em, ate, dir = -1, vel = 150 }) => {
+    const el = $(alvo);
+    EQ.pinta(tl, dur, (t) => {
+      const k = t - em;
+      if (k < 0 || (ate !== undefined && t > ate + 0.5)) {
+        el.style.opacity = 0;
+        return;
+      }
+      const chega = 1500 * Math.pow(2, -9 * k);
+      const sai = ate !== undefined && t > ate ? 9000 * Math.pow(t - ate, 2.2) * 1.6 : 0;
+      el.style.opacity = 1;
+      el.style.transform = `translateX(${(dir * (vel * k - chega + sai)).toFixed(2)}px)`;
+    });
+  };
+
   // Trocas de cena pintadas em canvas: cobrem a cena anterior e abrem a nova.
   const formas = {
     barras(g, k) {

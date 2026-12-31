@@ -21,6 +21,11 @@
       <h2 id="c26-p4" class="t " style="left: 120px; top: 370px; font-size: 150px"><span class="linha">projetos</span></h2>
       <p id="c26-t2" class="t sub" style="left: 120px; top: 300px; font-size: 80px"><span class="linha">o início de uma</span><span class="linha">nova etapa de</span></p>
       <span id="c26-e" class="etq" style="left: 120px; top: 500px; font-size: 84px; background: #1ed61e; border-left-color: #6aff00">expansão</span>
+      <div id="c26-m35A" class="cartao" style="left: 181px; top: 657px; width: 718px; height: 854px" data-layout-ignore><div class="quadro"><video id="c26-v35A" class="clip" src="assets/midia/35A.mp4" muted playsinline data-start="0.45" data-duration="3.428" data-track-index="1"></video></div></div>
+      <div id="c26-m35B" class="cartao" style="left: 181px; top: 657px; width: 718px; height: 854px" data-layout-ignore><div class="quadro"><video id="c26-v35B" class="clip" src="assets/midia/35B.mp4" muted playsinline data-start="3.428" data-duration="1.69" data-track-index="1"></video></div></div>
+      <div id="c26-m35C" class="cartao" style="left: 301px; top: 656px; width: 478px; height: 568px" data-layout-ignore><div class="quadro"><video id="c26-v35C" class="clip" src="assets/midia/35C.mp4" muted playsinline data-start="4.668" data-duration="3.95" data-track-index="1"></video></div></div>
+      <div id="c26-m36" class="cartao" style="left: 61px; top: 1256px; width: 458px; height: 544px" data-layout-ignore><div class="quadro"><video id="c26-v36" class="clip" src="assets/midia/36.mp4" muted playsinline data-start="5.898" data-duration="6.8" data-track-index="1"></video></div></div>
+      <div id="c26-m37" class="cartao" style="left: 561px; top: 1256px; width: 458px; height: 544px" data-layout-ignore><div class="quadro"><video id="c26-v37" class="clip" src="assets/midia/37.mp4" muted playsinline data-start="6.938" data-duration="5.733" data-track-index="1"></video></div></div>
     </div>
     <canvas id="c26-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -50,6 +55,13 @@
       EQ.sai(tl, ["#c26-p4"], 9.208);
       EQ.mascara(tl, "#c26-t2", 0, { horas: [9.428, 9.548, 9.928, 10.108, 10.228, 10.548, 10.988] });
       EQ.etiqueta(tl, "#c26-e", 11.128);
+      EQ.cartao(tl, "#c26-m35A", 0.45, { de: "sobe", ate: 3.428 });
+      EQ.cartao(tl, "#c26-m35B", 3.428, { de: "lado", ate: 4.668 });
+      EQ.cartao(tl, "#c26-m35C", 4.668, { de: "lado", ate: 8.168 });
+      EQ.cartao(tl, "#c26-m36", 5.898, { de: "sobe" });
+      EQ.cartao(tl, "#c26-m37", 6.938, { de: "sobe" });
+      tl.to("#c26-m36", { x: -14, y: -380, scale: 1.08, duration: 0.7, ease: "power4.inOut" }, 8.268);
+      tl.to("#c26-m37", { x: 14, y: -380, scale: 1.08, duration: 0.7, ease: "power4.inOut" }, 8.268);
       EQ.ladoSaida(tl, "#c26-palco", FIM);
       window.__timelines["cena-26-resultados"] = tl;
     })();

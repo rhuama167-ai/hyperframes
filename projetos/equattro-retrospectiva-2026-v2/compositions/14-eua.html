@@ -17,6 +17,10 @@
       <h2 id="c14-t1" class="t " style="left: 120px; top: 560px; font-size: 86px"><span class="linha">fortalecendo</span><span class="linha">relacionamentos</span></h2>
       <h2 id="c14-t2" class="t " style="left: 120px; top: 560px; font-size: 100px"><span class="linha">construindo</span><span class="linha">conexões</span></h2>
       <h2 id="c14-t3" class="t " style="left: 120px; top: 560px; font-size: 96px"><span class="linha">parceiros</span><span class="linha">internacionais</span></h2>
+      <div id="c14-m22A" class="cartao" style="left: 251px; top: 795px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c14-v22A" class="clip" src="assets/midia/22A.mp4" muted playsinline data-start="0.45" data-duration="3.195" data-track-index="1"></video></div></div>
+      <div id="c14-m22B" class="cartao" style="left: 251px; top: 795px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c14-v22B" class="clip" src="assets/midia/22B.mp4" muted playsinline data-start="3.195" data-duration="1.93" data-track-index="1"></video></div></div>
+      <div id="c14-m22C" class="cartao" style="left: 181px; top: 817px; width: 718px; height: 951px" data-layout-ignore><div class="quadro"><img id="c14-v22C" src="assets/midia/22C.jpg" alt="" /></div></div>
+      <div id="c14-m22D" class="cartao" style="left: 251px; top: 795px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c14-v22D" class="clip" src="assets/midia/22D.mp4" muted playsinline data-start="5.835" data-duration="2.0" data-track-index="1"></video></div></div>
     </div>
     <canvas id="c14-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -40,6 +44,10 @@
       EQ.mascara(tl, "#c14-t2", 0, { horas: [4.735, 5.235] });
       EQ.sai(tl, ["#c14-t2"], 5.675);
       EQ.mascara(tl, "#c14-t3", 0, { horas: [5.895, 6.275] });
+      EQ.cartao(tl, "#c14-m22A", 0.45, { de: "sobe", ate: 3.195 });
+      EQ.cartao(tl, "#c14-m22B", 3.195, { de: "lado", ate: 4.675 });
+      EQ.cartao(tl, "#c14-m22C", 4.675, { de: "lado", ate: 5.835, foto: 1.61 });
+      EQ.cartao(tl, "#c14-m22D", 5.835, { de: "lado" });
       EQ.ladoSaida(tl, "#c14-palco", FIM);
       window.__timelines["cena-14-eua"] = tl;
     })();

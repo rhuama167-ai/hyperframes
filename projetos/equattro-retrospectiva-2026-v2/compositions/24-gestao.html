@@ -17,6 +17,9 @@
       <h2 id="c24-p1" class="t " style="left: 120px; top: 400px; font-size: 140px"><span class="linha">mais</span><span class="linha">inteligente</span></h2>
       <h2 id="c24-p2" class="t " style="left: 120px; top: 400px; font-size: 150px"><span class="linha">mais</span><span class="linha">integrada</span></h2>
       <h2 id="c24-p3" class="t hd" style="left: 120px; top: 330px; font-size: 102px"><span class="linha">mais próxima</span><span class="linha">de quem decide</span></h2>
+      <div id="c24-m33A" class="cartao" style="left: 251px; top: 777px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c24-v33A" class="clip" src="assets/midia/33A.mp4" muted playsinline data-start="0.4" data-duration="2.085" data-track-index="1"></video></div></div>
+      <div id="c24-m33B" class="cartao" style="left: 251px; top: 777px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c24-v33B" class="clip" src="assets/midia/33B.mp4" muted playsinline data-start="2.035" data-duration="1.59" data-track-index="1"></video></div></div>
+      <div id="c24-m33C" class="cartao" style="left: 251px; top: 777px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c24-v33C" class="clip" src="assets/midia/33C.mp4" muted playsinline data-start="3.175" data-duration="2.167" data-track-index="1"></video></div></div>
     </div>
     <canvas id="c24-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -38,6 +41,9 @@
       EQ.mascara(tl, "#c24-p2", 0, { horas: [2.095, 2.375] });
       EQ.sai(tl, ["#c24-t0", "#c24-p2"], 3.055);
       EQ.mascara(tl, "#c24-p3", 0, { horas: [3.235, 3.375, 3.815, 3.995, 4.095] });
+      EQ.cartao(tl, "#c24-m33A", 0.4, { de: "sobe", ate: 2.035 });
+      EQ.cartao(tl, "#c24-m33B", 2.035, { de: "lado", ate: 3.175 });
+      EQ.cartao(tl, "#c24-m33C", 3.175, { de: "lado" });
       EQ.empurraSaida(tl, "#c24-palco", FIM);
       window.__timelines["cena-24-gestao"] = tl;
     })();

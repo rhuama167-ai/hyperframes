@@ -18,6 +18,10 @@
       <div id="c20-n0" class="p" style="left: 120px; top: 600px; font-weight: 800; font-size: 50px; letter-spacing: -0.04em; white-space: nowrap"><i style="display: block; width: 52px; height: 52px; border-radius: 50%; background: #6aff00; margin-bottom: 14px"></i>dados</div>
       <div id="c20-n1" class="p" style="left: 380px; top: 600px; font-weight: 800; font-size: 50px; letter-spacing: -0.04em; white-space: nowrap"><i style="display: block; width: 52px; height: 52px; border-radius: 50%; background: #6aff00; margin-bottom: 14px"></i>inteligência</div>
       <div id="c20-n2" class="p" style="left: 800px; top: 600px; font-weight: 800; font-size: 50px; letter-spacing: -0.04em; white-space: nowrap"><i style="display: block; width: 52px; height: 52px; border-radius: 50%; background: #6aff00; margin-bottom: 14px"></i>ação</div>
+      <div id="c20-m28A" class="cartao" style="left: 251px; top: 795px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c20-v28A" class="clip" src="assets/midia/28A.mp4" muted playsinline data-start="0.3" data-duration="3.4" data-track-index="1"></video></div></div>
+      <div id="c20-r1" class="passa esq" style="top: 800px; font-size: 300px; color: #6aff00" data-layout-ignore><span>dados</span><span>dados</span><span>dados</span><span>dados</span><span>dados</span><span>dados</span><span>dados</span></div>
+      <div id="c20-r2" class="passa dir" style="top: 1168px; font-size: 183px; color: #f1f1f1" data-layout-ignore><span>inteligência</span><span>inteligência</span><span>inteligência</span><span>inteligência</span><span>inteligência</span><span>inteligência</span><span>inteligência</span></div>
+      <div id="c20-r3" class="passa esq" style="top: 1420px; font-size: 300px; color: #c8ff5a" data-layout-ignore><span>ação</span><span>ação</span><span>ação</span><span>ação</span><span>ação</span><span>ação</span><span>ação</span></div>
     </div>
   </div>
   <script src="assets/gsap.min.js"></script>
@@ -37,6 +41,10 @@
       tl.fromTo("#c20-n0", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 3.312);
       tl.fromTo("#c20-n1", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.032);
       tl.fromTo("#c20-n2", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.972);
+      EQ.cartao(tl, "#c20-m28A", 0.3, { de: "sobe", ate: 3.262 });
+      EQ.passa(tl, "#c20-r1", D, { em: 3.362, dir: -1, vel: 150 });
+      EQ.passa(tl, "#c20-r2", D, { em: 4.082, dir: 1, vel: 150 });
+      EQ.passa(tl, "#c20-r3", D, { em: 5.022, dir: -1, vel: 150 });
       window.__timelines["cena-20-capitulo"] = tl;
     })();
   </script>

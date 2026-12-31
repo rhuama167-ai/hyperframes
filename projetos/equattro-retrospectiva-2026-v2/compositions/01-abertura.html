@@ -11,9 +11,12 @@
     <div id="c01-palco" class="eq VE">
       <img id="c01-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 330px; top: 520px; width: 1240px; opacity: 0.2" data-layout-ignore />
       <canvas id="c01-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.75" data-layout-ignore></canvas>
-      <div id="c01-f1" class="c01-faixa" style="top: 105px" data-layout-ignore><span>2026</span><span>2026</span><span>2026</span></div>
+      <div id="c01-f1" class="c01-faixa" style="top: 215px" data-layout-ignore><span>2026</span><span>2026</span><span>2026</span></div>
       <div id="c01-f2" class="c01-faixa" style="top: 1330px" data-layout-ignore><span>2026</span><span>2026</span><span>2026</span></div>
       <div id="c01-marca" class="fundo"><p class="t sub" style="top: 690px; left: 150px; font-size: 92px; font-weight: 300">Retrospectiva</p><img src="assets/img/logo-equattro-negativo.svg" alt="Equattro" style="position: absolute; left: 150px; top: 830px; width: 780px" /></div>
+      <div id="c01-m01A" class="cartao" style="left: 251px; top: 737px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c01-v01A" class="clip" src="assets/midia/01A.mp4" muted playsinline data-start="2.21" data-duration="1.92" data-track-index="1"></video></div></div>
+      <div id="c01-m01B" class="cartao" style="left: 251px; top: 737px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c01-v01B" class="clip" src="assets/midia/01B.mp4" muted playsinline data-start="3.68" data-duration="1.467" data-track-index="1"></video></div></div>
+      <div id="c01-m01C" class="cartao" style="left: 251px; top: 737px; width: 578px; height: 1014px" data-layout-ignore><div class="quadro"><video id="c01-v01C" class="clip" src="assets/midia/01C.mp4" muted playsinline data-start="4.7" data-duration="3.967" data-track-index="1"></video></div></div>
       <h2 id="c01-t1" class="t " style="left: 120px; top: 330px; font-size: 128px"><span class="linha">Decisões</span><span class="linha">importantes</span></h2>
       <h2 id="c01-t2" class="t " style="left: 120px; top: 330px; font-size: 138px"><span class="linha">Grandes</span><span class="linha">encontros</span></h2>
       <h2 id="c01-t3" class="t " style="left: 120px; top: 330px; font-size: 136px; color: #c1ff95"><span class="linha">Conquistas</span></h2>
@@ -39,6 +42,9 @@
       tl.to("#c01-f2", { x: 1200, duration: 0.6, ease: "power3.in" }, 2.01);
       EQ.sai(tl, ["#c01-marca"], 2.06);
       tl.fromTo("#c01-onda", { opacity: 0 }, { opacity: 0.75, duration: 0.8, ease: "power2.out" }, 2.06);
+      EQ.cartao(tl, "#c01-m01A", 2.21, { de: "sobe", ate: 3.68 });
+      EQ.cartao(tl, "#c01-m01B", 3.68, { de: "lado", ate: 4.7 });
+      EQ.cartao(tl, "#c01-m01C", 4.7, { de: "lado" });
       EQ.mascara(tl, "#c01-t1", 0, { horas: [2.5, 2.82] });
       EQ.sai(tl, ["#c01-t1"], 3.5);
       EQ.mascara(tl, "#c01-t2", 0, { horas: [3.74, 4.02] });

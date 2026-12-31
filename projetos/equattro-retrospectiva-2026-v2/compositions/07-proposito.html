@@ -13,11 +13,18 @@
       <canvas id="c07-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.75" data-layout-ignore></canvas>
       <h2 id="c07-t0" class="t " style="left: 120px; top: 330px; font-size: 150px; color: #c1ff95"><span class="linha">Cada</span></h2>
       <p id="c07-l0" class="p sub" style="left: 72px; top: 746px; margin: 0; font-size: 44px; white-space: nowrap">apresentação</p>
+      <div id="c07-m10" class="cartao" style="left: 59px; top: 845px; width: 306px; height: 530px" data-layout-ignore><div class="quadro"><img id="c07-v10" src="assets/midia/10.jpg" alt="" /></div></div>
       <p id="c07-l1" class="p sub" style="left: 400px; top: 746px; margin: 0; font-size: 44px; white-space: nowrap">conversa</p>
+      <div id="c07-m11" class="cartao" style="left: 387px; top: 845px; width: 306px; height: 530px" data-layout-ignore><div class="quadro"><img id="c07-v11" src="assets/midia/11.jpg" alt="" /></div></div>
       <p id="c07-l2" class="p sub" style="left: 728px; top: 746px; margin: 0; font-size: 44px; white-space: nowrap">troca</p>
+      <div id="c07-m12" class="cartao" style="left: 715px; top: 845px; width: 306px; height: 530px" data-layout-ignore><div class="quadro"><img id="c07-v12" src="assets/midia/12.jpg" alt="" /></div></div>
       <p id="c07-t1" class="t sub" style="left: 120px; top: 500px; font-size: 72px"><span class="linha">fortaleceram a</span><span class="linha">nossa convicção</span></p>
       <h2 id="c07-t2" class="t " style="left: 120px; top: 310px; font-size: 94px"><span class="linha">As grandes</span><span class="linha">transformações</span></h2>
       <p id="c07-t3" class="t sub" style="left: 120px; top: 530px; font-size: 50px"><span class="linha">acontecem quando pessoas com</span><span class="linha">o mesmo propósito se encontram</span></p>
+      <div id="c07-m13A" class="cartao" style="left: 181px; top: 737px; width: 718px; height: 951px" data-layout-ignore><div class="quadro"><img id="c07-v13A" src="assets/midia/13A.jpg" alt="" /></div></div>
+      <div id="c07-r1" class="passa esq" style="top: 760px; font-size: 300px; color: #c1ff95" data-layout-ignore><span>pessoas</span><span>pessoas</span><span>pessoas</span><span>pessoas</span><span>pessoas</span><span>pessoas</span><span>pessoas</span></div>
+      <div id="c07-r2" class="passa dir" style="top: 1090px; font-size: 300px; color: #f1f1f1" data-layout-ignore><span>mesmo propósito</span><span>mesmo propósito</span><span>mesmo propósito</span><span>mesmo propósito</span><span>mesmo propósito</span><span>mesmo propósito</span><span>mesmo propósito</span></div>
+      <div id="c07-r3" class="passa esq" style="top: 1420px; font-size: 300px; color: #6aff00" data-layout-ignore><span>se encontram</span><span>se encontram</span><span>se encontram</span><span>se encontram</span><span>se encontram</span><span>se encontram</span><span>se encontram</span></div>
     </div>
   </div>
   <script src="assets/gsap.min.js"></script>
@@ -33,13 +40,20 @@
       EQ.pinta(tl, D, EQ.onda("#c07-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 4.9, luz: true }));
       EQ.mascara(tl, "#c07-t0", 0.37);
       EQ.mascara(tl, "#c07-l0", 0.49);
+      EQ.cartao(tl, "#c07-m10", 0.34, { de: "sobe", ate: 4.74, foto: 4.85 });
       EQ.mascara(tl, "#c07-l1", 1.51);
+      EQ.cartao(tl, "#c07-m11", 1.36, { de: "sobe", ate: 4.8, foto: 3.89 });
       EQ.mascara(tl, "#c07-l2", 2.39);
+      EQ.cartao(tl, "#c07-m12", 2.24, { de: "sobe", ate: 4.86, foto: 3.07 });
       EQ.sai(tl, ["#c07-t0", "#c07-l0", "#c07-l1", "#c07-l2"], 4.84);
       EQ.entra(tl, "#c07-t1", 0, { tipo: "foco", horas: [3.48, 4.24, 4.3, 4.42] });
       EQ.sai(tl, ["#c07-t1"], 4.89);
       EQ.mascara(tl, "#c07-t2", 0, { horas: [5.18, 5.3, 5.62] });
       EQ.entra(tl, "#c07-t3", 6.38, { tipo: "foco", passo: 0.16 });
+      EQ.cartao(tl, "#c07-m13A", 5.19, { de: "sobe", ate: 7.24, foto: 2.5 });
+      EQ.passa(tl, "#c07-r1", D, { em: 7.34, dir: -1, vel: 150 });
+      EQ.passa(tl, "#c07-r2", D, { em: 8.56, dir: 1, vel: 150 });
+      EQ.passa(tl, "#c07-r3", D, { em: 9.44, dir: -1, vel: 150 });
       window.__timelines["cena-07-proposito"] = tl;
     })();
   </script>

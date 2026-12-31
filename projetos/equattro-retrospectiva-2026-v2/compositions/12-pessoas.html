@@ -17,6 +17,8 @@
       <p id="c12-t2" class="t sub" style="left: 120px; top: 320px; font-size: 78px; font-weight: 300"><span class="linha">é capacitar</span></p>
       <h2 id="c12-t3" class="t " style="left: 120px; top: 408px; font-size: 150px"><span class="linha">as pessoas</span></h2>
       <p id="c12-t4" class="t sub" style="left: 120px; top: 600px; font-size: 50px"><span class="linha">para aproveitarem tudo aquilo</span><span class="linha">que elas podem oferecer</span></p>
+      <div id="c12-m21A" class="cartao" style="left: 181px; top: 837px; width: 718px; height: 951px" data-layout-ignore><div class="quadro"><img id="c12-v21A" src="assets/midia/21A.jpg" alt="" /></div></div>
+      <div id="c12-m21B" class="cartao" style="left: 181px; top: 837px; width: 718px; height: 951px" data-layout-ignore><div class="quadro"><img id="c12-v21B" src="assets/midia/21B.jpg" alt="" /></div></div>
     </div>
     <canvas id="c12-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -39,6 +41,8 @@
       EQ.entra(tl, "#c12-t2", 0, { tipo: "foco", horas: [3.735, 4.135] });
       EQ.peso(tl, "#c12-t3", 4.635, { passo: 0.03 });
       EQ.entra(tl, "#c12-t4", 0, { tipo: "foco", horas: [5.115, 5.355, 5.995, 6.315, 6.675, 6.815, 6.935, 7.175] });
+      EQ.cartao(tl, "#c12-m21A", 0.37, { de: "sobe", ate: 3.675, foto: 3.755 });
+      EQ.cartao(tl, "#c12-m21B", 3.675, { de: "lado", foto: 5.158 });
       EQ.empurraSaida(tl, "#c12-palco", FIM);
       window.__timelines["cena-12-pessoas"] = tl;
     })();

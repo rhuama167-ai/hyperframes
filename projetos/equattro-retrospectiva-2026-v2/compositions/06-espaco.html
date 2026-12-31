@@ -17,6 +17,11 @@
       <h2 id="c06-p2" class="t " style="left: 120px; top: 390px; font-size: 80px"><span class="linha">discutir os desafios</span><span class="linha">do setor</span></h2>
       <h2 id="c06-p3" class="t " style="left: 120px; top: 390px; font-size: 104px; color: #6aff00"><span class="linha">revelar os</span><span class="linha">próximos passos</span></h2>
       <div class="p" id="c06-prog" style="left: 120px; top: 660px; width: 780px; height: 10px; background: #3a3a3a" data-layout-ignore><div class="fio" id="c06-pb" style="left: 0; top: 0; width: 780px; height: 10px"></div></div>
+      <div id="c06-m09A" class="cartao" style="left: 151px; top: 757px; width: 778px; height: 839px" data-layout-ignore><div class="quadro"><img id="c06-v09A" src="assets/midia/09A.jpg" alt="" /></div></div>
+      <div id="c06-m09B" class="cartao" style="left: 81px; top: 974px; width: 918px; height: 524px" data-layout-ignore><div class="quadro"><video id="c06-v09B" class="clip" src="assets/midia/09B.mp4" muted playsinline data-start="2.193" data-duration="2.25" data-track-index="1"></video></div></div>
+      <div id="c06-m09C" class="cartao" style="left: 81px; top: 974px; width: 918px; height: 524px" data-layout-ignore><div class="quadro"><img id="c06-v09C" src="assets/midia/09C.jpg" alt="" /></div></div>
+      <div id="c06-m09D" class="cartao" style="left: 81px; top: 974px; width: 918px; height: 524px" data-layout-ignore><div class="quadro"><video id="c06-v09D" class="clip" src="assets/midia/09D.mp4" muted playsinline data-start="5.673" data-duration="0.8" data-track-index="1"></video></div></div>
+      <div id="c06-m09DD" class="cartao" style="left: 81px; top: 986px; width: 918px; height: 500px" data-layout-ignore><div class="quadro"><video id="c06-v09DD" class="clip" src="assets/midia/09DD.mp4" muted playsinline data-start="6.393" data-duration="2.54" data-track-index="1"></video></div></div>
     </div>
     <canvas id="c06-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
   </div>
@@ -40,6 +45,11 @@
       EQ.sai(tl, ["#c06-p2"], 5.533);
       EQ.mascara(tl, "#c06-p3", 5.723, { passo: 0.1 });
       tl.fromTo("#c06-pb", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 7.06, ease: "none" }, 0.493);
+      EQ.cartao(tl, "#c06-m09A", 0.45, { de: "sobe", ate: 2.193, foto: 2.193 });
+      EQ.cartao(tl, "#c06-m09B", 2.193, { de: "lado", ate: 3.993 });
+      EQ.cartao(tl, "#c06-m09C", 3.993, { de: "lado", ate: 5.673, foto: 2.13 });
+      EQ.cartao(tl, "#c06-m09D", 5.673, { de: "lado", ate: 6.393 });
+      EQ.cartao(tl, "#c06-m09DD", 6.393, { de: "lado" });
       EQ.empurraSaida(tl, "#c06-palco", FIM);
       window.__timelines["cena-06-espaco"] = tl;
     })();

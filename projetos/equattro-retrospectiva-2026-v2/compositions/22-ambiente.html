@@ -18,6 +18,8 @@
       <h2 id="c22-p1" class="t hd" style="left: 120px; top: 384px; font-size: 136px"><span class="linha">conectado</span></h2>
       <h2 id="c22-p2" class="t hd" style="left: 120px; top: 384px; font-size: 136px"><span class="linha">preparado</span></h2>
       <h2 id="c22-t1" class="t " style="left: 120px; top: 330px; font-size: 76px"><span class="linha">para uma nova era da</span><span class="linha">gestão empresarial</span></h2>
+      <div id="c22-m30A" class="cartao" style="left: 66px; top: 637px; width: 948px; height: 560px" data-layout-ignore><div class="quadro"><img id="c22-v30A" src="assets/midia/30A.jpg" alt="" /></div></div>
+      <div id="c22-m30B" class="cartao" style="left: 66px; top: 637px; width: 948px; height: 531px" data-layout-ignore><div class="quadro"><img id="c22-v30B" src="assets/midia/30B.jpg" alt="" /></div></div>
       <svg id="c22-rede" class="p" width="1080" height="560" style="left: 0; top: 1330px" data-layout-ignore></svg>
     </div>
   </div>
@@ -41,6 +43,8 @@
       EQ.entra(tl, "#c22-p2", 2.505, { tipo: "letras" });
       EQ.sai(tl, ["#c22-p2", "#c22-t0"], 2.735);
       EQ.mascara(tl, "#c22-t1", 0, { horas: [2.915, 3.075, 3.235, 3.615, 3.895, 4.035, 4.295] });
+      EQ.cartao(tl, "#c22-m30A", 0.25, { de: "sobe", ate: 2.455, foto: 2.655 });
+      EQ.cartao(tl, "#c22-m30B", 2.455, { de: "lado", foto: 3.445 });
       const ns = "http://www.w3.org/2000/svg";
       const pts = [[120, 120], [330, 300], [540, 100], [760, 320], [960, 140], [200, 460], [560, 440], [900, 470]];
       const liga = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [1, 6], [3, 6], [3, 7], [6, 5], [6, 7], [0, 2], [2, 4]];

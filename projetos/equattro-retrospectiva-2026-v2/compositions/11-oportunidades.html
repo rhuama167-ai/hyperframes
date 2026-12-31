@@ -19,6 +19,12 @@
       <div id="c11-n2" class="p" style="left: 120px; top: 322px; width: 120px; height: 190px; background: #1ed61e; color: #1f1f1f; font-weight: 800; font-size: 130px; letter-spacing: -0.06em; line-height: 180px; text-align: center">3</div>
       <h2 id="c11-p2" class="t " style="left: 272px; top: 318px; font-size: 104px"><span class="linha">preparar</span><span class="linha">gestores</span></h2>
       <h2 id="c11-t4" class="t " style="left: 120px; top: 340px; font-size: 86px; color: #6aff00"><span class="linha">decisões cada vez</span><span class="linha">mais estratégicas</span></h2>
+      <div id="c11-m20A" class="cartao" style="left: 81px; top: 904px; width: 918px; height: 524px" data-layout-ignore><div class="quadro"><video id="c11-v20A" class="clip" src="assets/midia/20A.mp4" muted playsinline data-start="0.25" data-duration="2.833" data-track-index="1"></video></div></div>
+      <div id="c11-m20B" class="cartao" style="left: 81px; top: 872px; width: 918px; height: 588px" data-layout-ignore><div class="quadro"><video id="c11-v20B" class="clip" src="assets/midia/20B.mp4" muted playsinline data-start="2.642" data-duration="2.99" data-track-index="1"></video></div></div>
+      <div id="c11-r0" class="passa esq" style="top: 690px; font-size: 265px; color: #1ed61e" data-layout-ignore><span>preparar</span><span>preparar</span><span>preparar</span><span>preparar</span><span>preparar</span><span>preparar</span><span>preparar</span></div>
+      <div id="c11-r1" class="passa dir" style="top: 970px; font-size: 265px; color: #f1f1f1" data-layout-ignore><span>gestores</span><span>gestores</span><span>gestores</span><span>gestores</span><span>gestores</span><span>gestores</span><span>gestores</span></div>
+      <div id="c11-r2" class="passa esq" style="top: 1250px; font-size: 265px; color: #6aff00" data-layout-ignore><span>decisões</span><span>decisões</span><span>decisões</span><span>decisões</span><span>decisões</span><span>decisões</span><span>decisões</span></div>
+      <div id="c11-r3" class="passa dir" style="top: 1571px; font-size: 183px; color: #c1ff95" data-layout-ignore><span>estratégicas</span><span>estratégicas</span><span>estratégicas</span><span>estratégicas</span><span>estratégicas</span><span>estratégicas</span><span>estratégicas</span></div>
       <div class="fio" style="left: 0; top: 600px; width: 1080px; height: 20px" id="c11-f" data-layout-ignore></div>
     </div>
   </div>
@@ -45,6 +51,12 @@
       EQ.mascara(tl, "#c11-p2", 5.282, { passo: 0.12 });
       EQ.sai(tl, ["#c11-n2", "#c11-p2"], 5.882);
       EQ.mascara(tl, "#c11-t4", 0, { horas: [6.302, 6.662, 6.922, 7.242, 7.422] });
+      EQ.cartao(tl, "#c11-m20A", 0.25, { de: "sobe", ate: 2.642 });
+      EQ.cartao(tl, "#c11-m20B", 2.642, { de: "lado", ate: 5.182 });
+      EQ.passa(tl, "#c11-r0", D, { em: 5.282, dir: -1, vel: 150 });
+      EQ.passa(tl, "#c11-r1", D, { em: 5.702, dir: 1, vel: 150 });
+      EQ.passa(tl, "#c11-r2", D, { em: 6.342, dir: -1, vel: 150 });
+      EQ.passa(tl, "#c11-r3", D, { em: 7.462, dir: 1, vel: 150 });
       tl.fromTo("#c11-f", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 7.767, ease: "none" }, 0.3);
       window.__timelines["cena-11-oportunidades"] = tl;
     })();

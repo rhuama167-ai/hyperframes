@@ -15,6 +15,7 @@
       <svg id="c18-raios" class="p" width="1" height="1" style="left: 540px; top: 1400px; overflow: visible; opacity: 0.22" data-layout-ignore></svg>
       <h2 id="c18-t" class="t " style="left: 120px; top: 312px; font-size: 258px; color: #6aff00; letter-spacing: -0.06em"><span class="linha">James</span></h2>
       <p id="c18-s" class="t sub" style="left: 120px; top: 600px; font-size: 70px"><span class="linha">nosso agente de</span><span class="linha">inteligência artificial</span></p>
+      <div id="c18-m26" class="cartao" style="left: 161px; top: 817px; width: 758px; height: 942px" data-layout-ignore><div class="quadro"><video id="c18-v26" class="clip" src="assets/midia/26.mp4" muted playsinline data-start="0.55" data-duration="3.667" data-track-index="1"></video></div></div>
       </div>
       <div id="c18-risco" class="p" style="left: 0; top: 955px; width: 1080px; height: 10px; background: #c8ff5a" data-layout-ignore></div>
     </div>
@@ -32,6 +33,7 @@
       tl.fromTo(EQ.raios("#c18-raios", { n: 36, r0: 560, r1: 1500, esp: 10, cor: "#6aff00" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 0.6);
       tl.fromTo("#c18-raios", { rotation: 0 }, { rotation: 10, duration: D, ease: "none" }, 0);
       EQ.entra(tl, "#c18-s", 0, { tipo: "foco", horas: [1.628, 2.028, 2.328, 2.528, 2.968] });
+      EQ.cartao(tl, "#c18-m26", 0.55, { de: "sobe" });
       tl.fromTo("#c18-risco", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power4.in" }, 0.05);
       tl.to("#c18-risco", { opacity: 0, duration: 0.12, ease: "none" }, 0.44);
       tl.fromTo("#c18-tela", { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power4.out" }, 0.36);
