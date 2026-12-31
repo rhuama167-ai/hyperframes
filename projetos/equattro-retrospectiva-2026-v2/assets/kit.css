@@ -93,8 +93,10 @@
 .eq.LI .topo img, .eq.VD .topo img { filter: brightness(0); }
 /* James: preto com brilho verde, lima e bege (carrossel oficial do James) */
 .eq.JA { --fundo: radial-gradient(130% 55% at 50% 0%, #0c4a12 0%, #052009 46%, #000000 100%); --tinta: #f1f1f1; --destaque: #6aff00; --contra: #000000; --linha: #6aff00; --lima: #c8ff5a; --bege: #dcb592; }
-/* E4 Hub.App: troque as cinco cores abaixo pelas oficiais */
-.eq.HU { --hub-a: #1ed61e; --hub-b: #111417; --hub-c: #ffffff; --hub-d: #1b2026; --hub-e: #9aa4ae; --fundo: var(--hub-b); --tinta: var(--hub-c); --destaque: var(--hub-a); --contra: var(--hub-b); --linha: var(--hub-a); }
+/* E4 Hub.App: cores do logo e da tela de entrada em e4hub.app */
+.eq.HU { --hub-a: #e6fd04; --hub-b: #1b1b1c; --hub-c: #ffffff; --hub-d: #2e2e2e; --hub-m: #ff0073; --fundo: linear-gradient(180deg, #1b1b1c 0%, #2b2b2c 100%); --tinta: var(--hub-c); --destaque: var(--hub-a); --contra: var(--hub-b); --linha: var(--hub-a); }
+.eq.HU .slot .g svg { stroke: var(--hub-a); }
+.eq.JA .slot .g svg { stroke: var(--destaque); }
 .eq .hd { color: var(--hub-a); }
 .eq .janela { background: var(--hub-d); border-top: 80px solid var(--hub-a); }
 .eq .janela i { position: absolute; top: -54px; width: 28px; height: 28px; border-radius: 50%; background: var(--hub-b); }
@@ -103,3 +105,4 @@
 .eq .rl { stroke: var(--hub-a); stroke-width: 5; opacity: 0.55; }
 .eq .rn { fill: var(--hub-a); }
 .eq .rn2 { fill: var(--hub-c); }
+.eq .contorno { position: absolute; }

@@ -37,6 +37,11 @@ Contraste: texto branco só na parte escura do gradiente. Sobre `#1ed61e` ou o g
 
 Cor do 4 por solução, só quando a peça for daquela solução: Nexus `#3acfff`, Go `#ff8c00`, Shield `#191970`, Wallet `#006400`, Analytics `#6c2bd9`, Lock `#ffd700`, Pay `#16f0dc`.
 
+Paletas que não estão no manual e foram tiradas dos materiais oficiais:
+
+- **E4 Hub.App** (logo e tela de entrada em e4hub.app): amarelo-limão `#e6fd04`, branco e fundo grafite `#1b1b1c`. As formas do símbolo aparecem em linha magenta `#ff0073`, a cor do E4 lab's. O azul `#3b82f6` é só dos botões do sistema. Use `assets/logo-hub-negativo.svg`; nenhuma forma pode cruzar o logo. `assets/hub-simbolo.svg` e `assets/hub-contorno.svg` servem de elemento gráfico.
+- **James** (carrossel do James): preto com brilho verde-escuro no alto, título `#6aff00`, destaque lima `#c8ff5a`, corpo do personagem em bege. Nunca redesenhe o personagem: use a arte oficial.
+
 ## Tipografia (manual)
 
 Só **Sora** (`assets/fonts/`, licença OFL).

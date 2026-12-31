@@ -10,9 +10,10 @@
   </style>
   <div id="root" data-composition-id="cena-23-erp" data-width="1080" data-height="1920">
     <div id="c23-palco" class="eq HU">
-      <div class="topo" data-layout-ignore><img src="assets/img/icone-4.svg" alt="" /><span>E4 Hub.App</span></div>
+      <img id="c23-ct" class="contorno" src="assets/img/hub-contorno.svg" alt="" style="left: 500px; top: -590px; width: 860px" data-layout-ignore />
+      <div class="topo" data-layout-ignore><img src="assets/img/hub-simbolo.svg" alt="" /><span>E4 Hub.App</span></div>
       <p id="c23-t0" class="t sub" style="left: 120px; top: 320px; font-size: 60px; font-weight: 300"><span class="linha">Dentro desse ecossistema,</span><span class="linha">apresentamos</span></p>
-      <h2 id="c23-t1" class="t hd" style="left: 120px; top: 300px; font-size: 150px"><span class="linha">ERP</span><span class="linha">agêntico</span></h2>
+      <h2 id="c23-t1" class="t hd" style="left: 120px; top: 290px; font-size: 140px"><span class="linha">ERP</span><span class="linha">agêntico</span></h2>
       <h2 id="c23-t2" class="t " style="left: 120px; top: 320px; font-size: 112px"><span class="linha">IA no centro</span><span class="linha">da operação</span></h2>
       <p id="c23-t3" class="t sub" style="left: 120px; top: 320px; font-size: 76px"><span class="linha">Uma nova maneira de</span><span class="linha">conduzir o varejo</span></p>
       <div id="c23-i1" class="p" style="left: 120px; top: 310px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 64px; letter-spacing: -0.05em; white-space: nowrap; line-height: 1.1"><svg width="66" height="66" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="var(--hub-a)" /><path class="ck" d="M20 37 L32 49 L53 24" fill="none" stroke="var(--hub-b)" stroke-width="9" /></svg><span>consulta informações</span></div>
@@ -31,7 +32,8 @@
       const tl = gsap.timeline({ paused: true });
       const FIM = 14.433; // a próxima cena começa a entrar
       const D = 15.033;
-      EQ.capa(tl, "#c23-capa", "#c23-palco", "barras", ["#111417", "#1ed61e"], 1.0);
+      EQ.capa(tl, "#c23-capa", "#c23-palco", "barras", ["#ff0073", "#1b1b1c"], 1.0);
+      tl.fromTo("#c23-ct", { rotation: 0 }, { rotation: 60, duration: D, ease: "none" }, 0);
       EQ.entra(tl, "#c23-t0", 0, { tipo: "foco", horas: [0.67, 0.89, 1.15, 2.03] });
       EQ.sai(tl, ["#c23-t0"], 2.79);
       EQ.peso(tl, "#c23-t1", 3.09, { passo: 0.04 });

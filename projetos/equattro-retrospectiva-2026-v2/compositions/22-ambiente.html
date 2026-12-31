@@ -10,7 +10,8 @@
   </style>
   <div id="root" data-composition-id="cena-22-ambiente" data-width="1080" data-height="1920">
     <div id="c22-palco" class="eq HU">
-      <div class="topo" data-layout-ignore><img src="assets/img/icone-4.svg" alt="" /><span>E4 Hub.App</span></div>
+      <img id="c22-ct" class="contorno" src="assets/img/hub-contorno.svg" alt="" style="left: 500px; top: -590px; width: 860px" data-layout-ignore />
+      <div class="topo" data-layout-ignore><img src="assets/img/hub-simbolo.svg" alt="" /><span>E4 Hub.App</span></div>
       <p id="c22-t0" class="t sub" style="left: 120px; top: 300px; font-size: 60px; font-weight: 300"><span class="linha">Um ambiente</span></p>
       <h2 id="c22-p0" class="t hd" style="left: 120px; top: 384px; font-size: 136px"><span class="linha">integrado</span></h2>
       <h2 id="c22-p1" class="t hd" style="left: 120px; top: 384px; font-size: 136px"><span class="linha">conectado</span></h2>
@@ -29,6 +30,7 @@
       const FIM = 5.467; // a próxima cena começa a entrar
       const D = 6.067;
       EQ.ladoEntrada(tl, "#c22-palco");
+      tl.fromTo("#c22-ct", { rotation: 0 }, { rotation: 40, duration: D, ease: "none" }, 0);
       EQ.entra(tl, "#c22-t0", 0, { tipo: "foco", horas: [0.41, 0.51] });
       EQ.entra(tl, "#c22-p0", 0.74, { tipo: "letras" });
       EQ.sai(tl, ["#c22-p0"], 1.57);
