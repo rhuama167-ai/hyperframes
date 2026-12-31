@@ -87,7 +87,8 @@
 .eq .marcado > b { position: relative; font-weight: inherit; color: var(--contra); }
 .eq .mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.06em 0.2em 0; margin: -0.08em -0.06em -0.2em 0; }
 .eq .mask > .w { display: inline-block; }
-.capa { position: absolute; inset: 0; }
+.capa { position: absolute; inset: 0; z-index: 5; }
+.eq { isolation: isolate; }
 .eq .topo { position: absolute; left: 120px; top: 196px; display: flex; align-items: center; gap: 18px; font-weight: 500; font-size: 32px; letter-spacing: -0.03em; }
 .eq .topo img { width: 44px; height: 42px; }
 .eq.LI .topo img, .eq.VD .topo img { filter: brightness(0); }
