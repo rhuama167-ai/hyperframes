@@ -2,7 +2,7 @@
 
 Vídeo vertical 1080×1920, 30 fps, 5min01s, 33 cenas. Roteiro novo, mesmo estilo da versão 1. Identidade: skill `marca-equattro`.
 
-O vídeo entrega lettering, transições e efeitos baixos, sem música, e deixa 47 espaços para 103 fotos ou vídeos entrarem na edição.
+O vídeo entrega lettering, transições e efeitos baixos, sem música, e deixa 47 espaços para 102 fotos ou vídeos entrarem na edição.
 
 ## Paletas por assunto
 
