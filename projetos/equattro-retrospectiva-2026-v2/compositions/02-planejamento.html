@@ -25,15 +25,15 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 3.933; // a próxima cena começa a entrar
-      const D = 4.533;
+      const FIM = 3.633; // a próxima cena começa a entrar
+      const D = 4.233;
       EQ.capa(tl, "#c02-capa", "#c02-palco", "barras", ["#1ed61e", "#1f1f1f"], 1.0);
       tl.fromTo("#c02-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c02-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 1.4, luz: true }));
-      EQ.entra(tl, "#c02-t0", 0.433, { tipo: "foco" });
-      EQ.etiqueta(tl, "#c02-e1", 1.193);
-      EQ.etiqueta(tl, "#c02-e2", 2.173);
-      EQ.etiqueta(tl, "#c02-e3", 3.013);
+      EQ.entra(tl, "#c02-t0", 0.413, { tipo: "foco" });
+      EQ.etiqueta(tl, "#c02-e1", 0.853);
+      EQ.etiqueta(tl, "#c02-e2", 1.713);
+      EQ.etiqueta(tl, "#c02-e3", 2.453);
       tl.fromTo("#c02-f", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power4.inOut" }, 0.5);
       EQ.ladoSaida(tl, "#c02-palco", FIM);
       window.__timelines["cena-02-planejamento"] = tl;

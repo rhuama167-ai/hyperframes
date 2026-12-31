@@ -27,27 +27,27 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 8.567; // a próxima cena começa a entrar
-      const D = 9.167;
+      const FIM = 7.767; // a próxima cena começa a entrar
+      const D = 8.367;
       tl.fromTo("#c01-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c01-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 0.7, luz: true }));
       // Quadro 0 já é a capa: 2026 e a marca em cena.
-      tl.fromTo("#c01-f1", { x: 8 }, { x: -440, duration: 2.24, ease: "power1.in" }, 0);
-      tl.fromTo("#c01-f2", { x: -1470 }, { x: -1020, duration: 2.24, ease: "power1.out" }, 0);
+      tl.fromTo("#c01-f1", { x: 8 }, { x: -440, duration: 2.0, ease: "power1.in" }, 0);
+      tl.fromTo("#c01-f2", { x: -1470 }, { x: -1020, duration: 2.0, ease: "power1.out" }, 0);
       tl.fromTo("#c01-marca", { scale: 1.1, transformOrigin: "50% 42%" }, { scale: 1, duration: 0.8, ease: "power4.out" }, 0);
-      tl.to("#c01-f1", { x: -4200, duration: 0.6, ease: "power3.in" }, 2.25);
-      tl.to("#c01-f2", { x: 1200, duration: 0.6, ease: "power3.in" }, 2.25);
-      EQ.sai(tl, ["#c01-marca"], 2.3);
-      tl.fromTo("#c01-onda", { opacity: 0 }, { opacity: 0.75, duration: 0.8, ease: "power2.out" }, 2.3);
-      EQ.mascara(tl, "#c01-t1", 0, { horas: [2.92, 3.28] });
-      EQ.sai(tl, ["#c01-t1"], 4.02);
-      EQ.mascara(tl, "#c01-t2", 0, { horas: [4.26, 4.68] });
-      EQ.sai(tl, ["#c01-t2"], 5.4);
-      EQ.entra(tl, "#c01-t3", 5.68, { tipo: "letras" });
-      EQ.entra(tl, "#c01-t4", 0, { tipo: "foco", horas: [6.12, 6.34, 6.78, 7.06, 7.46, 7.62, 7.76] });
-      EQ.sai(tl, ["#c01-t3", "#c01-t4"], 7.92);
+      tl.to("#c01-f1", { x: -4200, duration: 0.6, ease: "power3.in" }, 2.01);
+      tl.to("#c01-f2", { x: 1200, duration: 0.6, ease: "power3.in" }, 2.01);
+      EQ.sai(tl, ["#c01-marca"], 2.06);
+      tl.fromTo("#c01-onda", { opacity: 0 }, { opacity: 0.75, duration: 0.8, ease: "power2.out" }, 2.06);
+      EQ.mascara(tl, "#c01-t1", 0, { horas: [2.5, 2.82] });
+      EQ.sai(tl, ["#c01-t1"], 3.5);
+      EQ.mascara(tl, "#c01-t2", 0, { horas: [3.74, 4.02] });
+      EQ.sai(tl, ["#c01-t2"], 4.52);
+      EQ.entra(tl, "#c01-t3", 4.8, { tipo: "letras" });
+      EQ.entra(tl, "#c01-t4", 0, { tipo: "foco", horas: [5.24, 5.42, 5.8, 6.14, 6.5, 6.66, 6.78] });
+      EQ.sai(tl, ["#c01-t3", "#c01-t4"], 6.98);
       gsap.set("#c01-t5", { top: 440 });
-      EQ.etiqueta(tl, "#c01-t5", 8.2);
+      EQ.etiqueta(tl, "#c01-t5", 7.26);
       window.__timelines["cena-01-abertura"] = tl;
     })();
   </script>

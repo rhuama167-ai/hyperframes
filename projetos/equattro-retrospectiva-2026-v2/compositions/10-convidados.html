@@ -24,18 +24,18 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 6.5; // a próxima cena começa a entrar
-      const D = 7.1;
+      const FIM = 6.233; // a próxima cena começa a entrar
+      const D = 6.833;
       EQ.capa(tl, "#c10-capa", "#c10-palco", "mosaico", ["#1f1f1f", "#6aff00"], 1.05);
       tl.fromTo("#c10-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c10-onda", { cor: "#0a5c06", amp: 78, lin: 40, fase: 7.0, luz: true }));
-      EQ.mascara(tl, "#c10-t1", 0, { horas: [1.1, 1.48] });
-      EQ.sai(tl, ["#c10-t1"], 2.1);
-      EQ.entra(tl, "#c10-t2", 2.34, { tipo: "letras" });
-      EQ.sai(tl, ["#c10-t2"], 3.14);
-      EQ.entra(tl, "#c10-t3", 3.38, { tipo: "letras" });
-      EQ.sai(tl, ["#c10-t3"], 3.52);
-      EQ.mascara(tl, "#c10-t4", 0, { horas: [3.82, 4.02, 5.1, 5.22, 5.74, 5.86, 6.16] });
+      EQ.mascara(tl, "#c10-t1", 0, { horas: [0.875, 1.235] });
+      EQ.sai(tl, ["#c10-t1"], 1.855);
+      EQ.entra(tl, "#c10-t2", 2.095, { tipo: "letras" });
+      EQ.sai(tl, ["#c10-t2"], 2.695);
+      EQ.entra(tl, "#c10-t3", 2.935, { tipo: "letras" });
+      EQ.sai(tl, ["#c10-t3"], 3.135);
+      EQ.mascara(tl, "#c10-t4", 0, { horas: [3.435, 3.635, 4.615, 4.735, 5.195, 5.335, 5.635] });
       EQ.ladoSaida(tl, "#c10-palco", FIM);
       window.__timelines["cena-10-convidados"] = tl;
     })();

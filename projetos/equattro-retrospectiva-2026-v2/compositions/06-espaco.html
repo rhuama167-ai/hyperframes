@@ -26,20 +26,20 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 8.067; // a próxima cena começa a entrar
-      const D = 8.667;
+      const FIM = 7.933; // a próxima cena começa a entrar
+      const D = 8.533;
       EQ.capa(tl, "#c06-capa", "#c06-palco", "linhas", ["#1f1f1f", "#1ed61e"], 1.0);
       tl.fromTo("#c06-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c06-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 4.2, luz: true }));
-      EQ.entra(tl, "#c06-t0", 0, { tipo: "foco", horas: [0.45, 0.88, 1.18] });
-      EQ.mascara(tl, "#c06-p0", 1.43, { passo: 0.1 });
-      EQ.sai(tl, ["#c06-p0"], 2.56);
-      EQ.mascara(tl, "#c06-p1", 2.75, { passo: 0.1 });
-      EQ.sai(tl, ["#c06-p1"], 4.34);
-      EQ.mascara(tl, "#c06-p2", 4.53, { passo: 0.1 });
-      EQ.sai(tl, ["#c06-p2"], 6.14);
-      EQ.mascara(tl, "#c06-p3", 6.33, { passo: 0.1 });
-      tl.fromTo("#c06-pb", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 7.7, ease: "none" }, 0.49);
+      EQ.entra(tl, "#c06-t0", 0, { tipo: "foco", horas: [0.453, 0.513, 0.753] });
+      EQ.mascara(tl, "#c06-p0", 0.963, { passo: 0.1 });
+      EQ.sai(tl, ["#c06-p0"], 2.053);
+      EQ.mascara(tl, "#c06-p1", 2.243, { passo: 0.1 });
+      EQ.sai(tl, ["#c06-p1"], 3.853);
+      EQ.mascara(tl, "#c06-p2", 4.043, { passo: 0.1 });
+      EQ.sai(tl, ["#c06-p2"], 5.533);
+      EQ.mascara(tl, "#c06-p3", 5.723, { passo: 0.1 });
+      tl.fromTo("#c06-pb", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 7.06, ease: "none" }, 0.493);
       EQ.empurraSaida(tl, "#c06-palco", FIM);
       window.__timelines["cena-06-espaco"] = tl;
     })();

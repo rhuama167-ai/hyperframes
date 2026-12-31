@@ -26,14 +26,14 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 9.567; // a próxima cena começa a entrar
-      const D = 10.167;
+      const FIM = 8.667; // a próxima cena começa a entrar
+      const D = 9.267;
       EQ.empurraEntrada(tl, "#c09-palco");
       tl.fromTo("#c09-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c09-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 6.3, luz: true }));
-      EQ.mascara(tl, "#c09-t0", 0, { horas: [0.867, 1.047, 1.407] });
-      EQ.sai(tl, ["#c09-t0"], 2.377);
-      EQ.peso(tl, "#c09-t1", 2.747, { passo: 0.05 });
+      EQ.mascara(tl, "#c09-t0", 0, { horas: [1.047, 1.127, 1.427] });
+      EQ.sai(tl, ["#c09-t0"], 2.337);
+      EQ.peso(tl, "#c09-t1", 2.707, { passo: 0.05 });
       tl.fromTo("#c09-jan", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power4.inOut" }, 0.25);
       const barras = [];
       for (let i = 0; i < 20; i++) {
@@ -51,13 +51,13 @@
           r.setAttribute("y", 30 - h / 2);
         }),
       );
-      EQ.etiqueta(tl, "#c09-e0", 3.867);
-      EQ.sai(tl, ["#c09-e0"], 5.267);
-      EQ.etiqueta(tl, "#c09-e1", 5.487);
-      EQ.sai(tl, ["#c09-e1"], 6.647);
-      EQ.etiqueta(tl, "#c09-e2", 6.867);
-      EQ.sai(tl, ["#c09-e2"], 7.847);
-      EQ.mascara(tl, "#c09-t3", 8.047, { passo: 0.12 });
+      EQ.etiqueta(tl, "#c09-e0", 3.627);
+      EQ.sai(tl, ["#c09-e0"], 4.767);
+      EQ.etiqueta(tl, "#c09-e1", 4.987);
+      EQ.sai(tl, ["#c09-e1"], 5.907);
+      EQ.etiqueta(tl, "#c09-e2", 6.127);
+      EQ.sai(tl, ["#c09-e2"], 7.007);
+      EQ.mascara(tl, "#c09-t3", 7.207, { passo: 0.12 });
       window.__timelines["cena-09-lives"] = tl;
     })();
   </script>

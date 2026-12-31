@@ -24,16 +24,16 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 5.3; // a próxima cena começa a entrar
-      const D = 5.9;
+      const FIM = 5.0; // a próxima cena começa a entrar
+      const D = 5.6;
       EQ.capa(tl, "#c04-capa", "#c04-palco", "diagonal", ["#6aff00", "#f1f1f1"], 1.0);
       tl.fromTo("#c04-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c04-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 2.8, luz: true }));
-      EQ.entra(tl, "#c04-t1", 0, { tipo: "foco", horas: [0.533, 0.693, 1.093, 1.393] });
-      EQ.sai(tl, ["#c04-t1"], 2.253);
-      EQ.peso(tl, "#c04-t2", 2.453, { passo: 0.03 });
-      EQ.mascara(tl, "#c04-t3", 0, { horas: [2.793, 3.353, 3.433, 3.913, 4.093, 4.353, 4.633, 4.813] });
-      tl.fromTo(EQ.raios("#c04-raios", { n: 28, r0: 240, r1: 800, esp: 30, cor: "#1ed61e" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 2.703);
+      EQ.entra(tl, "#c04-t1", 0, { tipo: "foco", horas: [0.66, 0.82, 1.26, 1.5] });
+      EQ.sai(tl, ["#c04-t1"], 2.12);
+      EQ.peso(tl, "#c04-t2", 2.32, { passo: 0.03 });
+      EQ.mascara(tl, "#c04-t3", 0, { horas: [2.6, 3.1, 3.18, 3.64, 3.82, 4.1, 4.38, 4.58] });
+      tl.fromTo(EQ.raios("#c04-raios", { n: 28, r0: 240, r1: 800, esp: 30, cor: "#1ed61e" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 2.57);
       tl.fromTo("#c04-raios", { rotation: 0 }, { rotation: 8, duration: D, ease: "none" }, 0);
       window.__timelines["cena-04-essencia"] = tl;
     })();

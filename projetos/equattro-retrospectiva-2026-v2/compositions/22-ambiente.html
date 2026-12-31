@@ -1,0 +1,64 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-22-ambiente" data-width="1080" data-height="1920">
+    <div id="c22-palco" class="eq HU">
+      <img id="c22-selo" class="marca-dagua" src="assets/img/icone-4-hub.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.07" data-layout-ignore />
+      <canvas id="c22-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.42" data-layout-ignore></canvas>
+      <img id="c22-ct" class="contorno" src="assets/img/hub-contorno.svg" alt="" style="left: 500px; top: -590px; width: 860px" data-layout-ignore />
+      <div class="topo" data-layout-ignore><img src="assets/img/hub-simbolo.svg" alt="" /><span>E4 Hub.App</span></div>
+      <p id="c22-t0" class="t sub" style="left: 120px; top: 300px; font-size: 60px; font-weight: 300"><span class="linha">Um ambiente</span></p>
+      <h2 id="c22-p0" class="t hd" style="left: 120px; top: 384px; font-size: 136px"><span class="linha">integrado</span></h2>
+      <h2 id="c22-p1" class="t hd" style="left: 120px; top: 384px; font-size: 136px"><span class="linha">conectado</span></h2>
+      <h2 id="c22-p2" class="t hd" style="left: 120px; top: 384px; font-size: 136px"><span class="linha">preparado</span></h2>
+      <h2 id="c22-t1" class="t " style="left: 120px; top: 330px; font-size: 76px"><span class="linha">para uma nova era da</span><span class="linha">gestão empresarial</span></h2>
+      <svg id="c22-rede" class="p" width="1080" height="560" style="left: 0; top: 1330px" data-layout-ignore></svg>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 4.9; // a próxima cena começa a entrar
+      const D = 5.5;
+      EQ.ladoEntrada(tl, "#c22-palco");
+      tl.fromTo("#c22-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c22-onda", { cor: "#e6fd04", amp: 78, lin: 40, fase: 15.4, luz: true }));
+      tl.fromTo("#c22-ct", { rotation: 0 }, { rotation: 40, duration: D, ease: "none" }, 0);
+      EQ.entra(tl, "#c22-t0", 0, { tipo: "foco", horas: [0.34, 0.715] });
+      EQ.entra(tl, "#c22-p0", 0.865, { tipo: "letras" });
+      EQ.sai(tl, ["#c22-p0"], 1.515);
+      EQ.entra(tl, "#c22-p1", 1.685, { tipo: "letras" });
+      EQ.sai(tl, ["#c22-p1"], 2.335);
+      EQ.entra(tl, "#c22-p2", 2.505, { tipo: "letras" });
+      EQ.sai(tl, ["#c22-p2", "#c22-t0"], 2.735);
+      EQ.mascara(tl, "#c22-t1", 0, { horas: [2.915, 3.075, 3.235, 3.615, 3.895, 4.035, 4.295] });
+      const ns = "http://www.w3.org/2000/svg";
+      const pts = [[120, 120], [330, 300], [540, 100], [760, 320], [960, 140], [200, 460], [560, 440], [900, 470]];
+      const liga = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [1, 6], [3, 6], [3, 7], [6, 5], [6, 7], [0, 2], [2, 4]];
+      const el = (t, a) => {
+        const e = document.createElementNS(ns, t);
+        Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v));
+        document.querySelector("#c22-rede").appendChild(e);
+        return e;
+      };
+      liga.forEach(([a, b], i) => {
+        const l = el("line", { x1: pts[a][0], y1: pts[a][1], x2: pts[b][0], y2: pts[b][1], class: "rl" });
+        tl.fromTo(l, { strokeDasharray: 420, strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.6 + i * 0.13);
+      });
+      pts.forEach(([x, y], i) => {
+        const c = el("circle", { cx: x, cy: y, r: 26, class: i % 3 ? "rn" : "rn2" });
+        tl.fromTo(c, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.5 + i * 0.16);
+      });
+      window.__timelines["cena-22-ambiente"] = tl;
+    })();
+  </script>
+</template>

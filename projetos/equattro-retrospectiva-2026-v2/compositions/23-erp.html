@@ -1,0 +1,55 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-23-erp" data-width="1080" data-height="1920">
+    <div id="c23-palco" class="eq HU">
+      <img id="c23-selo" class="marca-dagua" src="assets/img/icone-4-hub.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.07" data-layout-ignore />
+      <canvas id="c23-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.42" data-layout-ignore></canvas>
+      <img id="c23-ct" class="contorno" src="assets/img/hub-contorno.svg" alt="" style="left: 500px; top: -590px; width: 860px" data-layout-ignore />
+      <div class="topo" data-layout-ignore><img src="assets/img/hub-simbolo.svg" alt="" /><span>E4 Hub.App</span></div>
+      <p id="c23-t0" class="t sub" style="left: 120px; top: 320px; font-size: 60px; font-weight: 300"><span class="linha">Dentro desse ecossistema,</span><span class="linha">apresentamos</span></p>
+      <h2 id="c23-t1" class="t hd" style="left: 120px; top: 290px; font-size: 140px"><span class="linha">ERP</span><span class="linha">agêntico</span></h2>
+      <h2 id="c23-t2" class="t " style="left: 120px; top: 320px; font-size: 112px"><span class="linha">IA no centro</span><span class="linha">da operação</span></h2>
+      <p id="c23-t3" class="t sub" style="left: 120px; top: 320px; font-size: 76px"><span class="linha">Uma nova maneira de</span><span class="linha">conduzir o varejo</span></p>
+      <div id="c23-i1" class="p" style="left: 120px; top: 310px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 64px; letter-spacing: -0.05em; white-space: nowrap; line-height: 1.1"><svg width="66" height="66" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="var(--hub-a)" /><path class="ck" d="M20 37 L32 49 L53 24" fill="none" stroke="var(--hub-b)" stroke-width="9" /></svg><span>consulta informações</span></div>
+      <div id="c23-i2" class="p" style="left: 120px; top: 400px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 64px; letter-spacing: -0.05em; white-space: nowrap; line-height: 1.1"><svg width="66" height="66" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="var(--hub-a)" /><path class="ck" d="M20 37 L32 49 L53 24" fill="none" stroke="var(--hub-b)" stroke-width="9" /></svg><span>executa tarefas</span></div>
+      <div id="c23-i3" class="p" style="left: 120px; top: 490px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 64px; letter-spacing: -0.05em; white-space: nowrap; line-height: 1.1"><svg width="66" height="66" viewBox="0 0 72 72"><rect x="4" y="4" width="64" height="64" rx="14" fill="var(--hub-a)" /><path class="ck" d="M20 37 L32 49 L53 24" fill="none" stroke="var(--hub-b)" stroke-width="9" /></svg><span>conduz o seu negócio</span></div>
+    </div>
+    <canvas id="c23-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 12.0; // a próxima cena começa a entrar
+      const D = 12.6;
+      EQ.capa(tl, "#c23-capa", "#c23-palco", "barras", ["#ff0073", "#e6fd04"], 1.0);
+      tl.fromTo("#c23-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c23-onda", { cor: "#e6fd04", amp: 78, lin: 40, fase: 16.1, luz: true }));
+      tl.fromTo("#c23-ct", { rotation: 0 }, { rotation: 60, duration: D, ease: "none" }, 0);
+      EQ.entra(tl, "#c23-t0", 0, { tipo: "foco", horas: [0.575, 0.815, 1.195, 2.055] });
+      EQ.sai(tl, ["#c23-t0"], 2.475);
+      EQ.peso(tl, "#c23-t1", 2.775, { passo: 0.04 });
+      EQ.sai(tl, ["#c23-t1"], 4.245);
+      EQ.mascara(tl, "#c23-t2", 4.495, { passo: 0.18 });
+      EQ.sai(tl, ["#c23-t2"], 6.995);
+      EQ.mascara(tl, "#c23-t3", 7.235, { passo: 0.14 });
+      EQ.sai(tl, ["#c23-t3"], 8.395);
+      tl.fromTo("#c23-i1", { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 8.635);
+      tl.fromTo("#c23-i1 .ck", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 8.885);
+      tl.fromTo("#c23-i2", { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 9.915);
+      tl.fromTo("#c23-i2 .ck", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 10.165);
+      tl.fromTo("#c23-i3", { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 11.135);
+      tl.fromTo("#c23-i3 .ck", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 11.385);
+      window.__timelines["cena-23-erp"] = tl;
+    })();
+  </script>
+</template>

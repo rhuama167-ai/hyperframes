@@ -1,0 +1,45 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-24-gestao" data-width="1080" data-height="1920">
+    <div id="c24-palco" class="eq HU">
+      <img id="c24-selo" class="marca-dagua" src="assets/img/icone-4-hub.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.07" data-layout-ignore />
+      <canvas id="c24-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.42" data-layout-ignore></canvas>
+      <img id="c24-ct" class="contorno" src="assets/img/hub-contorno.svg" alt="" style="left: 500px; top: -590px; width: 860px" data-layout-ignore />
+      <div class="topo" data-layout-ignore><img src="assets/img/hub-simbolo.svg" alt="" /><span>E4 Hub.App</span></div>
+      <p id="c24-t0" class="t sub" style="left: 120px; top: 320px; font-size: 64px; font-weight: 300"><span class="linha">Uma gestão</span></p>
+      <h2 id="c24-p1" class="t " style="left: 120px; top: 400px; font-size: 140px"><span class="linha">mais</span><span class="linha">inteligente</span></h2>
+      <h2 id="c24-p2" class="t " style="left: 120px; top: 400px; font-size: 150px"><span class="linha">mais</span><span class="linha">integrada</span></h2>
+      <h2 id="c24-p3" class="t hd" style="left: 120px; top: 330px; font-size: 102px"><span class="linha">mais próxima</span><span class="linha">de quem decide</span></h2>
+    </div>
+    <canvas id="c24-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 4.433; // a próxima cena começa a entrar
+      const D = 5.033;
+      EQ.capa(tl, "#c24-capa", "#c24-palco", "diagonal", ["#e6fd04", "#ff0073"], 1.0);
+      tl.fromTo("#c24-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c24-onda", { cor: "#e6fd04", amp: 78, lin: 40, fase: 16.8, luz: true }));
+      tl.fromTo("#c24-ct", { rotation: 0 }, { rotation: 40, duration: D, ease: "none" }, 0);
+      EQ.entra(tl, "#c24-t0", 0, { tipo: "foco", horas: [0.43, 0.615] });
+      EQ.mascara(tl, "#c24-p1", 0, { horas: [0.935, 1.275] });
+      EQ.sai(tl, ["#c24-p1"], 1.915);
+      EQ.mascara(tl, "#c24-p2", 0, { horas: [2.095, 2.375] });
+      EQ.sai(tl, ["#c24-t0", "#c24-p2"], 3.055);
+      EQ.mascara(tl, "#c24-p3", 0, { horas: [3.235, 3.375, 3.815, 3.995, 4.095] });
+      EQ.empurraSaida(tl, "#c24-palco", FIM);
+      window.__timelines["cena-24-gestao"] = tl;
+    })();
+  </script>
+</template>

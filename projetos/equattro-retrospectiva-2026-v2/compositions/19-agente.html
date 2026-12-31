@@ -1,0 +1,60 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-19-agente" data-width="1080" data-height="1920">
+    <div id="c19-palco" class="eq JA">
+      <img id="c19-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.12" data-layout-ignore />
+      <canvas id="c19-onda" width="1080" height="1360" style="left: 0; top: 560px; opacity: 0.45" data-layout-ignore></canvas>
+      <div class="topo" data-layout-ignore><img src="assets/img/icone-4.svg" alt="" /><span>James</span></div>
+      <p id="c19-t0" class="t sub" style="left: 120px; top: 330px; font-size: 84px"><span class="linha">Desenvolvido para</span></p>
+      <b id="c19-k0" class="p" style="left: 120px; top: 336px; font-weight: 800; font-size: 92px; letter-spacing: -0.04em; line-height: 1.05; color: #c8ff5a">&gt;</b>
+      <h2 id="c19-p0" class="t " style="left: 200px; top: 330px; font-size: 98px"><span class="linha">compreender</span><span class="linha">a operação</span></h2>
+      <b id="c19-k1" class="p" style="left: 120px; top: 336px; font-weight: 800; font-size: 92px; letter-spacing: -0.04em; line-height: 1.05; color: #c8ff5a">&gt;</b>
+      <h2 id="c19-p1" class="t " style="left: 200px; top: 330px; font-size: 98px"><span class="linha">analisar</span><span class="linha">informações</span></h2>
+      <b id="c19-k2" class="p" style="left: 120px; top: 336px; font-weight: 800; font-size: 92px; letter-spacing: -0.04em; line-height: 1.05; color: #c8ff5a">&gt;</b>
+      <h2 id="c19-p2" class="t " style="left: 200px; top: 330px; font-size: 98px"><span class="linha">identificar</span><span class="linha">oportunidades</span></h2>
+      <b id="c19-k3" class="p" style="left: 120px; top: 336px; font-weight: 800; font-size: 92px; letter-spacing: -0.04em; line-height: 1.05; color: #c8ff5a">&gt;</b>
+      <h2 id="c19-p3" class="t " style="left: 200px; top: 330px; font-size: 98px"><span class="linha">auxiliar</span><span class="linha">os gestores</span></h2>
+      <b id="c19-k4" class="p" style="left: 120px; top: 336px; font-weight: 800; font-size: 92px; letter-spacing: -0.04em; line-height: 1.05; color: #c8ff5a">&gt;</b>
+      <h2 id="c19-p4" class="t " style="left: 200px; top: 330px; font-size: 98px; color: #6aff00"><span class="linha">na tomada</span><span class="linha">de decisões</span></h2>
+    </div>
+    <canvas id="c19-capa" class="capa" width="1080" height="1920" data-layout-ignore></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 7.933; // a próxima cena começa a entrar
+      const D = 8.533;
+      EQ.capa(tl, "#c19-capa", "#c19-palco", "linhas", ["#c8ff5a", "#6aff00"], 1.0);
+      tl.fromTo("#c19-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c19-onda", { cor: "#6aff00", amp: 78, lin: 40, fase: 13.3, luz: true }));
+      EQ.mascara(tl, "#c19-t0", 0, { horas: [0.35, 0.995] });
+      EQ.sai(tl, ["#c19-t0"], 0.975);
+      tl.fromTo("#c19-k0", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.075);
+      EQ.digita(tl, "#c19-p0", 1.135, { passo: 0.028 });
+      EQ.sai(tl, ["#c19-k0", "#c19-p0"], 2.855);
+      tl.fromTo("#c19-k1", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.015);
+      EQ.digita(tl, "#c19-p1", 3.075, { passo: 0.028 });
+      EQ.sai(tl, ["#c19-k1", "#c19-p1"], 4.095);
+      tl.fromTo("#c19-k2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.255);
+      EQ.digita(tl, "#c19-p2", 4.315, { passo: 0.028 });
+      EQ.sai(tl, ["#c19-k2", "#c19-p2"], 5.555);
+      tl.fromTo("#c19-k3", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 5.715);
+      EQ.digita(tl, "#c19-p3", 5.775, { passo: 0.028 });
+      EQ.sai(tl, ["#c19-k3", "#c19-p3"], 6.355);
+      tl.fromTo("#c19-k4", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 6.515);
+      EQ.digita(tl, "#c19-p4", 6.575, { passo: 0.028 });
+      EQ.empurraSaida(tl, "#c19-palco", FIM);
+      window.__timelines["cena-19-agente"] = tl;
+    })();
+  </script>
+</template>

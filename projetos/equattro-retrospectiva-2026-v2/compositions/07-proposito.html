@@ -26,20 +26,20 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 11.733; // a próxima cena começa a entrar
-      const D = 12.333;
+      const FIM = 10.433; // a próxima cena começa a entrar
+      const D = 11.033;
       EQ.empurraEntrada(tl, "#c07-palco");
       tl.fromTo("#c07-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c07-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 4.9, luz: true }));
-      EQ.mascara(tl, "#c07-t0", 0.383);
-      EQ.mascara(tl, "#c07-l0", 0.823);
-      EQ.mascara(tl, "#c07-l1", 1.803);
-      EQ.mascara(tl, "#c07-l2", 2.863);
-      EQ.sai(tl, ["#c07-t0", "#c07-l0", "#c07-l1", "#c07-l2"], 5.913);
-      EQ.entra(tl, "#c07-t1", 0, { tipo: "foco", horas: [3.953, 4.973, 5.033, 5.213] });
-      EQ.sai(tl, ["#c07-t1"], 5.963);
-      EQ.mascara(tl, "#c07-t2", 0, { horas: [6.253, 6.373, 6.713] });
-      EQ.entra(tl, "#c07-t3", 7.493, { tipo: "foco", passo: 0.16 });
+      EQ.mascara(tl, "#c07-t0", 0.37);
+      EQ.mascara(tl, "#c07-l0", 0.49);
+      EQ.mascara(tl, "#c07-l1", 1.51);
+      EQ.mascara(tl, "#c07-l2", 2.39);
+      EQ.sai(tl, ["#c07-t0", "#c07-l0", "#c07-l1", "#c07-l2"], 4.84);
+      EQ.entra(tl, "#c07-t1", 0, { tipo: "foco", horas: [3.48, 4.24, 4.3, 4.42] });
+      EQ.sai(tl, ["#c07-t1"], 4.89);
+      EQ.mascara(tl, "#c07-t2", 0, { horas: [5.18, 5.3, 5.62] });
+      EQ.entra(tl, "#c07-t3", 6.38, { tipo: "foco", passo: 0.16 });
       window.__timelines["cena-07-proposito"] = tl;
     })();
   </script>

@@ -1,0 +1,57 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+  </style>
+  <div id="root" data-composition-id="cena-25-maior" data-width="1080" data-height="1920">
+    <div id="c25-palco" class="eq VE">
+      <img id="c25-selo" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 230px; top: 60px; width: 620px; opacity: 0.13" data-layout-ignore />
+      <canvas id="c25-onda" width="1080" height="740" style="left: 0; top: 1180px; opacity: 0.75" data-layout-ignore></canvas>
+      <img id="c25-selot" class="marca-dagua" src="assets/img/icone-4.svg" alt="" style="left: 110px; top: 890px; width: 860px; opacity: 0.001" data-layout-ignore />
+      <canvas id="c25-ondat" width="1080" height="940" style="left: 0; top: 0px; opacity: 0.5; transform: scaleY(-1)" data-layout-ignore></canvas>
+      <p id="c25-t0" class="t sub" style="left: 120px; top: 930px; font-size: 64px; font-weight: 300"><span class="linha">cada</span></p>
+      <h2 id="c25-p0" class="t " style="left: 120px; top: 1000px; font-size: 150px"><span class="linha">viagem</span></h2>
+      <h2 id="c25-p1" class="t " style="left: 120px; top: 1000px; font-size: 150px"><span class="linha">reunião</span></h2>
+      <h2 id="c25-p2" class="t " style="left: 120px; top: 1000px; font-size: 150px"><span class="linha">parceria</span></h2>
+      <h2 id="c25-p3" class="t " style="left: 120px; top: 1000px; font-size: 134px; color: #c1ff95"><span class="linha">tecnologia</span></h2>
+      <p id="c25-t1" class="t sub" style="left: 120px; top: 930px; font-size: 64px; font-weight: 300"><span class="linha">sempre tiveram um</span></p>
+      <h2 id="c25-t2" class="t " style="left: 120px; top: 996px; font-size: 114px"><span class="linha">propósito</span><span class="linha">maior</span></h2>
+      <h2 id="c25-t3" class="t " style="left: 120px; top: 900px; font-size: 100px"><span class="linha">Transformar</span><span class="linha">possibilidades</span></h2>
+      <span id="c25-e" class="etq" style="left: 120px; top: 1130px; font-size: 76px">em soluções reais</span>
+    </div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/kit2.js"></script>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const FIM = 10.533; // a próxima cena começa a entrar
+      const D = 11.133;
+      EQ.empurraEntrada(tl, "#c25-palco");
+      tl.fromTo("#c25-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c25-onda", { cor: "#1ed61e", amp: 58, lin: 30, fase: 17.5, luz: true }));
+      tl.fromTo("#c25-selot", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
+      EQ.pinta(tl, D, EQ.onda("#c25-ondat", { cor: "#1ed61e", amp: 60, lin: 32, fase: 17.5, luz: true }));
+      EQ.entra(tl, "#c25-t0", 0.452, { tipo: "foco" });
+      EQ.mascara(tl, "#c25-p0", 0.602);
+      EQ.sai(tl, ["#c25-p0"], 1.422);
+      EQ.mascara(tl, "#c25-p1", 1.582);
+      EQ.sai(tl, ["#c25-p1"], 2.242);
+      EQ.mascara(tl, "#c25-p2", 2.402);
+      EQ.sai(tl, ["#c25-p2"], 3.342);
+      EQ.mascara(tl, "#c25-p3", 3.502);
+      EQ.sai(tl, ["#c25-p3", "#c25-t0"], 4.622);
+      EQ.entra(tl, "#c25-t1", 0, { tipo: "foco", horas: [4.822, 5.302, 5.562] });
+      EQ.entra(tl, "#c25-t2", 5.742, { tipo: "letras" });
+      EQ.sai(tl, ["#c25-t1", "#c25-t2"], 6.742);
+      EQ.mascara(tl, "#c25-t3", 0, { horas: [6.982, 7.462] });
+      EQ.etiqueta(tl, "#c25-e", 8.542);
+      window.__timelines["cena-25-maior"] = tl;
+    })();
+  </script>
+</template>

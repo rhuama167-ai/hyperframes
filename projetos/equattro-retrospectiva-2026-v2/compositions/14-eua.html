@@ -26,21 +26,21 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 7.167; // a próxima cena começa a entrar
-      const D = 7.767;
+      const FIM = 6.933; // a próxima cena começa a entrar
+      const D = 7.533;
       EQ.capa(tl, "#c14-capa", "#c14-palco", "disco", ["#ffffff", "#1ed61e"], 1.0, {"x": 428, "y": 1179});
       tl.fromTo("#c14-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c14-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 9.8, luz: true }));
       tl.fromTo("#c14-fx", { x: 980 }, { x: 110, duration: 0.8, ease: "power4.out" }, 0.38);
-      tl.to("#c14-fx", { x: -1700, duration: 5.917, ease: "none" }, 1.25);
-      EQ.etiqueta(tl, "#c14-n", 2.165);
-      EQ.sai(tl, ["#c14-n"], 3.165);
-      EQ.mascara(tl, "#c14-t1", 0, { horas: [3.345, 3.925] });
-      EQ.sai(tl, ["#c14-t1"], 4.765);
-      EQ.mascara(tl, "#c14-t2", 0, { horas: [4.965, 5.345] });
-      EQ.sai(tl, ["#c14-t2"], 5.865);
-      EQ.mascara(tl, "#c14-t3", 0, { horas: [6.085, 6.465] });
-      EQ.empurraSaida(tl, "#c14-palco", FIM);
+      tl.to("#c14-fx", { x: -1700, duration: 5.683, ease: "none" }, 1.25);
+      EQ.etiqueta(tl, "#c14-n", 2.095);
+      EQ.sai(tl, ["#c14-n"], 3.075);
+      EQ.mascara(tl, "#c14-t1", 0, { horas: [3.255, 3.835] });
+      EQ.sai(tl, ["#c14-t1"], 4.535);
+      EQ.mascara(tl, "#c14-t2", 0, { horas: [4.735, 5.235] });
+      EQ.sai(tl, ["#c14-t2"], 5.675);
+      EQ.mascara(tl, "#c14-t3", 0, { horas: [5.895, 6.275] });
+      EQ.ladoSaida(tl, "#c14-palco", FIM);
       window.__timelines["cena-14-eua"] = tl;
     })();
   </script>

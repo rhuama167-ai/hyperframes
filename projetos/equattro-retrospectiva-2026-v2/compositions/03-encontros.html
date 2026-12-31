@@ -26,23 +26,23 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 8.867; // a próxima cena começa a entrar
-      const D = 9.467;
+      const FIM = 7.3; // a próxima cena começa a entrar
+      const D = 7.9;
       EQ.ladoEntrada(tl, "#c03-palco");
       tl.fromTo("#c03-selo", { scale: 1, y: 0 }, { scale: 1.07, y: -36, duration: D, ease: "none" }, 0);
       EQ.pinta(tl, D, EQ.onda("#c03-onda", { cor: "#1ed61e", amp: 78, lin: 40, fase: 2.1, luz: true }));
-      EQ.mascara(tl, "#c03-i", 0, { horas: [0.34, 0.78, 0.96, 1.16] });
-      EQ.sai(tl, ["#c03-i"], 1.66);
-      EQ.mascara(tl, "#c03-t", 0, { horas: [1.88, 2.2, 2.66] });
-      EQ.etiqueta(tl, "#c03-e1", 2.88);
-      EQ.sai(tl, ["#c03-e1"], 3.76);
-      EQ.etiqueta(tl, "#c03-e2", 3.98);
-      EQ.sai(tl, ["#c03-e2"], 5.08);
-      EQ.etiqueta(tl, "#c03-e3", 5.3);
-      EQ.sai(tl, ["#c03-t", "#c03-e3"], 5.89);
-      EQ.entra(tl, "#c03-h1", 6.46, { tipo: "letras" });
-      EQ.sai(tl, ["#c03-h1"], 7.54);
-      EQ.mascara(tl, "#c03-h2", 0, { horas: [7.81, 8.14, 8.28] });
+      EQ.mascara(tl, "#c03-i", 0, { horas: [0.33, 0.42, 0.62, 0.8] });
+      EQ.sai(tl, ["#c03-i"], 1.2);
+      EQ.mascara(tl, "#c03-t", 0, { horas: [1.42, 1.66, 2.06] });
+      EQ.etiqueta(tl, "#c03-e1", 2.3);
+      EQ.sai(tl, ["#c03-e1"], 3.08);
+      EQ.etiqueta(tl, "#c03-e2", 3.3);
+      EQ.sai(tl, ["#c03-e2"], 4.26);
+      EQ.etiqueta(tl, "#c03-e3", 4.48);
+      EQ.sai(tl, ["#c03-t", "#c03-e3"], 4.91);
+      EQ.entra(tl, "#c03-h1", 5.48, { tipo: "letras" });
+      EQ.sai(tl, ["#c03-h1"], 6.34);
+      EQ.mascara(tl, "#c03-h2", 0, { horas: [6.61, 6.94, 7.08] });
       window.__timelines["cena-03-encontros"] = tl;
     })();
   </script>
