@@ -10,6 +10,7 @@
   </style>
   <div id="root" data-composition-id="cena-12-pessoas" data-width="1080" data-height="1920">
     <div id="c12-palco" class="eq LI">
+      <h2 id="c12-i" class="t " style="left: 120px; top: 330px; font-size: 128px"><span class="linha">Porque</span><span class="linha">acreditamos</span></h2>
       <p id="c12-t0" class="t sub" style="left: 120px; top: 320px; font-size: 72px; font-weight: 300"><span class="linha">Tão importante</span><span class="linha">quanto desenvolver</span></p>
       <h2 id="c12-t1" class="t " style="left: 120px; top: 500px; font-size: 128px"><span class="linha">grandes</span><span class="linha">tecnologias</span></h2>
       <p id="c12-t2" class="t sub" style="left: 120px; top: 320px; font-size: 78px; font-weight: 300"><span class="linha">é capacitar</span></p>
@@ -28,6 +29,8 @@
       const FIM = 9.767; // a próxima cena começa a entrar
       const D = 10.367;
       EQ.capa(tl, "#c12-capa", "#c12-palco", "diagonal", ["#1ed61e", "#1f1f1f"], 1.0);
+      EQ.mascara(tl, "#c12-i", 0, { horas: [0.44, 0.68] });
+      EQ.sai(tl, ["#c12-i"], 1.62);
       EQ.entra(tl, "#c12-t0", 0, { tipo: "foco", horas: [1.84, 1.94, 2.54, 2.8] });
       EQ.entra(tl, "#c12-t1", 3.55, { tipo: "letras" });
       EQ.sai(tl, ["#c12-t0", "#c12-t1"], 4.78);
