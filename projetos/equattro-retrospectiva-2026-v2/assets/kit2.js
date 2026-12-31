@@ -101,7 +101,7 @@
       }
       const chega = 1500 * Math.pow(2, -9 * k);
       const sai = ate !== undefined && t > ate ? 9000 * Math.pow(t - ate, 2.2) * 1.6 : 0;
-      el.style.opacity = 1;
+      el.style.opacity = ate !== undefined && t > ate ? lim(1 - (t - ate - 0.08) / 0.24) : 1;
       el.style.transform = `translateX(${(dir * (vel * k - chega + sai)).toFixed(2)}px)`;
     });
   };
