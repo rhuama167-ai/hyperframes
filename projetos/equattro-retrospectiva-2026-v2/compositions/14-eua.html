@@ -26,22 +26,22 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 9.167; // a próxima cena começa a entrar
-      const D = 9.767;
+      const FIM = 9.067; // a próxima cena começa a entrar
+      const D = 9.667;
       EQ.capa(tl, "#c14-capa", "#c14-palco", "disco", ["#ffffff", "#1ed61e"], 1.0, {"x": 428, "y": 1179});
-      tl.fromTo("#c14-fx", { x: 980 }, { x: 110, duration: 0.8, ease: "power4.out" }, 0.45);
-      tl.to("#c14-fx", { x: -1700, duration: 7.921, ease: "none" }, 1.25);
-      EQ.etiqueta(tl, "#c14-n", 2.62);
-      EQ.sai(tl, ["#c14-n"], 4.16);
-      EQ.mascara(tl, "#c14-t1", 0, { horas: [4.34, 4.92] });
-      EQ.sai(tl, ["#c14-t1"], 5.88);
-      EQ.mascara(tl, "#c14-t2", 0, { horas: [6.08, 6.56] });
-      EQ.sai(tl, ["#c14-t2"], 7.16);
-      EQ.mascara(tl, "#c14-t3", 0, { horas: [7.38, 7.88] });
-      EQ.abre(tl, "#c14-s1", 2.12, "sobe");
-      EQ.troca(tl, "#c14-s1", 4.33, 1, 1);
-      EQ.troca(tl, "#c14-s1", 6.07, 2, -1);
-      EQ.troca(tl, "#c14-s1", 7.37, 3, 1);
+      tl.fromTo("#c14-fx", { x: 980 }, { x: 110, duration: 0.8, ease: "power4.out" }, 0.38);
+      tl.to("#c14-fx", { x: -1700, duration: 7.821, ease: "none" }, 1.25);
+      EQ.etiqueta(tl, "#c14-n", 2.52);
+      EQ.sai(tl, ["#c14-n"], 4.06);
+      EQ.mascara(tl, "#c14-t1", 0, { horas: [4.24, 4.82] });
+      EQ.sai(tl, ["#c14-t1"], 5.78);
+      EQ.mascara(tl, "#c14-t2", 0, { horas: [5.98, 6.46] });
+      EQ.sai(tl, ["#c14-t2"], 7.06);
+      EQ.mascara(tl, "#c14-t3", 0, { horas: [7.28, 7.78] });
+      EQ.abre(tl, "#c14-s1", 0.5, "sobe");
+      EQ.troca(tl, "#c14-s1", 4.23, 1, 1);
+      EQ.troca(tl, "#c14-s1", 5.97, 2, -1);
+      EQ.troca(tl, "#c14-s1", 7.27, 3, 1);
       EQ.ladoSaida(tl, "#c14-palco", FIM);
       window.__timelines["cena-14-eua"] = tl;
     })();

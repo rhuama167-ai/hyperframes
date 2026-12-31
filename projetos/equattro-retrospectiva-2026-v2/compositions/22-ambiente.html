@@ -27,20 +27,20 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 5.467; // a próxima cena começa a entrar
-      const D = 6.067;
+      const FIM = 5.433; // a próxima cena começa a entrar
+      const D = 6.033;
       EQ.ladoEntrada(tl, "#c22-palco");
       tl.fromTo("#c22-ct", { rotation: 0 }, { rotation: 40, duration: D, ease: "none" }, 0);
-      EQ.entra(tl, "#c22-t0", 0, { tipo: "foco", horas: [0.41, 0.51] });
-      EQ.entra(tl, "#c22-p0", 0.74, { tipo: "letras" });
-      EQ.sai(tl, ["#c22-p0"], 1.57);
-      EQ.entra(tl, "#c22-p1", 1.74, { tipo: "letras" });
-      EQ.sai(tl, ["#c22-p1"], 2.37);
-      EQ.entra(tl, "#c22-p2", 2.54, { tipo: "letras" });
-      EQ.sai(tl, ["#c22-p2", "#c22-t0"], 2.95);
-      EQ.mascara(tl, "#c22-t1", 0, { horas: [3.13, 3.29, 3.47, 3.75, 3.91, 4.03, 4.43] });
-      EQ.abre(tl, "#c22-s1", 0.45, "dir");
-      EQ.troca(tl, "#c22-s1", 2.54, 1, 1);
+      EQ.entra(tl, "#c22-t0", 0, { tipo: "foco", horas: [0.36, 0.46] });
+      EQ.entra(tl, "#c22-p0", 0.69, { tipo: "letras" });
+      EQ.sai(tl, ["#c22-p0"], 1.52);
+      EQ.entra(tl, "#c22-p1", 1.69, { tipo: "letras" });
+      EQ.sai(tl, ["#c22-p1"], 2.32);
+      EQ.entra(tl, "#c22-p2", 2.49, { tipo: "letras" });
+      EQ.sai(tl, ["#c22-p2", "#c22-t0"], 2.9);
+      EQ.mascara(tl, "#c22-t1", 0, { horas: [3.08, 3.24, 3.42, 3.7, 3.86, 3.98, 4.38] });
+      EQ.abre(tl, "#c22-s1", 0.3, "dir");
+      EQ.troca(tl, "#c22-s1", 2.49, 1, 1);
       const ns = "http://www.w3.org/2000/svg";
       const pts = [[120, 120], [330, 300], [540, 100], [760, 320], [960, 140], [200, 460], [560, 440], [900, 470]];
       const liga = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [1, 6], [3, 6], [3, 7], [6, 5], [6, 7], [0, 2], [2, 4]];

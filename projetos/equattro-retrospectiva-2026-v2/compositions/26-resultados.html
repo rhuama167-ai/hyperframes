@@ -32,29 +32,29 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 11.767; // a próxima cena começa a entrar
-      const D = 12.367;
-      EQ.capa(tl, "#c26-capa", "#c26-palco", "barras", ["#6aff00", "#1f1f1f"], 1.0);
-      EQ.entra(tl, "#c26-t0", 0, { tipo: "foco", horas: [0.65, 0.73, 1.77, 2.17, 2.69] });
-      EQ.entra(tl, "#c26-t1", 2.75, { tipo: "letras" });
-      EQ.sai(tl, ["#c26-t0", "#c26-t1"], 3.77);
-      EQ.mascara(tl, "#c26-p0", 3.99, { passo: 0.2 });
-      EQ.sai(tl, ["#c26-p0"], 4.95);
-      EQ.mascara(tl, "#c26-p1", 5.13, { passo: 0.2 });
-      EQ.sai(tl, ["#c26-p1"], 6.23);
-      EQ.mascara(tl, "#c26-p2", 6.41, { passo: 0.2 });
-      EQ.sai(tl, ["#c26-p2"], 7.13);
-      EQ.mascara(tl, "#c26-p3", 7.31, { passo: 0.2 });
-      EQ.sai(tl, ["#c26-p3"], 7.97);
-      EQ.mascara(tl, "#c26-t2", 0, { horas: [9.63, 9.73, 9.99, 10.17, 10.31, 10.47, 10.85] });
-      EQ.etiqueta(tl, "#c26-e", 11.01);
+      const FIM = 11.733; // a próxima cena começa a entrar
+      const D = 12.333;
+      EQ.capa(tl, "#c26-capa", "#c26-palco", "barras", ["#1f1f1f", "#6aff00"], 1.0);
+      EQ.entra(tl, "#c26-t0", 0, { tipo: "foco", horas: [0.6, 0.68, 1.72, 2.12, 2.64] });
+      EQ.entra(tl, "#c26-t1", 2.7, { tipo: "letras" });
+      EQ.sai(tl, ["#c26-t0", "#c26-t1"], 3.72);
+      EQ.mascara(tl, "#c26-p0", 3.94, { passo: 0.2 });
+      EQ.sai(tl, ["#c26-p0"], 4.9);
+      EQ.mascara(tl, "#c26-p1", 5.08, { passo: 0.2 });
+      EQ.sai(tl, ["#c26-p1"], 6.18);
+      EQ.mascara(tl, "#c26-p2", 6.36, { passo: 0.2 });
+      EQ.sai(tl, ["#c26-p2"], 7.08);
+      EQ.mascara(tl, "#c26-p3", 7.26, { passo: 0.2 });
+      EQ.sai(tl, ["#c26-p3"], 7.92);
+      EQ.mascara(tl, "#c26-t2", 0, { horas: [9.58, 9.68, 9.94, 10.12, 10.26, 10.42, 10.8] });
+      EQ.etiqueta(tl, "#c26-e", 10.96);
       EQ.pinta(tl, D, EQ.onda("#c26-onda", { cor: "#1ed61e", amp: 58 }));
-      EQ.abre(tl, "#c26-s1", 1.05, "dir");
-      EQ.troca(tl, "#c26-s1", 4.0, 1, 1);
-      EQ.troca(tl, "#c26-s1", 5.14, 2, -1);
-      EQ.troca(tl, "#c26-s1", 8.16, 3, 1);
-      EQ.abre(tl, "#c26-s2", 6.35, "sobe");
-      EQ.abre(tl, "#c26-s3", 7.25, "sobe");
+      EQ.abre(tl, "#c26-s1", 0.5, "dir");
+      EQ.troca(tl, "#c26-s1", 3.95, 1, 1);
+      EQ.troca(tl, "#c26-s1", 5.09, 2, -1);
+      EQ.troca(tl, "#c26-s1", 8.11, 3, 1);
+      EQ.abre(tl, "#c26-s2", 6.3, "sobe");
+      EQ.abre(tl, "#c26-s3", 7.2, "sobe");
       EQ.ladoSaida(tl, "#c26-palco", FIM);
       window.__timelines["cena-26-resultados"] = tl;
     })();

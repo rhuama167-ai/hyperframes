@@ -182,12 +182,12 @@
       const p = est.p;
       g.clearRect(0, 0, W, H);
       if (p <= 0 || p >= 1) return;
-      pinta(p / 0.42, cores[0]);
-      pinta((p - 0.1) / 0.4, cores[1]);
-      pinta((p - 0.54) / 0.46);
+      pinta(p / 0.4, cores[0]);
+      pinta((p - 0.1) / 0.38, cores[1]);
+      pinta((p - 0.36) / 0.52); // a cena nova abre logo atrás da segunda cor
     };
     tl.fromTo(est, { p: 0 }, { p: 1, duration: dur, ease: "none", onUpdate: quadro }, 0);
-    tl.fromTo(palco, { opacity: 0 }, { opacity: 1, duration: 0.001, ease: "none" }, dur * 0.52);
+    tl.fromTo(palco, { opacity: 0 }, { opacity: 1, duration: 0.001, ease: "none" }, dur * 0.4);
     tl.fromTo(c, { opacity: 1 }, { opacity: 0, duration: 0.001, ease: "none" }, dur + 0.01);
     quadro();
   };

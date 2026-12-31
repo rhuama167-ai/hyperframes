@@ -36,30 +36,30 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 12.567; // a próxima cena começa a entrar
-      const D = 13.167;
-      EQ.capa(tl, "#c19-capa", "#c19-palco", "linhas", ["#6aff00", "#000000"], 1.0);
-      EQ.mascara(tl, "#c19-t0", 0, { horas: [0.51, 0.79, 1.11, 1.27, 1.93] });
-      EQ.sai(tl, ["#c19-t0"], 3.61);
-      tl.fromTo("#c19-k0", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.77);
-      EQ.digita(tl, "#c19-p0", 3.83, { passo: 0.028 });
-      EQ.sai(tl, ["#c19-k0", "#c19-p0"], 6.21);
-      tl.fromTo("#c19-k1", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 6.37);
-      EQ.digita(tl, "#c19-p1", 6.43, { passo: 0.028 });
-      EQ.sai(tl, ["#c19-k1", "#c19-p1"], 7.83);
-      tl.fromTo("#c19-k2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 7.99);
-      EQ.digita(tl, "#c19-p2", 8.05, { passo: 0.028 });
-      EQ.sai(tl, ["#c19-k2", "#c19-p2"], 9.71);
-      tl.fromTo("#c19-k3", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 9.87);
-      EQ.digita(tl, "#c19-p3", 9.93, { passo: 0.028 });
-      EQ.sai(tl, ["#c19-k3", "#c19-p3"], 10.67);
-      tl.fromTo("#c19-k4", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 10.83);
-      EQ.digita(tl, "#c19-p4", 10.89, { passo: 0.028 });
-      EQ.abre(tl, "#c19-s1", 2.83, "centro");
-      EQ.troca(tl, "#c19-s1", 6.42, 1, 1);
-      EQ.troca(tl, "#c19-s1", 8.04, 2, -1);
-      EQ.troca(tl, "#c19-s1", 9.92, 3, 1);
-      tl.fromTo(".c19-q", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.08 }, 3.18);
+      const FIM = 12.5; // a próxima cena começa a entrar
+      const D = 13.1;
+      EQ.capa(tl, "#c19-capa", "#c19-palco", "linhas", ["#c8ff5a", "#6aff00"], 1.0);
+      EQ.mascara(tl, "#c19-t0", 0, { horas: [0.46, 0.74, 1.06, 1.22, 1.88] });
+      EQ.sai(tl, ["#c19-t0"], 3.56);
+      tl.fromTo("#c19-k0", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.72);
+      EQ.digita(tl, "#c19-p0", 3.78, { passo: 0.028 });
+      EQ.sai(tl, ["#c19-k0", "#c19-p0"], 6.16);
+      tl.fromTo("#c19-k1", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 6.32);
+      EQ.digita(tl, "#c19-p1", 6.38, { passo: 0.028 });
+      EQ.sai(tl, ["#c19-k1", "#c19-p1"], 7.78);
+      tl.fromTo("#c19-k2", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 7.94);
+      EQ.digita(tl, "#c19-p2", 8.0, { passo: 0.028 });
+      EQ.sai(tl, ["#c19-k2", "#c19-p2"], 9.66);
+      tl.fromTo("#c19-k3", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 9.82);
+      EQ.digita(tl, "#c19-p3", 9.88, { passo: 0.028 });
+      EQ.sai(tl, ["#c19-k3", "#c19-p3"], 10.62);
+      tl.fromTo("#c19-k4", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 10.78);
+      EQ.digita(tl, "#c19-p4", 10.84, { passo: 0.028 });
+      EQ.abre(tl, "#c19-s1", 0.45, "centro");
+      EQ.troca(tl, "#c19-s1", 6.37, 1, 1);
+      EQ.troca(tl, "#c19-s1", 7.99, 2, -1);
+      EQ.troca(tl, "#c19-s1", 9.87, 3, 1);
+      tl.fromTo(".c19-q", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.08 }, 0.8);
       EQ.empurraSaida(tl, "#c19-palco", FIM);
       window.__timelines["cena-19-agente"] = tl;
     })();

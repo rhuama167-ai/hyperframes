@@ -28,25 +28,25 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 10.667; // a próxima cena começa a entrar
-      const D = 11.267;
+      const FIM = 10.533; // a próxima cena começa a entrar
+      const D = 11.133;
       EQ.ladoEntrada(tl, "#c11-palco");
-      EQ.mascara(tl, "#c11-t0", 0, { horas: [0.46, 0.82] });
-      EQ.sai(tl, ["#c11-t0"], 1.7);
-      tl.fromTo("#c11-n0", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 1.95);
-      EQ.mascara(tl, "#c11-p0", 2.0, { passo: 0.12 });
-      EQ.sai(tl, ["#c11-n0", "#c11-p0"], 3.54);
-      tl.fromTo("#c11-n1", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 3.75);
-      EQ.mascara(tl, "#c11-p1", 3.8, { passo: 0.12 });
-      EQ.sai(tl, ["#c11-n1", "#c11-p1"], 6.7);
-      tl.fromTo("#c11-n2", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 6.91);
-      EQ.mascara(tl, "#c11-p2", 6.96, { passo: 0.12 });
-      EQ.sai(tl, ["#c11-n2", "#c11-p2"], 7.66);
-      EQ.mascara(tl, "#c11-t4", 0, { horas: [8.08, 8.6, 8.82, 9.1, 9.38] });
-      EQ.abre(tl, "#c11-s1", 1.75, "porta");
-      EQ.troca(tl, "#c11-s1", 3.75, 1, 1);
-      EQ.troca(tl, "#c11-s1", 6.91, 2, -1);
-      tl.fromTo("#c11-f", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 8.65, ease: "none" }, 1.8);
+      EQ.mascara(tl, "#c11-t0", 0, { horas: [0.36, 0.72] });
+      EQ.sai(tl, ["#c11-t0"], 1.6);
+      tl.fromTo("#c11-n0", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 1.85);
+      EQ.mascara(tl, "#c11-p0", 1.9, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n0", "#c11-p0"], 3.44);
+      tl.fromTo("#c11-n1", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 3.65);
+      EQ.mascara(tl, "#c11-p1", 3.7, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n1", "#c11-p1"], 6.6);
+      tl.fromTo("#c11-n2", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, 6.81);
+      EQ.mascara(tl, "#c11-p2", 6.86, { passo: 0.12 });
+      EQ.sai(tl, ["#c11-n2", "#c11-p2"], 7.56);
+      EQ.mascara(tl, "#c11-t4", 0, { horas: [7.98, 8.5, 8.72, 9.0, 9.28] });
+      EQ.abre(tl, "#c11-s1", 0.3, "porta");
+      EQ.troca(tl, "#c11-s1", 3.65, 1, 1);
+      EQ.troca(tl, "#c11-s1", 6.81, 2, -1);
+      tl.fromTo("#c11-f", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 10.15, ease: "none" }, 0.3);
       window.__timelines["cena-11-oportunidades"] = tl;
     })();
   </script>

@@ -28,18 +28,18 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 6.333; // a próxima cena começa a entrar
-      const D = 6.933;
+      const FIM = 6.233; // a próxima cena começa a entrar
+      const D = 6.833;
       EQ.capa(tl, "#c28-capa", "#c28-palco", "leque", ["#1f1f1f", "#1ed61e"], 1.15);
-      tl.fromTo(EQ.raios("#c28-raios", { n: 24, r0: 90, r1: 660, esp: 40, cor: "#1f1f1f" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 1.25);
+      tl.fromTo(EQ.raios("#c28-raios", { n: 24, r0: 90, r1: 660, esp: 40, cor: "#1f1f1f" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 1.15);
       tl.fromTo("#c28-raios", { rotation: 0 }, { rotation: 15, duration: D, ease: "none" }, 0);
-      tl.fromTo("#c28-rolo", { y: 0 }, { y: -470, duration: 0.8, ease: "back.inOut(1.4)" }, 0.9);
-      EQ.entra(tl, "#c28-t0", 0, { tipo: "foco", horas: [2.36, 2.54, 2.68, 2.82, 2.96] });
-      EQ.entra(tl, "#c28-t1", 3.23, { tipo: "letras" });
-      EQ.sai(tl, ["#c28-t1"], 3.94);
-      EQ.entra(tl, "#c28-t2", 4.11, { tipo: "letras" });
-      EQ.sai(tl, ["#c28-t2"], 4.58);
-      EQ.mascara(tl, "#c28-t3", 0, { horas: [4.78, 5.08] });
+      tl.fromTo("#c28-rolo", { y: 0 }, { y: -470, duration: 0.8, ease: "back.inOut(1.4)" }, 0.8);
+      EQ.entra(tl, "#c28-t0", 0, { tipo: "foco", horas: [2.26, 2.44, 2.58, 2.72, 2.86] });
+      EQ.entra(tl, "#c28-t1", 3.13, { tipo: "letras" });
+      EQ.sai(tl, ["#c28-t1"], 3.84);
+      EQ.entra(tl, "#c28-t2", 4.01, { tipo: "letras" });
+      EQ.sai(tl, ["#c28-t2"], 4.48);
+      EQ.mascara(tl, "#c28-t3", 0, { horas: [4.68, 4.98] });
       window.__timelines["cena-28-2027"] = tl;
     })();
   </script>

@@ -26,19 +26,19 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 5.167; // a próxima cena começa a entrar
-      const D = 5.767;
+      const FIM = 5.133; // a próxima cena começa a entrar
+      const D = 5.733;
       EQ.capa(tl, "#c24-capa", "#c24-palco", "diagonal", ["#e6fd04", "#ff0073"], 1.0);
       tl.fromTo("#c24-ct", { rotation: 0 }, { rotation: 40, duration: D, ease: "none" }, 0);
-      EQ.entra(tl, "#c24-t0", 0, { tipo: "foco", horas: [0.46, 0.58] });
-      EQ.mascara(tl, "#c24-p1", 0, { horas: [1.0, 1.22] });
-      EQ.sai(tl, ["#c24-p1"], 2.02);
-      EQ.mascara(tl, "#c24-p2", 0, { horas: [2.2, 2.42] });
-      EQ.sai(tl, ["#c24-t0", "#c24-p2"], 3.06);
-      EQ.mascara(tl, "#c24-p3", 0, { horas: [3.24, 3.42, 3.84, 4.08, 4.24] });
-      EQ.abre(tl, "#c24-s1", 0.6, "sobe");
-      EQ.troca(tl, "#c24-s1", 2.19, 1, 1);
-      EQ.troca(tl, "#c24-s1", 3.23, 2, -1);
+      EQ.entra(tl, "#c24-t0", 0, { tipo: "foco", horas: [0.44, 0.56] });
+      EQ.mascara(tl, "#c24-p1", 0, { horas: [0.98, 1.2] });
+      EQ.sai(tl, ["#c24-p1"], 2.0);
+      EQ.mascara(tl, "#c24-p2", 0, { horas: [2.18, 2.4] });
+      EQ.sai(tl, ["#c24-t0", "#c24-p2"], 3.04);
+      EQ.mascara(tl, "#c24-p3", 0, { horas: [3.22, 3.4, 3.82, 4.06, 4.22] });
+      EQ.abre(tl, "#c24-s1", 0.45, "sobe");
+      EQ.troca(tl, "#c24-s1", 2.17, 1, 1);
+      EQ.troca(tl, "#c24-s1", 3.21, 2, -1);
       EQ.empurraSaida(tl, "#c24-palco", FIM);
       window.__timelines["cena-24-gestao"] = tl;
     })();

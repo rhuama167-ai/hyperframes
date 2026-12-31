@@ -27,21 +27,21 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 9.7; // a próxima cena começa a entrar
-      const D = 10.3;
+      const FIM = 9.6; // a próxima cena começa a entrar
+      const D = 10.2;
       EQ.ladoEntrada(tl, "#c31-palco");
-      EQ.entra(tl, "#c31-t0", 0, { tipo: "foco", horas: [0.64, 0.72, 2.22] });
-      EQ.mascara(tl, "#c31-t1", 0, { horas: [2.74, 2.98, 3.1] });
-      EQ.entra(tl, "#c31-t2", 0, { tipo: "foco", horas: [3.36, 3.58, 3.8, 4.44, 4.5] });
-      EQ.sai(tl, ["#c31-t0", "#c31-t1", "#c31-t2"], 5.24);
-      EQ.mascara(tl, "#c31-p1", 0, { horas: [5.5, 5.7] });
-      EQ.sai(tl, ["#c31-p1"], 6.34);
-      EQ.mascara(tl, "#c31-p2", 0, { horas: [6.54, 6.68] });
-      EQ.sai(tl, ["#c31-p2"], 7.29);
-      EQ.mascara(tl, "#c31-p3", 0, { horas: [7.72, 7.8, 8.0] });
-      EQ.etiqueta(tl, "#c31-e", 8.74);
-      EQ.abre(tl, "#c31-s1", 0.55, "dir");
-      EQ.abre(tl, "#c31-s2", 2.16, "esq");
+      EQ.entra(tl, "#c31-t0", 0, { tipo: "foco", horas: [0.54, 0.62, 2.12] });
+      EQ.mascara(tl, "#c31-t1", 0, { horas: [2.64, 2.88, 3.0] });
+      EQ.entra(tl, "#c31-t2", 0, { tipo: "foco", horas: [3.26, 3.48, 3.7, 4.34, 4.4] });
+      EQ.sai(tl, ["#c31-t0", "#c31-t1", "#c31-t2"], 5.14);
+      EQ.mascara(tl, "#c31-p1", 0, { horas: [5.4, 5.6] });
+      EQ.sai(tl, ["#c31-p1"], 6.24);
+      EQ.mascara(tl, "#c31-p2", 0, { horas: [6.44, 6.58] });
+      EQ.sai(tl, ["#c31-p2"], 7.19);
+      EQ.mascara(tl, "#c31-p3", 0, { horas: [7.62, 7.7, 7.9] });
+      EQ.etiqueta(tl, "#c31-e", 8.64);
+      EQ.abre(tl, "#c31-s1", 0.3, "dir");
+      EQ.abre(tl, "#c31-s2", 2.06, "esq");
       window.__timelines["cena-31-lado"] = tl;
     })();
   </script>

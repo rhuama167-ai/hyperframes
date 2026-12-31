@@ -26,17 +26,17 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 5.967; // a próxima cena começa a entrar
-      const D = 6.567;
+      const FIM = 5.867; // a próxima cena começa a entrar
+      const D = 6.467;
       EQ.empurraEntrada(tl, "#c20-palco");
-      EQ.mascara(tl, "#c20-t0", 0, { horas: [0.46, 0.54, 0.7] });
-      EQ.entra(tl, "#c20-t1", 0, { tipo: "foco", horas: [1.22, 1.36, 1.66, 1.86, 2.4, 2.54, 2.64] });
-      tl.fromTo("#c20-l", { strokeDasharray: 720, strokeDashoffset: 720 }, { strokeDashoffset: 0, duration: 1.3, ease: "none" }, 4.09);
-      tl.fromTo("#c20-n0", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 3.99);
-      tl.fromTo("#c20-n1", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.55);
-      tl.fromTo("#c20-n2", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 5.29);
-      EQ.abre(tl, "#c20-s1", 1.16, "porta");
-      EQ.troca(tl, "#c20-s1", 3.99, 1, 1);
+      EQ.mascara(tl, "#c20-t0", 0, { horas: [0.36, 0.44, 0.6] });
+      EQ.entra(tl, "#c20-t1", 0, { tipo: "foco", horas: [1.12, 1.26, 1.56, 1.76, 2.3, 2.44, 2.54] });
+      tl.fromTo("#c20-l", { strokeDasharray: 720, strokeDashoffset: 720 }, { strokeDashoffset: 0, duration: 1.3, ease: "none" }, 3.99);
+      tl.fromTo("#c20-n0", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 3.89);
+      tl.fromTo("#c20-n1", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.45);
+      tl.fromTo("#c20-n2", { opacity: 0, scale: 0.4, transformOrigin: "26px 26px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 5.19);
+      EQ.abre(tl, "#c20-s1", 0.35, "porta");
+      EQ.troca(tl, "#c20-s1", 3.89, 1, 1);
       window.__timelines["cena-20-capitulo"] = tl;
     })();
   </script>

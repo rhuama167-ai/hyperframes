@@ -10,6 +10,7 @@
   </style>
   <div id="root" data-composition-id="cena-03-encontros" data-width="1080" data-height="1920">
     <div id="c03-palco" class="eq VE">
+      <h2 id="c03-i" class="t " style="left: 120px; top: 300px; font-size: 100px"><span class="linha">Ao longo dessa</span><span class="linha">trajetória</span></h2>
       <h2 id="c03-t" class="t " style="left: 120px; top: 300px; font-size: 92px"><span class="linha">Estivemos</span><span class="linha">presentes em</span></h2>
       <span id="c03-e1" class="etq" style="left: 120px; top: 520px; font-size: 72px">grandes encontros</span>
       <span id="c03-e2" class="etq" style="left: 120px; top: 520px; font-size: 68px; background: #1f1f1f; color: #f1f1f1">reuniões estratégicas</span>
@@ -26,24 +27,26 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 10.033; // a próxima cena começa a entrar
-      const D = 10.633;
+      const FIM = 9.933; // a próxima cena começa a entrar
+      const D = 10.533;
       EQ.ladoEntrada(tl, "#c03-palco");
-      EQ.mascara(tl, "#c03-t", 0, { horas: [1.96, 2.48, 3.14] });
-      EQ.etiqueta(tl, "#c03-e1", 3.34);
-      EQ.sai(tl, ["#c03-e1"], 4.42);
-      EQ.etiqueta(tl, "#c03-e2", 4.64);
-      EQ.sai(tl, ["#c03-e2"], 6.0);
-      EQ.etiqueta(tl, "#c03-e3", 6.22);
-      EQ.sai(tl, ["#c03-t", "#c03-e3"], 6.77);
-      EQ.entra(tl, "#c03-h1", 7.34, { tipo: "letras" });
-      EQ.sai(tl, ["#c03-h1"], 8.4);
-      EQ.mascara(tl, "#c03-h2", 0, { horas: [8.67, 9.0, 9.14] });
-      EQ.abre(tl, "#c03-s1", 1.05, "porta");
-      tl.fromTo("#c03-m1", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(-2% -2% -2% -2%)", duration: 0.6, ease: "power3.inOut" }, 1.25);
-      EQ.troca(tl, "#c03-s1", 4.59, 1, 1);
-      EQ.troca(tl, "#c03-s1", 6.17, 2, -1);
-      EQ.troca(tl, "#c03-s1", 8.72, 3, 1);
+      EQ.mascara(tl, "#c03-i", 0, { horas: [0.32, 0.42, 0.68, 0.92] });
+      EQ.sai(tl, ["#c03-i"], 1.64);
+      EQ.mascara(tl, "#c03-t", 0, { horas: [1.86, 2.38, 3.04] });
+      EQ.etiqueta(tl, "#c03-e1", 3.24);
+      EQ.sai(tl, ["#c03-e1"], 4.32);
+      EQ.etiqueta(tl, "#c03-e2", 4.54);
+      EQ.sai(tl, ["#c03-e2"], 5.9);
+      EQ.etiqueta(tl, "#c03-e3", 6.12);
+      EQ.sai(tl, ["#c03-t", "#c03-e3"], 6.67);
+      EQ.entra(tl, "#c03-h1", 7.24, { tipo: "letras" });
+      EQ.sai(tl, ["#c03-h1"], 8.3);
+      EQ.mascara(tl, "#c03-h2", 0, { horas: [8.57, 8.9, 9.04] });
+      EQ.abre(tl, "#c03-s1", 0.3, "porta");
+      tl.fromTo("#c03-m1", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(-2% -2% -2% -2%)", duration: 0.6, ease: "power3.inOut" }, 0.5);
+      EQ.troca(tl, "#c03-s1", 4.49, 1, 1);
+      EQ.troca(tl, "#c03-s1", 6.07, 2, -1);
+      EQ.troca(tl, "#c03-s1", 8.62, 3, 1);
       window.__timelines["cena-03-encontros"] = tl;
     })();
   </script>

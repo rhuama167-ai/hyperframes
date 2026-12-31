@@ -27,24 +27,24 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 11.933; // a próxima cena começa a entrar
-      const D = 12.533;
+      const FIM = 11.833; // a próxima cena começa a entrar
+      const D = 12.433;
       EQ.ladoEntrada(tl, "#c27-palco");
-      EQ.mascara(tl, "#c27-t0", 0, { horas: [0.46, 0.56, 0.9, 1.02, 1.16, 1.44] });
-      EQ.entra(tl, "#c27-t1", 0, { tipo: "foco", horas: [2.62, 2.92, 3.26] });
-      EQ.etiqueta(tl, "#c27-e0", 3.48);
-      EQ.sai(tl, ["#c27-e0"], 4.62);
-      EQ.etiqueta(tl, "#c27-e1", 4.84);
-      EQ.sai(tl, ["#c27-e1"], 5.54);
-      EQ.etiqueta(tl, "#c27-e2", 5.76);
-      EQ.sai(tl, ["#c27-e2", "#c27-t0", "#c27-t1"], 8.16);
-      EQ.entra(tl, "#c27-t2", 0, { tipo: "foco", horas: [8.44, 8.52, 8.68, 9.32, 9.46, 9.58] });
-      EQ.mascara(tl, "#c27-t3", 0, { horas: [10.46, 10.68, 10.94, 11.12] });
-      EQ.abre(tl, "#c27-s1", 0.85, "esq");
-      EQ.troca(tl, "#c27-s1", 3.43, 1, 1);
-      EQ.troca(tl, "#c27-s1", 4.79, 2, -1);
-      EQ.troca(tl, "#c27-s1", 5.71, 3, 1);
-      tl.fromTo("#c27-f", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.8, ease: "power4.inOut" }, 0.5);
+      EQ.mascara(tl, "#c27-t0", 0, { horas: [0.36, 0.46, 0.8, 0.92, 1.06, 1.34] });
+      EQ.entra(tl, "#c27-t1", 0, { tipo: "foco", horas: [2.52, 2.82, 3.16] });
+      EQ.etiqueta(tl, "#c27-e0", 3.38);
+      EQ.sai(tl, ["#c27-e0"], 4.52);
+      EQ.etiqueta(tl, "#c27-e1", 4.74);
+      EQ.sai(tl, ["#c27-e1"], 5.44);
+      EQ.etiqueta(tl, "#c27-e2", 5.66);
+      EQ.sai(tl, ["#c27-e2", "#c27-t0", "#c27-t1"], 8.06);
+      EQ.entra(tl, "#c27-t2", 0, { tipo: "foco", horas: [8.34, 8.42, 8.58, 9.22, 9.36, 9.48] });
+      EQ.mascara(tl, "#c27-t3", 0, { horas: [10.36, 10.58, 10.84, 11.02] });
+      EQ.abre(tl, "#c27-s1", 0.35, "esq");
+      EQ.troca(tl, "#c27-s1", 3.33, 1, 1);
+      EQ.troca(tl, "#c27-s1", 4.69, 2, -1);
+      EQ.troca(tl, "#c27-s1", 5.61, 3, 1);
+      tl.fromTo("#c27-f", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.7, ease: "power4.inOut" }, 0.2);
       window.__timelines["cena-27-historia"] = tl;
     })();
   </script>

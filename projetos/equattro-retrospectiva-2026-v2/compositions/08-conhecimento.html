@@ -23,14 +23,14 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 5.033; // a próxima cena começa a entrar
-      const D = 5.633;
+      const FIM = 4.9; // a próxima cena começa a entrar
+      const D = 5.5;
       EQ.capa(tl, "#c08-capa", "#c08-palco", "leque", ["#6aff00", "#1ed61e"], 1.1);
-      EQ.entra(tl, "#c08-t0", 0, { tipo: "foco", horas: [0.71, 0.79, 0.83, 1.51, 1.95] });
-      EQ.peso(tl, "#c08-t1", 2.39, { passo: 0.03 });
-      EQ.marca(tl, "#c08-t2", 3.19);
-      tl.fromTo("#c08-via", { strokeDasharray: 3400, strokeDashoffset: 3400 }, { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut" }, 0.8);
-      tl.fromTo("#c08-via2", { strokeDasharray: 3400, strokeDashoffset: 3400 }, { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut" }, 1.0);
+      EQ.entra(tl, "#c08-t0", 0, { tipo: "foco", horas: [0.58, 0.66, 0.7, 1.38, 1.82] });
+      EQ.peso(tl, "#c08-t1", 2.26, { passo: 0.03 });
+      EQ.marca(tl, "#c08-t2", 3.06);
+      tl.fromTo("#c08-via", { strokeDasharray: 3400, strokeDashoffset: 3400 }, { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut" }, 0.35);
+      tl.fromTo("#c08-via2", { strokeDasharray: 3400, strokeDashoffset: 3400 }, { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut" }, 0.55);
       EQ.empurraSaida(tl, "#c08-palco", FIM);
       window.__timelines["cena-08-conhecimento"] = tl;
     })();

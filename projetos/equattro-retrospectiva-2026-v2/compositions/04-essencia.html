@@ -27,22 +27,22 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 6.1; // a próxima cena começa a entrar
-      const D = 6.7;
-      EQ.capa(tl, "#c04-capa", "#c04-palco", "diagonal", ["#6aff00", "#1f1f1f"], 1.0);
-      EQ.entra(tl, "#c04-t1", 0, { tipo: "foco", horas: [0.7, 0.78, 1.22, 1.5] });
-      EQ.abre(tl, "#c04-s1", 0.59, "dir", 0.5);
-      EQ.fecha(tl, "#c04-s1", 2.62, "dir");
-      EQ.abre(tl, "#c04-s2", 0.89, "esq", 0.5);
-      EQ.fecha(tl, "#c04-s2", 2.67, "esq");
-      EQ.abre(tl, "#c04-s3", 1.19, "sobe", 0.5);
-      EQ.fecha(tl, "#c04-s3", 2.72, "sobe");
-      EQ.abre(tl, "#c04-s4", 1.49, "sobe", 0.5);
-      EQ.fecha(tl, "#c04-s4", 2.77, "sobe");
-      EQ.sai(tl, ["#c04-t1"], 2.54);
-      EQ.peso(tl, "#c04-t2", 2.74, { passo: 0.03 });
-      EQ.mascara(tl, "#c04-t3", 0, { horas: [2.92, 3.5, 3.58, 4.04, 4.2, 4.42, 4.66, 4.94] });
-      tl.fromTo(EQ.raios("#c04-raios", { n: 28, r0: 240, r1: 800, esp: 30, cor: "#1ed61e" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 2.99);
+      const FIM = 6.067; // a próxima cena começa a entrar
+      const D = 6.667;
+      EQ.capa(tl, "#c04-capa", "#c04-palco", "diagonal", ["#6aff00", "#f1f1f1"], 1.0);
+      EQ.entra(tl, "#c04-t1", 0, { tipo: "foco", horas: [0.68, 0.76, 1.2, 1.48] });
+      EQ.abre(tl, "#c04-s1", 0.57, "dir", 0.5);
+      EQ.fecha(tl, "#c04-s1", 2.6, "dir");
+      EQ.abre(tl, "#c04-s2", 0.87, "esq", 0.5);
+      EQ.fecha(tl, "#c04-s2", 2.65, "esq");
+      EQ.abre(tl, "#c04-s3", 1.17, "sobe", 0.5);
+      EQ.fecha(tl, "#c04-s3", 2.7, "sobe");
+      EQ.abre(tl, "#c04-s4", 1.47, "sobe", 0.5);
+      EQ.fecha(tl, "#c04-s4", 2.75, "sobe");
+      EQ.sai(tl, ["#c04-t1"], 2.52);
+      EQ.peso(tl, "#c04-t2", 2.72, { passo: 0.03 });
+      EQ.mascara(tl, "#c04-t3", 0, { horas: [2.9, 3.48, 3.56, 4.02, 4.18, 4.4, 4.64, 4.92] });
+      tl.fromTo(EQ.raios("#c04-raios", { n: 28, r0: 240, r1: 800, esp: 30, cor: "#1ed61e" }), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.015 }, 2.97);
       tl.fromTo("#c04-raios", { rotation: 0 }, { rotation: 8, duration: D, ease: "none" }, 0);
       window.__timelines["cena-04-essencia"] = tl;
     })();

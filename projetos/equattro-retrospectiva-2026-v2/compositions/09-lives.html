@@ -28,14 +28,14 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 11.333; // a próxima cena começa a entrar
-      const D = 11.933;
+      const FIM = 11.233; // a próxima cena começa a entrar
+      const D = 11.833;
       EQ.empurraEntrada(tl, "#c09-palco");
-      EQ.mascara(tl, "#c09-t0", 0, { horas: [1.02, 1.26, 1.82] });
-      EQ.sai(tl, ["#c09-t0"], 3.13);
-      EQ.peso(tl, "#c09-t1", 3.5, { passo: 0.05 });
+      EQ.mascara(tl, "#c09-t0", 0, { horas: [0.92, 1.16, 1.72] });
+      EQ.sai(tl, ["#c09-t0"], 3.03);
+      EQ.peso(tl, "#c09-t1", 3.4, { passo: 0.05 });
       EQ.pinta(tl, D, EQ.onda("#c09-onda", { cor: "#c4c4c4", amp: 54 }));
-      tl.fromTo("#c09-jan", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power4.inOut" }, 0.9);
+      tl.fromTo("#c09-jan", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power4.inOut" }, 0.25);
       const barras = [];
       for (let i = 0; i < 20; i++) {
         const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
@@ -52,18 +52,18 @@
           r.setAttribute("y", 30 - h / 2);
         }),
       );
-      EQ.abre(tl, "#c09-s1", 1.25, "fenda");
-      EQ.troca(tl, "#c09-s1", 4.81, 1, 1);
-      EQ.troca(tl, "#c09-s1", 6.59, 2, -1);
-      EQ.troca(tl, "#c09-s1", 8.05, 3, 1);
-      EQ.etiqueta(tl, "#c09-e0", 4.86);
-      EQ.sai(tl, ["#c09-e0"], 6.42);
-      EQ.etiqueta(tl, "#c09-e1", 6.64);
-      EQ.sai(tl, ["#c09-e1"], 7.88);
-      EQ.etiqueta(tl, "#c09-e2", 8.1);
-      EQ.abre(tl, "#c09-s2", 9.04, "sobe");
-      EQ.sai(tl, ["#c09-e2"], 9.04);
-      EQ.mascara(tl, "#c09-t3", 9.24, { passo: 0.12 });
+      EQ.abre(tl, "#c09-s1", 0.45, "fenda");
+      EQ.troca(tl, "#c09-s1", 4.71, 1, 1);
+      EQ.troca(tl, "#c09-s1", 6.49, 2, -1);
+      EQ.troca(tl, "#c09-s1", 7.95, 3, 1);
+      EQ.etiqueta(tl, "#c09-e0", 4.76);
+      EQ.sai(tl, ["#c09-e0"], 6.32);
+      EQ.etiqueta(tl, "#c09-e1", 6.54);
+      EQ.sai(tl, ["#c09-e1"], 7.78);
+      EQ.etiqueta(tl, "#c09-e2", 8.0);
+      EQ.abre(tl, "#c09-s2", 8.94, "sobe");
+      EQ.sai(tl, ["#c09-e2"], 8.94);
+      EQ.mascara(tl, "#c09-t3", 9.14, { passo: 0.12 });
       window.__timelines["cena-09-lives"] = tl;
     })();
   </script>

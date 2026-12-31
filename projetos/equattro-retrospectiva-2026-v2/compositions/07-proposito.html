@@ -29,26 +29,26 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 12.467; // a próxima cena começa a entrar
-      const D = 13.067;
+      const FIM = 12.367; // a próxima cena começa a entrar
+      const D = 12.967;
       EQ.empurraEntrada(tl, "#c07-palco");
-      EQ.mascara(tl, "#c07-t0", 0.45);
-      EQ.mascara(tl, "#c07-l0", 0.63);
-      EQ.abre(tl, "#c07-s1", 0.53, "sobe", 0.5);
-      EQ.fecha(tl, "#c07-s1", 6.15, "desce");
-      EQ.mascara(tl, "#c07-l1", 1.99);
-      EQ.abre(tl, "#c07-s2", 1.89, "sobe", 0.5);
-      EQ.fecha(tl, "#c07-s2", 6.21, "desce");
-      EQ.mascara(tl, "#c07-l2", 2.99);
-      EQ.abre(tl, "#c07-s3", 2.89, "sobe", 0.5);
-      EQ.fecha(tl, "#c07-s3", 6.27, "desce");
-      EQ.sai(tl, ["#c07-t0", "#c07-l0", "#c07-l1", "#c07-l2"], 6.2);
-      EQ.entra(tl, "#c07-t1", 0, { tipo: "foco", horas: [4.24, 5.06, 5.14, 5.3] });
-      EQ.sai(tl, ["#c07-t1"], 6.25);
-      EQ.mascara(tl, "#c07-t2", 0, { horas: [6.54, 6.66, 6.92] });
-      EQ.entra(tl, "#c07-t3", 7.8, { tipo: "foco", passo: 0.16 });
-      EQ.abre(tl, "#c07-s4", 6.6, "sobe");
-      EQ.troca(tl, "#c07-s4", 9.07, 1, 1);
+      EQ.mascara(tl, "#c07-t0", 0.35);
+      EQ.mascara(tl, "#c07-l0", 0.53);
+      EQ.abre(tl, "#c07-s1", 0.43, "sobe", 0.5);
+      EQ.fecha(tl, "#c07-s1", 6.05, "desce");
+      EQ.mascara(tl, "#c07-l1", 1.89);
+      EQ.abre(tl, "#c07-s2", 1.79, "sobe", 0.5);
+      EQ.fecha(tl, "#c07-s2", 6.11, "desce");
+      EQ.mascara(tl, "#c07-l2", 2.89);
+      EQ.abre(tl, "#c07-s3", 2.79, "sobe", 0.5);
+      EQ.fecha(tl, "#c07-s3", 6.17, "desce");
+      EQ.sai(tl, ["#c07-t0", "#c07-l0", "#c07-l1", "#c07-l2"], 6.1);
+      EQ.entra(tl, "#c07-t1", 0, { tipo: "foco", horas: [4.14, 4.96, 5.04, 5.2] });
+      EQ.sai(tl, ["#c07-t1"], 6.15);
+      EQ.mascara(tl, "#c07-t2", 0, { horas: [6.44, 6.56, 6.82] });
+      EQ.entra(tl, "#c07-t3", 7.7, { tipo: "foco", passo: 0.16 });
+      EQ.abre(tl, "#c07-s4", 6.5, "sobe");
+      EQ.troca(tl, "#c07-s4", 8.97, 1, 1);
       window.__timelines["cena-07-proposito"] = tl;
     })();
   </script>

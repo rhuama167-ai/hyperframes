@@ -27,27 +27,27 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      const FIM = 8.567; // a próxima cena começa a entrar
-      const D = 9.167;
-      EQ.capa(tl, "#c32-capa", "#c32-palco", "diagonal", ["#1ed61e", "#1f1f1f"], 1.0);
-      EQ.mascara(tl, "#c32-p0", 0, { horas: [0.46, 0.62, 0.76, 0.9] });
-      EQ.sai(tl, ["#c32-p0"], 1.4);
-      EQ.mascara(tl, "#c32-p1", 0, { horas: [1.62, 1.96] });
-      EQ.sai(tl, ["#c32-p1"], 2.62);
-      EQ.mascara(tl, "#c32-p2", 0, { horas: [2.84, 3.28, 3.62] });
-      EQ.sai(tl, ["#c32-p2"], 4.18);
-      EQ.entra(tl, "#c32-t1", 0, { tipo: "foco", horas: [4.66, 5.14] });
-      EQ.peso(tl, "#c32-t2", 5.85, { passo: 0.04 });
-      EQ.sai(tl, ["#c32-t1", "#c32-t2"], 5.94);
-      EQ.entra(tl, "#c32-t3", 0, { tipo: "foco", horas: [6.06, 6.44, 6.8] });
-      EQ.mascara(tl, "#c32-t4", 0, { horas: [6.96, 7.26] });
-      EQ.abre(tl, "#c32-s1", 0.4, "sobe");
-      EQ.troca(tl, "#c32-s1", 1.61, 1, 1);
-      EQ.troca(tl, "#c32-s1", 2.83, 2, -1);
-      EQ.troca(tl, "#c32-s1", 4.39, 3, 1);
-      EQ.troca(tl, "#c32-s1", 5.83, 4, -1);
-      EQ.troca(tl, "#c32-s1", 6.05, 5, 1);
-      EQ.troca(tl, "#c32-s1", 6.95, 6, -1);
+      const FIM = 8.533; // a próxima cena começa a entrar
+      const D = 9.133;
+      EQ.capa(tl, "#c32-capa", "#c32-palco", "diagonal", ["#1f1f1f", "#6aff00"], 1.0);
+      EQ.mascara(tl, "#c32-p0", 0, { horas: [0.44, 0.6, 0.74, 0.88] });
+      EQ.sai(tl, ["#c32-p0"], 1.38);
+      EQ.mascara(tl, "#c32-p1", 0, { horas: [1.6, 1.94] });
+      EQ.sai(tl, ["#c32-p1"], 2.6);
+      EQ.mascara(tl, "#c32-p2", 0, { horas: [2.82, 3.26, 3.6] });
+      EQ.sai(tl, ["#c32-p2"], 4.16);
+      EQ.entra(tl, "#c32-t1", 0, { tipo: "foco", horas: [4.64, 5.12] });
+      EQ.peso(tl, "#c32-t2", 5.83, { passo: 0.04 });
+      EQ.sai(tl, ["#c32-t1", "#c32-t2"], 5.92);
+      EQ.entra(tl, "#c32-t3", 0, { tipo: "foco", horas: [6.04, 6.42, 6.78] });
+      EQ.mascara(tl, "#c32-t4", 0, { horas: [6.94, 7.24] });
+      EQ.abre(tl, "#c32-s1", 0.38, "sobe");
+      EQ.troca(tl, "#c32-s1", 1.59, 1, 1);
+      EQ.troca(tl, "#c32-s1", 2.81, 2, -1);
+      EQ.troca(tl, "#c32-s1", 4.37, 3, 1);
+      EQ.troca(tl, "#c32-s1", 5.81, 4, -1);
+      EQ.troca(tl, "#c32-s1", 6.03, 5, 1);
+      EQ.troca(tl, "#c32-s1", 6.93, 6, -1);
       window.__timelines["cena-32-melhor"] = tl;
     })();
   </script>
